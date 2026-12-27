@@ -54,15 +54,15 @@ assert not re.search(r'fetch\(|new WebSocket|localStorage|sendBeacon|XMLHttpRequ
 assert 'published: false' in (target/'DEV.md').read_text()
 doc=(target/'DEV.md').read_text()
 refs=[s for s in re.findall(r'\]\((.*?)\)',doc) if not s.startswith('https://')]
-expected={'DecisionLab.html'+k for k in ['','#all','#diagnose','#difference','#test','#guard']} | {'Tour.mp4','Frankenstate.mp4','Same-score.png','Evidence-kit.zip'} | {'screenshots/'+p.name for p in (target/'screenshots').iterdir() if p.suffix in ('.png','.jpg')}
-assert set(refs)==expected and len(refs)==18 and len(set(s.split('#')[0] for s in refs))==13 and refs.count('DecisionLab.html#diagnose')==1 and all((target/r.split('#')[0]).is_file() for r in refs),refs
+expected={'DecisionLab.html'+k for k in ['','#all','#diagnose','#difference','#test','#guard','#loop']} | {'Tour.mp4','Frankenstate.mp4','Same-score.png','Evidence-kit.zip'} | {'screenshots/'+p.name for p in (target/'screenshots').iterdir() if p.suffix in ('.png','.jpg')}
+assert set(refs)==expected and len(refs)==19 and len(set(s.split('#')[0] for s in refs))==13 and refs.count('DecisionLab.html#diagnose')==1 and all((target/r.split('#')[0]).is_file() for r in refs),refs
 chart=(base/'lab-chart.html').read_text()
 lookup=re.findall('<i class="(correct|unsafe|missed)">',chart)
 def colors(dec):
     return [('unsafe' if dec&1<<i else 'missed') if (dec^truth)&1<<i else 'correct' for i in range(48)]
 assert lookup==colors(observed)+colors(immutable)
 assert sorted(x['id']for x in payload['groups'])==[x['id']for x in payload['groups']]
-print('Chart cells matched all 96 actual and alternate labels. Both Sentry crops match byte for byte. All 18 local links and 13 files resolve.',flush=True)
+print('Chart cells matched all 96 actual and alternate labels. Both Sentry crops match byte for byte. All 19 local links and 13 files resolve.',flush=True)
 def stats(pg):
     return pg.evaluate("['right','unsafe','missed'].map(i=>Number(document.getElementById(i).textContent))")
 def interactions(pg,w,eng):

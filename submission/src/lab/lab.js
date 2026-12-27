@@ -96,7 +96,7 @@ $('zoomButton').onclick=()=>zoom(!$('pan').classList.contains('enlarged'));
 $('close').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 function route(change){
  if(dialog.open)dialog.close();
- const hash=location.hash.slice(1),page=['difference','test'].includes(hash)?'diagnose':['all','proof','diagnose'].includes(hash)?hash:'one';
+ const hash=location.hash.slice(1),page=['difference','test'].includes(hash)?'diagnose':['all','proof','diagnose','loop'].includes(hash)?hash:'one';
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==page);
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title='FRANKENSTATE · '+document.querySelector('nav [aria-current]').textContent;
@@ -109,7 +109,7 @@ function route(change){
 $('reset').onclick=()=>{
  clearFile();$('checkExport').open=false;$('auditFlag').open=false;
  $('tour').hidden=true;$('guard').hidden=true;$('challengeInput').open=false;testMiddle('0');$('reveal').innerHTML=initial.reveal;$('outcome').textContent=initial.title;$('explain').innerHTML=initial.body;
- set($('ship'),false);set($('hold'),false);$('math').open=false;recorded();snapshot(false);resetDiagnosis();
+ set($('ship'),false);set($('hold'),false);$('math').open=false;recorded();snapshot(false);resetDiagnosis();resetLoop();
  if(location.hash!=='#one')location.hash='one';else route(true)
 };
 window.addEventListener('hashchange',()=>route(true));recorded();snapshot(false);route(false);

@@ -1,0 +1,9 @@
+#loop .paper{margin-bottom:22px}
+#lPlot{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:7px;margin:20px 0 14px}
+#lPlot button{min-height:30px;padding:0;border:0;border-radius:4px;background:var(--mint)}
+#lPlot .bad{background:repeating-linear-gradient(120deg,var(--hot) 0 5px,#843621 5px 8px)}
+#lPlot .wait{background:transparent;border-radius:20px;box-shadow:inset 0 0 0 3px var(--amber)}
+#lPlot [aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+#lReplay{border-left:4px solid #11705a;background:#e6eee4;padding:16px 20px;color:#0b3e34;margin-bottom:18px}
+#lReplay ol{margin:10px 0 0;padding-left:22px}#lReplay li{margin:7px 0}
+@media(max-width:760px){#lPlot{grid-template-columns:repeat(8,minmax(0,1fr))}header nav{flex-wrap:wrap}}

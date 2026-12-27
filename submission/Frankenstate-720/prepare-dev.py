@@ -20,7 +20,7 @@ def render(base):
         changed.append(value)
         return ']('+urljoin(base,value)+')'
     result=re.sub(r'\]\(([^)\n]+)\)',link,text)
-    if len(changed)!=18 or len(set(changed))!=18:raise ValueError('Check the article link inventory.')
+    if len(changed)!=19 or len(set(changed))!=19:raise ValueError('Check the article link inventory.')
     return result
 if __name__=='__main__':
     if len(sys.argv)!=2:raise SystemExit('Supply the approved HTTPS directory URL as the single argument.')

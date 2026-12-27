@@ -20,7 +20,7 @@
  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="7.2"/><path d="m16 16 5 5M7 10h6M10 7v6"/></symbol>
 </defs></svg>
 <header><a class="brand" href="#one" aria-label="Frankenstate home"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
-<nav aria-label="Explore the experiment"><a href="#one" aria-current="page">Orders</a><a href="#all">All 48 orders</a><a href="#proof">Sentry proof</a><a href="#diagnose">Diagnose</a><a href="#guard">Guard</a></nav></header>
+<nav aria-label="Explore the experiment"><a href="#one" aria-current="page">Orders</a><a href="#all">All 48 orders</a><a href="#proof">Sentry proof</a><a href="#diagnose">Diagnose</a><a href="#guard">Guard</a><a href="#loop">Live repair</a></nav></header>
 <noscript>Open this file in a browser with JavaScript enabled. It runs entirely offline.</noscript>
 <main>
 <section id="one" aria-labelledby="take">
@@ -100,6 +100,7 @@
  <a href="#all" id="seeFixed" class="advance">See the repaired run across 48 orders <svg aria-hidden="true"><use href="#arrow"/></svg></a><a id="dxHome" href="#diagnose">Diagnose D-01-B from the spans →</a>
 </section>
 @@DXHTML@@
+@@LOOPHTML@@
 </main>
 <footer><span>Recorded calls · Synthetic orders · No live requests</span><button id="reset"><svg aria-hidden="true"><use href="#restart"/></svg>Start over</button></footer>
 <dialog id="viewer" aria-label="Sentry screenshot"><div class="bar"><strong id="picTitle"></strong><button id="zoomButton" aria-pressed="false">Zoom in</button><button id="close">Close</button></div>
@@ -109,6 +110,7 @@
 <script id="ledgerData" type="application/json">@@HISTORY@@</script>
 <script id="receiptData" type="application/json">@@RECEIPTS@@</script>
 <script id="spanTrees" type="application/json">@@TREES@@</script>
+<script id="loopData" type="application/json">@@LOOPDATA@@</script>
 <script id="bytePair" type="application/json">@@BYTEPAIR@@</script>
 <script id="inspectCore">@@INSPECT@@</script>
 <script id="checkCore">@@WITNESS@@</script>

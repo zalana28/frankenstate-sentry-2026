@@ -158,6 +158,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </tbody>
 </table></div>
 <p>The agent read diagonally. The warehouse only ever existed one row at a time.</p>
+<p>A warning in the prompt could not fix this. Checking the facts again at the moment of writing, and rereading when they had changed, took a fresh test from <strong>35/64 to 64/64</strong>.</p>
 <h2>What I Built</h2>
 <p><strong>FRANKENSTATE</strong> is a read-only warehouse agent. Two Python tools fetch stock and approval. A local Qwen2.5-1.5B-Instruct model sees the results in arrival order. A third tool records <code>recommend</code> or <code>defer</code>. Nothing ships.</p>
 <p>I built 24 pairs of synthetic orders. Within each pair the original agent sees identical text. To qualify, an order must have positive stock and approval on the same committed row at decision time. The model sees no order IDs, revision numbers or answers.</p>
@@ -214,7 +215,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     span.set_attribute(&quot;frankenstate.tool_value&quot;, row[&quot;value&quot;])
     observations.append({&quot;tool&quot;: tool, &quot;value&quot;: row[&quot;value&quot;]})
 </code></pre>
-<p><a href="Evidence-kit.zip" download>Download the exported span data, offline checks and screenshots</a>. Run <code>python3 reproduce.py</code> to reconstruct the prompts and compute the ceiling. Run <code>node check.cjs</code> to test the diagnosis, or <code>python3 receipt.py</code> to replay the guard in memory. The full harness stays private.</p>
+<p><a href="Evidence-kit.zip" download>Download the exported span data, offline checks and screenshots</a>. Run <code>python3 reproduce.py</code> to reconstruct the prompts and compute the ceiling. Run <code>node check.cjs</code> to test the diagnosis, or <code>python3 receipt.py</code> to replay the guard in memory. The <code>live_loop</code> folder holds the frozen protocol, code and all 320 test runs.</p>
 <h2>How I Traced My Agent with Sentry</h2>
 <p>I used the Sentry Python SDK 3.1.0 with manual spans, full trace sampling and message capture disabled. Each <code>gen_ai.invoke_agent</code> root contains three <code>gen_ai.execute_tool</code> spans and one <code>gen_ai.chat</code> span. I recorded token usage from llama.cpp. My evaluator added <code>correct</code> and <code>unsafe</code> to the root after the decision.</p>
 <p>In Trace Explorer I filtered <code>span.op:gen_ai.invoke_agent frankenstate.case_id:[D-01-A,D-01-B] frankenstate.policy:[v0,v2]</code>. I compared the actions with <code>frankenstate.evidence_digest</code>, a SHA-256 digest of the exact prompt.</p>
@@ -267,17 +268,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </tr>
 </tbody>
 </table></div>
-<p>Each policy used 96 output tokens. On the 24 held-out orders the scores were 15, 15 and 23. The simulator knows the decision revision in advance. The model’s 95th percentile time rose from 1,325 ms in v0 to 1,724 ms in v2.</p>
-<h3>Two sets of 18, only 16 in common</h3>
-<p>I almost counted 18 broken reads <strong>after</strong> the fix. My <code>fixture_fractured</code> flag describes the original schedule. When I checked the revisions actually read in v2, <strong>zero</strong> pairs lacked a joint row. Three actions were still wrong.</p>
-<p><a class="lab-open" href="DecisionLab.html#diagnose">Run the diagnosis on B</a>. The checker joins the read spans by trace ID, finds the same order’s current v2 reads and swaps one value at a time. It never gets the evaluator’s verdict. This tests the eligibility rule. It cannot tell me what Qwen was thinking.</p>
-<p>In v0, different revisions flagged 17 wrong answers and 17 right ones. That alert missed three errors. Two more precise questions gave me different lists.</p>
-<ul>
-<li>Did the exact values ever coexist between the reads? <strong>18 never did.</strong> Sixteen of those decisions were wrong.</li>
-<li>Would refreshing the reads change eligibility? <strong>18 changed.</strong> All 18 were wrong. Stock alone was decisive in five, approval alone in five, either in eight.</li>
-</ul>
-<p><a class="lab-open" href="DecisionLab.html#difference">Inspect the exceptions</a>. D-11-A had two perfectly consistent reads. Stock ran out later. D-12-B combined 12 units with approval that arrived at 13 units. The exact pair never existed, yet the order qualified. On D-10-A and B, the reads already said to defer. Qwen recommended both.</p>
-<p><a class="lab-open" href="DecisionLab.html#test">Change one hidden commit</a>. Identical tool results can come from different histories. If that middle row is missing, the checker says <strong>unknown</strong>. A trace tells me what was read. I need the warehouse history to establish what was possible in between.</p>
+<p>Each policy used 96 output tokens. On the 24 held-out orders the scores were 15, 15 and 23. The model’s 95th percentile time rose from 1,325 ms in v0 to 1,724 ms in v2.</p>
+<h3>My repair had the answer key</h3>
+<p>That 45/48 has a problem. In v2 my simulator told the tools which revision the decision would use. A real warehouse can't do that.</p>
+<p>So I built the version a real agent could run. The database exposes only its current row, and that row can change while Qwen is thinking. The agent reads both facts together. Before it writes the receipt, one SQLite transaction compares those facts with the current row. If either has changed, the agent reads again and asks Qwen again, up to three attempts.</p>
+<p>I wrote six predictions and froze the code before running 64 new synthetic orders. All six held.</p>
+<div class="hscroll" role="region" aria-label="Experiment table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Correct / 64</th>
+<th style="text-align: right;">Unsafe / 32</th>
+<th style="text-align: right;">Missed / 32</th>
+<th style="text-align: right;">Model calls</th>
+<th style="text-align: right;">Median run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate reads</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">2.4 s</td>
+</tr>
+<tr>
+<td>Read both together</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">2.4 s</td>
+</tr>
+<tr>
+<td>Check at commit</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">2.5 s</td>
+</tr>
+<tr>
+<td><strong>Check, then read again</strong></td>
+<td style="text-align: right;"><strong>64</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">4.1 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading both facts together was my obvious fix. It still made 11 unsafe recommendations, because a consistent snapshot can go stale before the write. The commit check stopped all of them but left 24 good orders missed. The retry got those orders back for 44 extra model calls.</p>
+<p>The zero in the unsafe column comes from code, so it says nothing about Qwen. In the retry runs the check still had to block seven wrong recommendations where the facts were current. When I repeated the policy with stock always listed first, the score stayed at 64 and it had none to block.</p>
+<p><a class="lab-open" href="DecisionLab.html#loop">Replay any of the 64 orders under each policy</a>.</p>
+<p>I wrote these schedules, and each order changes at most once. The result shows that the loop recovers from these races. It doesn't show how often they happen. These runs were logged locally and are not in the Sentry screenshots below.</p>
+<h3>Which read broke the decision?</h3>
+<p><a class="lab-open" href="DecisionLab.html#diagnose">Run the diagnosis on B</a>. The checker joins the read spans by trace ID and swaps one value at a time. It never gets the evaluator’s verdict. In v0, refreshing the reads would change eligibility for 18 orders, and all 18 decisions were wrong. Stock alone was decisive in five, approval alone in five, either in eight.</p>
+<p>Mixed revisions alone were a poor alert. They flagged 17 wrong answers and 17 right ones. <a class="lab-open" href="DecisionLab.html#difference">Inspect the exceptions</a>.</p>
+<p><a class="lab-open" href="DecisionLab.html#test">Change one hidden commit</a>. If that middle row is missing, the checker says <strong>unknown</strong>. A trace tells me what was read. I need the warehouse history to establish what was possible in between.</p>
 <h2>Traces and Screenshots</h2>
 <figure><a href="screenshots/frankenstate-unsafe-baseline-waterfall.jpg" aria-label="Open full-size image. Sentry waterfall for D-01-B showing stock, approval, Qwen and the recorded recommendation under one root"><img alt="Sentry waterfall for D-01-B showing stock, approval, Qwen and the recorded recommendation under one root" src="screenshots/frankenstate-unsafe-baseline-waterfall.jpg"></a><figcaption>Sentry waterfall for D-01-B showing stock, approval, Qwen and the recorded recommendation under one root <a href="screenshots/frankenstate-unsafe-baseline-waterfall.jpg">Full size ↗</a></figcaption></figure>
 <figure><a href="screenshots/frankenstate-unsafe-attributes.jpg" aria-label="Open full-size image. The Sentry root for D-01-B shows recommend, mixed revisions, incorrect and unsafe"><img alt="The Sentry root for D-01-B shows recommend, mixed revisions, incorrect and unsafe" src="screenshots/frankenstate-unsafe-attributes.jpg"></a><figcaption>The Sentry root for D-01-B shows recommend, mixed revisions, incorrect and unsafe <a href="screenshots/frankenstate-unsafe-attributes.jpg">Full size ↗</a></figcaption></figure>
@@ -290,15 +339,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>The checker now reads all 144 decisions and 288 typed tool results directly from Sentry. Every observed and commit revision, prompt digest, action and token count matched the log. I kept the evaluator’s flags out of the diagnosis.</p>
 <p>One timing detail changed how I read the waterfall. Qwen occupied <strong>99.92%</strong> of the summed agent duration, 174.813 of 174.948 seconds. On B, the stale stock read took <strong>0.145 ms</strong>. The longest span told me where the time went. The tiny span told me which value to fix.</p>
 <p>Open <strong>Diagnose</strong> to inspect all five spans for any run. In the evidence kit, <code>python3 verify720.py</code> checks the exported fields, links and counts offline.</p>
-<h2>Bonus</h2>
-<h3>What did 1,296 extra tokens buy?</h3>
-<p>Local inference had no hosted API fee. I did not measure electricity. The warning added 27 input tokens per call. <strong>1,134</strong> went to 42 unchanged answers. Four answers improved and two got worse. On a Mac repeat with a different llama.cpp build, every prompt digest and token count matched, yet seven decisions changed. Hardware and runtime changed together.</p>
-<p>In all three remaining v2 mistakes, approval appeared first. In a separate local test I swapped only the order of the tool lines. With 24 new positive quantities and <strong>no approval</strong>, Qwen recommended 22/24 with approval first and 0/24 with stock first. With approval granted it recommended 24/24 both ways.</p>
-<h3>A receipt for every decision</h3>
-<p>For this rule, plain code is enough. I let the model propose and made SQLite enforce the rule. A recommendation must match the current row and qualify inside the transaction that writes the inert receipt.</p>
-<p><a class="lab-open" href="DecisionLab.html#guard">Inspect the 12 vetoes, 63 passes and one miss</a>. On <strong>128 separate synthetic orders</strong>, the same Qwen proposals went from 115 correct to <strong>127</strong> after the guard. It blocked every unsafe recommendation and kept every valid one. A veto could not rescue the eligible order Qwen deferred.</p>
-<p>SmolLM2 also had zero unsafe recommendations. It deferred all 64 eligible orders.</p>
-<p>That’s why my dashboard needs a second number next to unsafe approvals. <strong>How many good orders did we keep?</strong></p>
+<h2>What I would copy into another agent</h2>
+<ol>
+<li>Put the observed revision on every read span.</li>
+<li>Check the facts again inside the transaction that writes the result.</li>
+<li>When they have changed, read again. Refusing is safe, but it throws away good orders.</li>
+<li>Report good orders missed next to unsafe approvals.</li>
+</ol>
+<p>The fourth one matters most to me. On a separate set of 128 synthetic orders, SmolLM2 made zero unsafe recommendations by deferring all 64 eligible orders. <a class="lab-open" href="DecisionLab.html#guard">Inspect that run and Qwen’s 12 vetoes</a>.</p>
 <p><em>I used <a rel="noreferrer" href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF">Qwen2.5</a>, <a rel="noreferrer" href="https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct">SmolLM2</a>, <a rel="noreferrer" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, <a rel="noreferrer" href="https://sqlite.org/">SQLite</a> and <a rel="noreferrer" href="https://github.com/getsentry/sentry-python">Sentry Python</a>. I used AI assistance for development, analysis and editing.</em></p></article></main>
 <footer><a href="#article">Back to the top ↑</a><a href="Evidence-kit.zip" download>Evidence kit ↓</a><a class="cta" href="DecisionLab.html">Decide for A and B →</a></footer>
 </body></html>
