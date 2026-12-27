@@ -1,0 +1,3 @@
+# Optional original demo renderer. ffmpeg/libx264 and usable fonts are separate system prerequisites.
+Pillow==13.0.0
+numpy==2.3.5
