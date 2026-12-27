@@ -1,0 +1,15 @@
+# SQLite extension pre-inference source/config freeze
+UTC: 2026-12-27T01:15:25Z
+
+Models: Qwen2.5-1.5B-Instruct-Q4_K_M, SmolLM2-1.7B-Instruct-Q4_K_M; temp0; seed42; top_p1; max128; threads6; local CPU; sentry-sdk3.1.0
+e40ba427332f5ce553ee9e9b13e8cc8d2c4c405107dbb82aa03d76f774bcff31  sqlite_agent.py
+48a668a4d662aa077e11c0248994b89fa058b3c4ceb348a30279091dd08702de  test_sqlite_agent.py
+b6e7c8491fdec4e0f0218d0e129360d6bb8d05349ecaf6e413c53db91f932ee9  agent.py
+b632a8a22faf4874e1dad12b84b275d9dc9d5afec955de247a86cbe85948c417  fixtures.py
+edc5f4609c3ba91d9301ee3cbec0fe4d662d8cbf307970c5d525b5bc44042c51  model.py
+278fb1da5fd3059810742f7124406201c950e385f57ae60ca67b0d290730cdee  tracing.py
+063966027bc3fd8bae45084c8c06f4d28a74a90dd15d2a747f8541e97a07b91d  sqlite_extension/PREREGISTRATION.md
+24967d68ba997cf4b903932b7d1baef829e5b2af824e4cb07088507bc56689c9  sqlite_extension/setup_smollm2.sh
+6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  .local-model/qwen2.5-1.5b-instruct-q4_k_m.gguf
+decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33  .local-model/smollm2/smollm2-1.7b-instruct-q4_k_m.gguf
+951bc946345dbd7a290e7eef5ef73bb9179bc305dbcb82f520fadd76ded4915d  .local-model/llama.tar.gz

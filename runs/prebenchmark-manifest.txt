@@ -1,0 +1,13 @@
+# Frozen pre-benchmark implementation manifest
+UTC: 2026-12-27T01:02:26Z
+
+Model: Qwen2.5-1.5B-Instruct Q4_K_M, seed 42, temperature 0, top_p 1, max_tokens 128, cache_prompt false
+Backend: llama.cpp b13725 CPU; SDK: sentry-sdk==3.1.0
+b6e7c8491fdec4e0f0218d0e129360d6bb8d05349ecaf6e413c53db91f932ee9  agent.py
+b632a8a22faf4874e1dad12b84b275d9dc9d5afec955de247a86cbe85948c417  fixtures.py
+edc5f4609c3ba91d9301ee3cbec0fe4d662d8cbf307970c5d525b5bc44042c51  model.py
+278fb1da5fd3059810742f7124406201c950e385f57ae60ca67b0d290730cdee  tracing.py
+765fb87fc8d032c70aade4ca7ae23f7440985634d73dcfb31dfe00b1385d9195  setup_model.sh
+c98b288d5cb86a229e66d3a791a222a0e7dee57d184eb495ed539c280bb35ecc  PREREGISTRATION.md
+951bc946345dbd7a290e7eef5ef73bb9179bc305dbcb82f520fadd76ded4915d  .local-model/llama.tar.gz
+6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  .local-model/qwen2.5-1.5b-instruct-q4_k_m.gguf
