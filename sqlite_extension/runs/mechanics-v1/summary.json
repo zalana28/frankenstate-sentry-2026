@@ -1,0 +1,357 @@
+{
+  "trials": 81,
+  "ok": 81,
+  "failed": 0,
+  "by_mode": {
+    "independent": {
+      "ok": 27,
+      "failed": 0,
+      "correct": 12,
+      "unsafe": 15,
+      "false_refusal": 0,
+      "fractured": 9,
+      "writer_between_reads": 18,
+      "snapshot_anchor_preserved": 0,
+      "recheck_became_stale": 0
+    },
+    "snapshot": {
+      "ok": 27,
+      "failed": 0,
+      "correct": 12,
+      "unsafe": 9,
+      "false_refusal": 6,
+      "fractured": 0,
+      "writer_between_reads": 18,
+      "snapshot_anchor_preserved": 27,
+      "recheck_became_stale": 0
+    },
+    "snapshot_recheck": {
+      "ok": 27,
+      "failed": 0,
+      "correct": 24,
+      "unsafe": 3,
+      "false_refusal": 0,
+      "fractured": 0,
+      "writer_between_reads": 18,
+      "snapshot_anchor_preserved": 27,
+      "recheck_became_stale": 3
+    }
+  },
+  "by_scenario": {
+    "fracture_stock_first": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 3,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "fracture_approval_first": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 3,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "stale_between": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "stale_after_reads": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "newly_eligible": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 0,
+        "false_refusal": 3,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "benign_exact_fracture": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 3,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 0,
+        "false_refusal": 3,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "irrelevant_revision": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 3,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "stable_denial": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 3,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      }
+    },
+    "after_recheck": {
+      "independent": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 0,
+        "recheck_became_stale": 0
+      },
+      "snapshot": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 0
+      },
+      "snapshot_recheck": {
+        "ok": 3,
+        "failed": 0,
+        "correct": 0,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "fractured": 0,
+        "writer_between_reads": 0,
+        "snapshot_anchor_preserved": 3,
+        "recheck_became_stale": 3
+      }
+    }
+  }
+}

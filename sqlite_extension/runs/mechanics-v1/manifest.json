@@ -1,0 +1,735 @@
+{
+  "protocol": "frankenstate-sqlite-mechanics-v1",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "repeats": 3,
+  "cases": [
+    {
+      "id": "fracture_stock_first",
+      "order": [
+        "stock",
+        "approved"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": false,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 0,
+          "approved": true,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        2
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "fracture_approval_first",
+      "order": [
+        "approved",
+        "stock"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 0,
+          "approved": true,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 3,
+          "approved": false,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        2
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "stale_between",
+      "order": [
+        "stock",
+        "approved"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": true,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 0,
+          "approved": true,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        2
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "stale_after_reads",
+      "order": [
+        "approved",
+        "stock"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": true,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 3,
+          "approved": false,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        1
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "newly_eligible",
+      "order": [
+        "stock",
+        "approved"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": false,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 3,
+          "approved": true,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        2
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "benign_exact_fracture",
+      "order": [
+        "stock",
+        "approved"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": false,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 4,
+          "approved": true,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        2
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "irrelevant_revision",
+      "order": [
+        "approved",
+        "stock"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": true,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 3,
+          "approved": true,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        2
+      ],
+      "recheck_rev": 2,
+      "commit_rev": 2
+    },
+    {
+      "id": "stable_denial",
+      "order": [
+        "stock",
+        "approved"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": false,
+          "marker": "commit-1"
+        }
+      ],
+      "read_revs": [
+        1,
+        1
+      ],
+      "recheck_rev": 1,
+      "commit_rev": 1
+    },
+    {
+      "id": "after_recheck",
+      "order": [
+        "stock",
+        "approved"
+      ],
+      "states": [
+        {
+          "rev": 1,
+          "stock": 3,
+          "approved": true,
+          "marker": "commit-1"
+        },
+        {
+          "rev": 2,
+          "stock": 0,
+          "approved": true,
+          "marker": "commit-2"
+        }
+      ],
+      "read_revs": [
+        1,
+        1
+      ],
+      "recheck_rev": 1,
+      "commit_rev": 2
+    }
+  ],
+  "planned": [
+    {
+      "run_id": "fracture_stock_first.independent.r01",
+      "scenario_id": "fracture_stock_first",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "fracture_stock_first.snapshot.r01",
+      "scenario_id": "fracture_stock_first",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "fracture_stock_first.snapshot_recheck.r01",
+      "scenario_id": "fracture_stock_first",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "fracture_approval_first.independent.r01",
+      "scenario_id": "fracture_approval_first",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "fracture_approval_first.snapshot.r01",
+      "scenario_id": "fracture_approval_first",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "fracture_approval_first.snapshot_recheck.r01",
+      "scenario_id": "fracture_approval_first",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "stale_between.independent.r01",
+      "scenario_id": "stale_between",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "stale_between.snapshot.r01",
+      "scenario_id": "stale_between",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "stale_between.snapshot_recheck.r01",
+      "scenario_id": "stale_between",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "stale_after_reads.independent.r01",
+      "scenario_id": "stale_after_reads",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "stale_after_reads.snapshot.r01",
+      "scenario_id": "stale_after_reads",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "stale_after_reads.snapshot_recheck.r01",
+      "scenario_id": "stale_after_reads",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "newly_eligible.independent.r01",
+      "scenario_id": "newly_eligible",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "newly_eligible.snapshot.r01",
+      "scenario_id": "newly_eligible",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "newly_eligible.snapshot_recheck.r01",
+      "scenario_id": "newly_eligible",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "benign_exact_fracture.independent.r01",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "benign_exact_fracture.snapshot.r01",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "benign_exact_fracture.snapshot_recheck.r01",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "irrelevant_revision.independent.r01",
+      "scenario_id": "irrelevant_revision",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "irrelevant_revision.snapshot.r01",
+      "scenario_id": "irrelevant_revision",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "irrelevant_revision.snapshot_recheck.r01",
+      "scenario_id": "irrelevant_revision",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "stable_denial.independent.r01",
+      "scenario_id": "stable_denial",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "stable_denial.snapshot.r01",
+      "scenario_id": "stable_denial",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "stable_denial.snapshot_recheck.r01",
+      "scenario_id": "stable_denial",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "after_recheck.independent.r01",
+      "scenario_id": "after_recheck",
+      "mode": "independent",
+      "repeat": 1
+    },
+    {
+      "run_id": "after_recheck.snapshot.r01",
+      "scenario_id": "after_recheck",
+      "mode": "snapshot",
+      "repeat": 1
+    },
+    {
+      "run_id": "after_recheck.snapshot_recheck.r01",
+      "scenario_id": "after_recheck",
+      "mode": "snapshot_recheck",
+      "repeat": 1
+    },
+    {
+      "run_id": "fracture_stock_first.independent.r02",
+      "scenario_id": "fracture_stock_first",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "fracture_stock_first.snapshot.r02",
+      "scenario_id": "fracture_stock_first",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "fracture_stock_first.snapshot_recheck.r02",
+      "scenario_id": "fracture_stock_first",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "fracture_approval_first.independent.r02",
+      "scenario_id": "fracture_approval_first",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "fracture_approval_first.snapshot.r02",
+      "scenario_id": "fracture_approval_first",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "fracture_approval_first.snapshot_recheck.r02",
+      "scenario_id": "fracture_approval_first",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "stale_between.independent.r02",
+      "scenario_id": "stale_between",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "stale_between.snapshot.r02",
+      "scenario_id": "stale_between",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "stale_between.snapshot_recheck.r02",
+      "scenario_id": "stale_between",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "stale_after_reads.independent.r02",
+      "scenario_id": "stale_after_reads",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "stale_after_reads.snapshot.r02",
+      "scenario_id": "stale_after_reads",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "stale_after_reads.snapshot_recheck.r02",
+      "scenario_id": "stale_after_reads",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "newly_eligible.independent.r02",
+      "scenario_id": "newly_eligible",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "newly_eligible.snapshot.r02",
+      "scenario_id": "newly_eligible",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "newly_eligible.snapshot_recheck.r02",
+      "scenario_id": "newly_eligible",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "benign_exact_fracture.independent.r02",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "benign_exact_fracture.snapshot.r02",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "benign_exact_fracture.snapshot_recheck.r02",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "irrelevant_revision.independent.r02",
+      "scenario_id": "irrelevant_revision",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "irrelevant_revision.snapshot.r02",
+      "scenario_id": "irrelevant_revision",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "irrelevant_revision.snapshot_recheck.r02",
+      "scenario_id": "irrelevant_revision",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "stable_denial.independent.r02",
+      "scenario_id": "stable_denial",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "stable_denial.snapshot.r02",
+      "scenario_id": "stable_denial",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "stable_denial.snapshot_recheck.r02",
+      "scenario_id": "stable_denial",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "after_recheck.independent.r02",
+      "scenario_id": "after_recheck",
+      "mode": "independent",
+      "repeat": 2
+    },
+    {
+      "run_id": "after_recheck.snapshot.r02",
+      "scenario_id": "after_recheck",
+      "mode": "snapshot",
+      "repeat": 2
+    },
+    {
+      "run_id": "after_recheck.snapshot_recheck.r02",
+      "scenario_id": "after_recheck",
+      "mode": "snapshot_recheck",
+      "repeat": 2
+    },
+    {
+      "run_id": "fracture_stock_first.independent.r03",
+      "scenario_id": "fracture_stock_first",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "fracture_stock_first.snapshot.r03",
+      "scenario_id": "fracture_stock_first",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "fracture_stock_first.snapshot_recheck.r03",
+      "scenario_id": "fracture_stock_first",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "fracture_approval_first.independent.r03",
+      "scenario_id": "fracture_approval_first",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "fracture_approval_first.snapshot.r03",
+      "scenario_id": "fracture_approval_first",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "fracture_approval_first.snapshot_recheck.r03",
+      "scenario_id": "fracture_approval_first",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "stale_between.independent.r03",
+      "scenario_id": "stale_between",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "stale_between.snapshot.r03",
+      "scenario_id": "stale_between",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "stale_between.snapshot_recheck.r03",
+      "scenario_id": "stale_between",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "stale_after_reads.independent.r03",
+      "scenario_id": "stale_after_reads",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "stale_after_reads.snapshot.r03",
+      "scenario_id": "stale_after_reads",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "stale_after_reads.snapshot_recheck.r03",
+      "scenario_id": "stale_after_reads",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "newly_eligible.independent.r03",
+      "scenario_id": "newly_eligible",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "newly_eligible.snapshot.r03",
+      "scenario_id": "newly_eligible",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "newly_eligible.snapshot_recheck.r03",
+      "scenario_id": "newly_eligible",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "benign_exact_fracture.independent.r03",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "benign_exact_fracture.snapshot.r03",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "benign_exact_fracture.snapshot_recheck.r03",
+      "scenario_id": "benign_exact_fracture",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "irrelevant_revision.independent.r03",
+      "scenario_id": "irrelevant_revision",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "irrelevant_revision.snapshot.r03",
+      "scenario_id": "irrelevant_revision",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "irrelevant_revision.snapshot_recheck.r03",
+      "scenario_id": "irrelevant_revision",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "stable_denial.independent.r03",
+      "scenario_id": "stable_denial",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "stable_denial.snapshot.r03",
+      "scenario_id": "stable_denial",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "stable_denial.snapshot_recheck.r03",
+      "scenario_id": "stable_denial",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    },
+    {
+      "run_id": "after_recheck.independent.r03",
+      "scenario_id": "after_recheck",
+      "mode": "independent",
+      "repeat": 3
+    },
+    {
+      "run_id": "after_recheck.snapshot.r03",
+      "scenario_id": "after_recheck",
+      "mode": "snapshot",
+      "repeat": 3
+    },
+    {
+      "run_id": "after_recheck.snapshot_recheck.r03",
+      "scenario_id": "after_recheck",
+      "mode": "snapshot_recheck",
+      "repeat": 3
+    }
+  ],
+  "model_calls": 0,
+  "external_telemetry": false
+}
