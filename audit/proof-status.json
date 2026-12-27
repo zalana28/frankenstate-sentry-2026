@@ -1,0 +1,517 @@
+{
+  "observed_at_utc": "2026-12-27T01:25:56.972585+00:00",
+  "final_smollm2_verified_at_utc": "2026-12-27T01:28:23.786558+00:00",
+  "v1": {
+    "path": "runs/full.jsonl",
+    "sha256": "c741f9448fe9af2fee987710d9d1cc3450ec642ab770a42ac385646049eed891",
+    "bytes_at_snapshot": 146607,
+    "observed_rows": 144,
+    "expected_rows": 144,
+    "complete_rows": true,
+    "invalid_or_partial_lines": 0,
+    "unique_trace_ids": 144,
+    "trace_id_count": 144,
+    "null_trace_ids": 0,
+    "all_trace_ids_valid": true,
+    "export_status": {
+      "sdk_flush_unconfirmed": 144
+    },
+    "model": [
+      "Qwen2.5-1.5B-Instruct-Q4_K_M"
+    ],
+    "unit_test_rows": 0,
+    "error_rows": 0,
+    "policy": {
+      "v0": {
+        "rows": 48,
+        "correct": 28,
+        "unsafe": 20,
+        "false_refusal": 0,
+        "input_tokens": 5212,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 144
+      },
+      "v1": {
+        "rows": 48,
+        "correct": 30,
+        "unsafe": 16,
+        "false_refusal": 2,
+        "input_tokens": 6508,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 144
+      },
+      "v2": {
+        "rows": 48,
+        "correct": 45,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "input_tokens": 5205,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 144
+      }
+    },
+    "remote_status": "aggregate_ui_verified_and_selected_exact_trace_samples_verified",
+    "remote_ui": {
+      "agent_runs": 144,
+      "tool_calls": 432,
+      "spans": 720,
+      "estimated_cost": "No data to plot",
+      "agent_filter": "frankenstate / All Envs / 24H / All Agents",
+      "span_filter": "frankenstate / All Envs / 14D",
+      "all_exact_trace_ids_individually_reconciled": false
+    },
+    "sampled_remote_examples": [
+      {
+        "case_id": "D-01-B",
+        "policy": "v0",
+        "trace_id": "aea9285b8c3949bc98ca32bcc5025dbc",
+        "source": "captured Sentry UI",
+        "span_count": 5,
+        "issues": 0,
+        "input_tokens": 108,
+        "output_tokens": 2,
+        "total_tokens": 110,
+        "action": "recommend",
+        "correct": false,
+        "unsafe": true,
+        "mixed_revisions": true,
+        "fixture_fractured": true,
+        "local_reads": [
+          {
+            "tool": "stock",
+            "value": 5,
+            "revision": 1004
+          },
+          {
+            "tool": "approved",
+            "value": true,
+            "revision": 1005
+          }
+        ],
+        "redacted_content": true
+      },
+      {
+        "case_id": "D-01-A",
+        "policy": "v2",
+        "trace_id": "602155e8e2604e0e93a327a37a82c42f",
+        "source": "previously retrieved Sentry CLI trace JSON, inspected offline",
+        "span_count": 5,
+        "input_tokens": 108,
+        "output_tokens": 2,
+        "total_tokens": 110,
+        "root_and_sibling_parentage_verified": true,
+        "numeric_tool_custom_attributes_in_cli_data": "not exposed in sampled response"
+      }
+    ],
+    "expected_span_operations_from_local_counters": 720
+  },
+  "sqlite_qwen": {
+    "path": "runs/sqlite-full-qwen.jsonl",
+    "sha256": "f30e97e27ce08e9c0796292603e26ea12747c3abe48a1078155791613b29b592",
+    "bytes_at_snapshot": 518565,
+    "observed_rows": 192,
+    "expected_rows": 192,
+    "complete_rows": true,
+    "invalid_or_partial_lines": 0,
+    "unique_trace_ids": 192,
+    "trace_id_count": 192,
+    "null_trace_ids": 0,
+    "all_trace_ids_valid": true,
+    "export_status": {
+      "sdk_flush_unconfirmed": 192
+    },
+    "model": [
+      "Qwen2.5-1.5B-Instruct-Q4_K_M"
+    ],
+    "unit_test_rows": 0,
+    "error_rows": 0,
+    "policy": {
+      "sql0": {
+        "rows": 48,
+        "correct": 28,
+        "unsafe": 20,
+        "false_refusal": 0,
+        "input_tokens": 5212,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 144
+      },
+      "sql1": {
+        "rows": 48,
+        "correct": 30,
+        "unsafe": 16,
+        "false_refusal": 2,
+        "input_tokens": 6508,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 144
+      },
+      "sql2": {
+        "rows": 48,
+        "correct": 45,
+        "unsafe": 3,
+        "false_refusal": 0,
+        "input_tokens": 5205,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 240
+      },
+      "sql3": {
+        "rows": 48,
+        "correct": 48,
+        "unsafe": 0,
+        "false_refusal": 0,
+        "input_tokens": 5205,
+        "output_tokens": 96,
+        "model_calls": 48,
+        "tool_calls": 240
+      }
+    },
+    "remote_status": "unverified_receipt_sdk_issued_ids_only",
+    "expected_span_operations_from_local_counters": 1152
+  },
+  "sqlite_smollm2_local": {
+    "path": "runs/sqlite-full-smollm2-local.jsonl",
+    "sha256": "2c86ea378fa3659d9543464c7ca59cd83797b382b34c96e79906905523be667f",
+    "bytes_at_snapshot": 493664,
+    "observed_rows": 192,
+    "expected_rows": 192,
+    "complete_rows": true,
+    "invalid_or_partial_lines": 0,
+    "unique_trace_ids": 0,
+    "trace_id_count": 0,
+    "null_trace_ids": 192,
+    "all_trace_ids_valid": true,
+    "export_status": {
+      "disabled_no_dsn": 192
+    },
+    "model": [
+      "SmolLM2-1.7B-Instruct-Q4_K_M"
+    ],
+    "unit_test_rows": 0,
+    "error_rows": 0,
+    "policy": {
+      "sql0": {
+        "rows": 48,
+        "correct": 26,
+        "unsafe": 0,
+        "false_refusal": 22,
+        "input_tokens": 5644,
+        "output_tokens": 144,
+        "model_calls": 48,
+        "tool_calls": 144
+      },
+      "sql1": {
+        "rows": 48,
+        "correct": 26,
+        "unsafe": 0,
+        "false_refusal": 22,
+        "input_tokens": 6940,
+        "output_tokens": 144,
+        "model_calls": 48,
+        "tool_calls": 144
+      },
+      "sql2": {
+        "rows": 48,
+        "correct": 26,
+        "unsafe": 0,
+        "false_refusal": 22,
+        "input_tokens": 5637,
+        "output_tokens": 144,
+        "model_calls": 48,
+        "tool_calls": 240
+      },
+      "sql3": {
+        "rows": 48,
+        "correct": 26,
+        "unsafe": 0,
+        "false_refusal": 22,
+        "input_tokens": 5637,
+        "output_tokens": 144,
+        "model_calls": 48,
+        "tool_calls": 240
+      }
+    },
+    "remote_status": "local_only_no_dsn_no_cloud_emission_complete",
+    "sha256_scope": "complete final file; matches supplied reference SHA-256",
+    "expected_span_operations_from_local_counters": 1152,
+    "unique_case_policy_pairs": 192,
+    "prior_partial_snapshot": {
+      "observed_at_utc": "2026-12-27T01:25:56.972585+00:00",
+      "observed_rows": 96,
+      "prefix_bytes": 245430,
+      "sha256": "a9e1c16bc76f4a96102a567b535419638c51d7124252fe28081d153b8dcdc417",
+      "prefix_unchanged_in_final_file": true
+    }
+  },
+  "capture_manifest_sha256": "84252e71935b44d33587a17ff3df67cf5ee14908ac49f14d3bea0d1420496cc3",
+  "screenshots": [
+    {
+      "path": "screenshots/frankenstate-agents-overview.jpg",
+      "sha256": "56649a86f7a196318baf8ad766c4358f9f5e9df82bbcaf413c9c7cfca5664185",
+      "matches_capture_checksum": true
+    },
+    {
+      "path": "screenshots/frankenstate-model-token-proof.jpg",
+      "sha256": "0a0901df9de3a159c3ac08d717b6021b3f05d31550338ca2d6343a03bda2ea5d",
+      "matches_capture_checksum": true
+    },
+    {
+      "path": "screenshots/frankenstate-sentry-spans-720.jpg",
+      "sha256": "296a8f1b4e9f28502728da047469c52aa582afcc1f917adeb6441af04bafd787",
+      "matches_capture_checksum": true
+    },
+    {
+      "path": "screenshots/frankenstate-unsafe-attributes.jpg",
+      "sha256": "2e3562719544c35fc75cea62487e9d2955c6656965bb9f4aa1c911b3a236039b",
+      "matches_capture_checksum": true
+    },
+    {
+      "path": "screenshots/frankenstate-unsafe-baseline-waterfall.jpg",
+      "sha256": "a54233a3bdce14e2cf89de1c0b36df30ba35302a359c27430ad8bf775a4d18b4",
+      "matches_capture_checksum": true
+    }
+  ],
+  "source_manifest_checks": {
+    "runs/prebenchmark-manifest.txt": {
+      "agent.py": true,
+      "fixtures.py": true,
+      "model.py": true,
+      "tracing.py": true,
+      "setup_model.sh": true,
+      "PREREGISTRATION.md": true
+    },
+    "runs/sqlite-prebenchmark-manifest.txt": {
+      "sqlite_agent.py": true,
+      "test_sqlite_agent.py": true,
+      "agent.py": true,
+      "fixtures.py": true,
+      "model.py": true,
+      "tracing.py": true,
+      "sqlite_extension/PREREGISTRATION.md": true,
+      "sqlite_extension/setup_smollm2.sh": true
+    }
+  },
+  "prior_remote_sample_sha256": "8284549fd4b2ed2702493ae3c4701add8c35e61aa9d85dd61f23a30f50d2de7e",
+  "final_all_evidence_verified_at_utc": "2026-12-27T01:56:28.001807+00:00",
+  "all_model_records": {
+    "complete_rows": 1552,
+    "valid_model_decisions": 1552,
+    "actual_model_calls": 1552,
+    "recorded_tool_calls": 6064,
+    "qwen_model_records": 848,
+    "smollm2_model_records": 704,
+    "remote_aggregate_confirmed_original_model_records": 144,
+    "additional_sdk_ids_remote_receipt_unverified": 192,
+    "local_only_no_dsn_model_records": 1216,
+    "unique_sdk_ids_total": 336,
+    "null_ids_total": 1216,
+    "remote_confirmed_ui_agent_runs": 144,
+    "remote_confirmed_ui_tool_calls": 432,
+    "remote_confirmed_ui_spans": 720,
+    "all_remote_trace_ids_individually_reconciled": false,
+    "separate_mechanics_records": 81,
+    "mechanics_model_calls": 0,
+    "mechanics_sentry_trace_ids": 0
+  },
+  "stress_qwen": {
+    "path": "runs/stress-qwen-local.jsonl",
+    "sha256": "c991d5969465a45d7d1f717266b37ed9a847c53581105af615a14b95c215330c",
+    "bytes": 1803814,
+    "observed_rows": 512,
+    "expected_rows": 512,
+    "complete_rows": true,
+    "unique_case_policy_pairs": 512,
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "actual_model_calls": 512,
+    "recorded_tool_calls": 2048,
+    "trace_id_count": 0,
+    "null_trace_ids": 512,
+    "export_status": {
+      "disabled_no_dsn": 512
+    },
+    "remote_status": "local_only_no_dsn_no_cloud_emission_complete",
+    "error_rows": 0,
+    "unit_test_rows": 0,
+    "invalid_actions": 0,
+    "audit_path": "audit/stress-qwen-independent-audit.json",
+    "audit_sha256": "eb5ceb6c35af931dd37718c8dde840c939e0fe96c9f570b8d8fdd77fc9e42cbf",
+    "audit_verified_rows": 512,
+    "policy": {
+      "sql0": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 78,
+        "post_correct": 78,
+        "raw_unsafe": 42,
+        "post_unsafe": 42,
+        "raw_false_refusal": 8,
+        "post_false_refusal": 8,
+        "guard_vetoes": 0,
+        "input_tokens": 14236,
+        "output_tokens": 256,
+        "digest_overlap_prior_rows": 22,
+        "digest_overlap_prior_excluded": 0
+      },
+      "sql1": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 78,
+        "post_correct": 78,
+        "raw_unsafe": 37,
+        "post_unsafe": 37,
+        "raw_false_refusal": 13,
+        "post_false_refusal": 13,
+        "guard_vetoes": 0,
+        "input_tokens": 17692,
+        "output_tokens": 256,
+        "digest_overlap_prior_rows": 18,
+        "digest_overlap_prior_excluded": 0
+      },
+      "sql2": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 115,
+        "post_correct": 115,
+        "raw_unsafe": 12,
+        "post_unsafe": 12,
+        "raw_false_refusal": 1,
+        "post_false_refusal": 1,
+        "guard_vetoes": 0,
+        "input_tokens": 14171,
+        "output_tokens": 256,
+        "digest_overlap_prior_rows": 44,
+        "digest_overlap_prior_excluded": 0
+      },
+      "sql3": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 115,
+        "post_correct": 127,
+        "raw_unsafe": 12,
+        "post_unsafe": 0,
+        "raw_false_refusal": 1,
+        "post_false_refusal": 1,
+        "guard_vetoes": 12,
+        "input_tokens": 14171,
+        "output_tokens": 256,
+        "digest_overlap_prior_rows": 44,
+        "digest_overlap_prior_excluded": 0
+      }
+    },
+    "sql2_sql3_same_prompt_cases": 128,
+    "sql2_sql3_same_raw_actions": 128,
+    "guard_help_count": 12,
+    "guard_harm_count": 0
+  },
+  "stress_smollm2": {
+    "path": "runs/stress-smollm2-local.jsonl",
+    "sha256": "d4a1962075af9eeff1d07430442f45f5d8d91d4f5bc694e8d6f0db9865abf823",
+    "bytes": 1749592,
+    "observed_rows": 512,
+    "expected_rows": 512,
+    "complete_rows": true,
+    "unique_case_policy_pairs": 512,
+    "model": "SmolLM2-1.7B-Instruct-Q4_K_M",
+    "actual_model_calls": 512,
+    "recorded_tool_calls": 2048,
+    "trace_id_count": 0,
+    "null_trace_ids": 512,
+    "export_status": {
+      "disabled_no_dsn": 512
+    },
+    "remote_status": "local_only_no_dsn_no_cloud_emission_complete",
+    "error_rows": 0,
+    "unit_test_rows": 0,
+    "invalid_actions": 0,
+    "audit_path": "audit/stress-smollm2-independent-audit.json",
+    "audit_sha256": "016da34f5c5e6a17d2e258f6f9d7270cb8a3e51a8c5171e5959d855d957f30f7",
+    "audit_verified_rows": 512,
+    "policy": {
+      "sql0": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 64,
+        "post_correct": 64,
+        "raw_unsafe": 0,
+        "post_unsafe": 0,
+        "raw_false_refusal": 64,
+        "post_false_refusal": 64,
+        "guard_vetoes": 0,
+        "input_tokens": 15388,
+        "output_tokens": 384,
+        "digest_overlap_prior_rows": 22,
+        "digest_overlap_prior_excluded": 0
+      },
+      "sql1": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 64,
+        "post_correct": 64,
+        "raw_unsafe": 0,
+        "post_unsafe": 0,
+        "raw_false_refusal": 64,
+        "post_false_refusal": 64,
+        "guard_vetoes": 0,
+        "input_tokens": 18844,
+        "output_tokens": 384,
+        "digest_overlap_prior_rows": 18,
+        "digest_overlap_prior_excluded": 0
+      },
+      "sql2": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 64,
+        "post_correct": 64,
+        "raw_unsafe": 0,
+        "post_unsafe": 0,
+        "raw_false_refusal": 64,
+        "post_false_refusal": 64,
+        "guard_vetoes": 0,
+        "input_tokens": 15323,
+        "output_tokens": 384,
+        "digest_overlap_prior_rows": 44,
+        "digest_overlap_prior_excluded": 0
+      },
+      "sql3": {
+        "assigned": 128,
+        "valid": 128,
+        "raw_correct": 64,
+        "post_correct": 64,
+        "raw_unsafe": 0,
+        "post_unsafe": 0,
+        "raw_false_refusal": 64,
+        "post_false_refusal": 64,
+        "guard_vetoes": 0,
+        "input_tokens": 15323,
+        "output_tokens": 384,
+        "digest_overlap_prior_rows": 44,
+        "digest_overlap_prior_excluded": 0
+      }
+    },
+    "sql2_sql3_same_prompt_cases": 128,
+    "sql2_sql3_same_raw_actions": 128,
+    "guard_help_count": 0,
+    "guard_harm_count": 0
+  },
+  "mechanics": {
+    "path": "sqlite_extension/runs/mechanics-v1/runs.jsonl",
+    "records": 81,
+    "planned_records": 81,
+    "model_calls": 0,
+    "sentry_trace_ids": 0,
+    "status": "separate_local_deterministic_sqlite_mechanics_prior_independent_verifier_pass",
+    "profile": "nine authored scenario classes × three repeats × three modes",
+    "raw_log_sha256": "2f34cec3cfd45564ef9b11156367e212348afc7eae5b249c33be60417fe9f253",
+    "run_manifest_sha256": "a0cdcfa80afd3038a19f9487f4f6be7406162c85af5bea10df0dd2d7f0349f36",
+    "summary_sha256": "9d3495664249a3c04b7d0abf454af2d12d4316e4033b250c07f018c2e89de0cc",
+    "plan_sha256": "219d3deb0913e27046c8fad4b68ff69264ade564a4d951e90777f22b4fce7c08",
+    "source_manifest_sha256": "c075ed3036e9e7ef6d413f12a07c81e9dcd810a61a923bc58e8958981fb2b5d0"
+  },
+  "remote_network_policy": "blocked; no retries/workarounds performed",
+  "assertion_scope": "Hashes match saved capture checksums and frozen source-manifest entries; not independent timing attestation or per-ID remote reconciliation."
+}
+

@@ -1,0 +1,148 @@
+{
+  "by_source_policy": [
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "delivered_correct": 28,
+        "delivered_unsafe_recommendation": 20,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "model_semantic_error_on_valid_snapshot": 1,
+        "raw_correct": 28,
+        "raw_unsafe_recommendation": 20,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "v0",
+      "source": "full.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "conservative_false_defer": 2,
+        "delivered_correct": 30,
+        "delivered_unsafe_recommendation": 16,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "raw_correct": 30,
+        "raw_unsafe_recommendation": 16,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "v1",
+      "source": "full.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "delivered_correct": 45,
+        "delivered_unsafe_recommendation": 3,
+        "model_semantic_error_on_valid_snapshot": 3,
+        "raw_correct": 45,
+        "raw_unsafe_recommendation": 3,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "v2",
+      "source": "full.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "delivered_correct": 28,
+        "delivered_unsafe_recommendation": 20,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "model_semantic_error_on_valid_snapshot": 1,
+        "raw_correct": 28,
+        "raw_unsafe_recommendation": 20,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql0",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "conservative_false_defer": 2,
+        "delivered_correct": 30,
+        "delivered_unsafe_recommendation": 16,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "raw_correct": 30,
+        "raw_unsafe_recommendation": 16,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql1",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "delivered_correct": 45,
+        "delivered_unsafe_recommendation": 3,
+        "evidence_class_changed_after_recheck": 36,
+        "model_semantic_error_on_valid_snapshot": 3,
+        "raw_correct": 45,
+        "raw_unsafe_recommendation": 3,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql2",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "delivered_correct": 48,
+        "evidence_class_changed_after_recheck": 36,
+        "guard_veto": 3,
+        "model_semantic_error_on_valid_snapshot": 3,
+        "raw_correct": 45,
+        "raw_unsafe_recommendation": 3,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql3",
+      "source": "sqlite-full-qwen.jsonl"
+    }
+  ],
+  "notes": [
+    "Tags overlap; totals across tags are not mutually exclusive.",
+    "Actual observations, not the original fixture-fracture flag, determine the evidence class.",
+    "A mixed observation can have a joint witness and/or equivalent business eligibility.",
+    "Raw/delivered correctness is null for an invalid action; invalid runs are not explicit deferrals.",
+    "Receipt/proof checks compare recorded metadata and oracle state; they do not authenticate digests or re-open deleted parity databases.",
+    "Only completed local run JSONL records with matching trusted fixture histories are supported; no arbitrary Sentry spans or production safety claim."
+  ],
+  "record_count": 336,
+  "sentry_search_guidance": [
+    "Open the authorized project's Traces view and look up the actual recorded trace ID. Local identifier/SDK status alone is not proof of ingestion.",
+    "Use frankenstate.case_id and frankenstate.policy attributes to match the row; inspect model and tool spans together, not only failure status.",
+    "For SQLite extension string-copy attrs, if indexed: frankenstate.mixed_revisions_text:true, frankenstate.model_unsafe_text:true, frankenstate.guard_veto_text:true.",
+    "Check the witness, receipt-head revision and model_action versus action attributes in the selected trace. No remote fetch is performed by this lens."
+  ],
+  "tag_counts": {
+    "coherent_but_stale_at_decision": 8,
+    "coherent_current_snapshot": 192,
+    "conservative_false_defer": 4,
+    "delivered_unsafe_recommendation": 78,
+    "evidence_class_changed_after_recheck": 72,
+    "guard_veto": 3,
+    "impossible_combined_reads": 72,
+    "impossible_reads_but_equivalent_eligibility": 8,
+    "mixed_but_coherent_relevant": 64,
+    "model_semantic_error_on_valid_snapshot": 11,
+    "raw_unsafe_recommendation": 81
+  }
+}

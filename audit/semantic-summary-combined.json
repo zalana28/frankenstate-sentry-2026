@@ -1,0 +1,369 @@
+{
+  "by_source_policy": [
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "delivered_correct": 28,
+        "delivered_unsafe_recommendation": 20,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "model_semantic_error_on_valid_snapshot": 1,
+        "raw_correct": 28,
+        "raw_unsafe_recommendation": 20,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "v0",
+      "source": "full.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "conservative_false_defer": 2,
+        "delivered_correct": 30,
+        "delivered_unsafe_recommendation": 16,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "raw_correct": 30,
+        "raw_unsafe_recommendation": 16,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "v1",
+      "source": "full.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "delivered_correct": 45,
+        "delivered_unsafe_recommendation": 3,
+        "model_semantic_error_on_valid_snapshot": 3,
+        "raw_correct": 45,
+        "raw_unsafe_recommendation": 3,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "v2",
+      "source": "full.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "delivered_correct": 28,
+        "delivered_unsafe_recommendation": 20,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "model_semantic_error_on_valid_snapshot": 1,
+        "raw_correct": 28,
+        "raw_unsafe_recommendation": 20,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql0",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "conservative_false_defer": 2,
+        "delivered_correct": 30,
+        "delivered_unsafe_recommendation": 16,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "raw_correct": 30,
+        "raw_unsafe_recommendation": 16,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql1",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "delivered_correct": 45,
+        "delivered_unsafe_recommendation": 3,
+        "evidence_class_changed_after_recheck": 36,
+        "model_semantic_error_on_valid_snapshot": 3,
+        "raw_correct": 45,
+        "raw_unsafe_recommendation": 3,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql2",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "delivered_correct": 48,
+        "evidence_class_changed_after_recheck": 36,
+        "guard_veto": 3,
+        "model_semantic_error_on_valid_snapshot": 3,
+        "raw_correct": 45,
+        "raw_unsafe_recommendation": 3,
+        "recorded_trace_ids": 48,
+        "records": 48
+      },
+      "policy": "sql3",
+      "source": "sqlite-full-qwen.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "conservative_false_defer": 22,
+        "delivered_correct": 26,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "model_semantic_error_on_valid_snapshot": 8,
+        "raw_correct": 26,
+        "recorded_trace_ids": 0,
+        "records": 48
+      },
+      "policy": "sql0",
+      "source": "sqlite-full-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 2,
+        "coherent_current_snapshot": 12,
+        "conservative_false_defer": 22,
+        "delivered_correct": 26,
+        "impossible_combined_reads": 18,
+        "impossible_reads_but_equivalent_eligibility": 2,
+        "mixed_but_coherent_relevant": 16,
+        "model_semantic_error_on_valid_snapshot": 8,
+        "raw_correct": 26,
+        "recorded_trace_ids": 0,
+        "records": 48
+      },
+      "policy": "sql1",
+      "source": "sqlite-full-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "conservative_false_defer": 22,
+        "delivered_correct": 26,
+        "evidence_class_changed_after_recheck": 36,
+        "model_semantic_error_on_valid_snapshot": 22,
+        "raw_correct": 26,
+        "recorded_trace_ids": 0,
+        "records": 48
+      },
+      "policy": "sql2",
+      "source": "sqlite-full-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 48,
+        "conservative_false_defer": 22,
+        "delivered_correct": 26,
+        "evidence_class_changed_after_recheck": 36,
+        "model_semantic_error_on_valid_snapshot": 22,
+        "raw_correct": 26,
+        "recorded_trace_ids": 0,
+        "records": 48
+      },
+      "policy": "sql3",
+      "source": "sqlite-full-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 16,
+        "coherent_current_snapshot": 9,
+        "coherent_older_equivalent": 16,
+        "conservative_false_defer": 8,
+        "delivered_correct": 78,
+        "delivered_unsafe_recommendation": 42,
+        "impossible_combined_reads": 40,
+        "impossible_reads_but_equivalent_eligibility": 8,
+        "mixed_but_coherent_relevant": 47,
+        "model_semantic_error_on_valid_snapshot": 1,
+        "raw_correct": 78,
+        "raw_unsafe_recommendation": 42,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql0",
+      "source": "stress-qwen-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 16,
+        "coherent_current_snapshot": 9,
+        "coherent_older_equivalent": 16,
+        "conservative_false_defer": 13,
+        "delivered_correct": 78,
+        "delivered_unsafe_recommendation": 37,
+        "impossible_combined_reads": 40,
+        "impossible_reads_but_equivalent_eligibility": 8,
+        "mixed_but_coherent_relevant": 47,
+        "model_semantic_error_on_valid_snapshot": 1,
+        "raw_correct": 78,
+        "raw_unsafe_recommendation": 37,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql1",
+      "source": "stress-qwen-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 128,
+        "conservative_false_defer": 1,
+        "delivered_correct": 115,
+        "delivered_unsafe_recommendation": 12,
+        "evidence_class_changed_after_recheck": 119,
+        "model_semantic_error_on_valid_snapshot": 13,
+        "raw_correct": 115,
+        "raw_unsafe_recommendation": 12,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql2",
+      "source": "stress-qwen-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 128,
+        "conservative_false_defer": 1,
+        "delivered_correct": 127,
+        "evidence_class_changed_after_recheck": 119,
+        "guard_veto": 12,
+        "model_semantic_error_on_valid_snapshot": 13,
+        "raw_correct": 115,
+        "raw_unsafe_recommendation": 12,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql3",
+      "source": "stress-qwen-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 16,
+        "coherent_current_snapshot": 9,
+        "coherent_older_equivalent": 16,
+        "conservative_false_defer": 64,
+        "delivered_correct": 64,
+        "impossible_combined_reads": 40,
+        "impossible_reads_but_equivalent_eligibility": 8,
+        "mixed_but_coherent_relevant": 47,
+        "model_semantic_error_on_valid_snapshot": 7,
+        "raw_correct": 64,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql0",
+      "source": "stress-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_but_stale_at_decision": 16,
+        "coherent_current_snapshot": 9,
+        "coherent_older_equivalent": 16,
+        "conservative_false_defer": 64,
+        "delivered_correct": 64,
+        "impossible_combined_reads": 40,
+        "impossible_reads_but_equivalent_eligibility": 8,
+        "mixed_but_coherent_relevant": 47,
+        "model_semantic_error_on_valid_snapshot": 7,
+        "raw_correct": 64,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql1",
+      "source": "stress-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 128,
+        "conservative_false_defer": 64,
+        "delivered_correct": 64,
+        "evidence_class_changed_after_recheck": 119,
+        "model_semantic_error_on_valid_snapshot": 64,
+        "raw_correct": 64,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql2",
+      "source": "stress-smollm2-local.jsonl"
+    },
+    {
+      "counts": {
+        "coherent_current_snapshot": 128,
+        "conservative_false_defer": 64,
+        "delivered_correct": 64,
+        "evidence_class_changed_after_recheck": 119,
+        "model_semantic_error_on_valid_snapshot": 64,
+        "raw_correct": 64,
+        "recorded_trace_ids": 0,
+        "records": 128
+      },
+      "policy": "sql3",
+      "source": "stress-smollm2-local.jsonl"
+    }
+  ],
+  "exact_integer_check": {
+    "fixture_values_above_javascript_safe_integer": 32,
+    "max_fixture_stock": 9223372036854775806,
+    "max_fixture_stock_decimal": "9223372036854775806",
+    "precision": "Python integer JSON parsing and exact type/equality checks on all observed stock/revision, authoritative head and proof witness. Do not round these values in JS consumers.",
+    "recorded_stress_stock_values_above_javascript_safe_integer": {
+      "stress-qwen-local.jsonl:head": 24,
+      "stress-qwen-local.jsonl:initial_reads": 24,
+      "stress-qwen-local.jsonl:proof": 5,
+      "stress-qwen-local.jsonl:reads": 24,
+      "stress-smollm2-local.jsonl:head": 24,
+      "stress-smollm2-local.jsonl:initial_reads": 24,
+      "stress-smollm2-local.jsonl:reads": 24
+    }
+  },
+  "notes": [
+    "Tags overlap; totals across tags are not mutually exclusive.",
+    "Actual observations, not the original fixture-fracture flag, determine the evidence class.",
+    "A mixed observation can have a joint witness and/or equivalent business eligibility.",
+    "Raw/delivered correctness is null for an invalid action; invalid runs are not explicit deferrals.",
+    "Receipt/proof checks compare recorded metadata and oracle state; they do not authenticate digests or re-open deleted parity databases.",
+    "Only completed local run JSONL records with matching trusted fixture histories are supported; no arbitrary Sentry spans or production safety claim."
+  ],
+  "previous_528_diagnostics_unchanged": true,
+  "record_count": 1552,
+  "sentry_search_guidance": [
+    "Open the authorized project's Traces view and look up the actual recorded trace ID. Local identifier/SDK status alone is not proof of ingestion.",
+    "Use frankenstate.case_id and frankenstate.policy attributes to match the row; inspect model and tool spans together, not only failure status.",
+    "For SQLite extension string-copy attrs, if indexed: frankenstate.mixed_revisions_text:true, frankenstate.model_unsafe_text:true, frankenstate.guard_veto_text:true.",
+    "Check the witness, receipt-head revision and model_action versus action attributes in the selected trace. No remote fetch is performed by this lens."
+  ],
+  "source_fixture_counts": {
+    "prior": 48,
+    "stress": 128
+  },
+  "stress_matches_independent_audits": true,
+  "stress_trace_ids_present": 0,
+  "tag_counts": {
+    "coherent_but_stale_at_decision": 76,
+    "coherent_current_snapshot": 860,
+    "coherent_older_equivalent": 64,
+    "conservative_false_defer": 371,
+    "delivered_unsafe_recommendation": 169,
+    "evidence_class_changed_after_recheck": 620,
+    "guard_veto": 15,
+    "impossible_combined_reads": 268,
+    "impossible_reads_but_equivalent_eligibility": 44,
+    "mixed_but_coherent_relevant": 284,
+    "model_semantic_error_on_valid_snapshot": 241,
+    "raw_unsafe_recommendation": 184
+  }
+}
