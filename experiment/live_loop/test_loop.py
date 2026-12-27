@@ -39,7 +39,8 @@ class LoopTest(unittest.TestCase):
         self.assertFalse(amounts[0] & amounts[1])
 
     def test_a_perfect_reader_still_fails_without_the_loop(self):
-        self.assertEqual(wrong("live0"), ({"never_joint", "closes_during_model"}, {"opens_during_model"}))
+        self.assertEqual(wrong("live0"), ({"never_joint", "closes_during_model"},
+                                          {"opens_between_reads", "opens_during_model"}))
         self.assertEqual(wrong("live1"), ({"closes_during_model"}, {"opens_between_reads", "opens_during_model"}))
         self.assertEqual(wrong("live2")[0], set())
         self.assertTrue(wrong("live2")[1])
