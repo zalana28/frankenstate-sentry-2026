@@ -1,0 +1,3821 @@
+{
+  "analysis_protocol": "pair-analysis-v1",
+  "audit_sha256": "0c319514c14ae2a39729e2bea9ec1cbf87a5daa9f104ecec7732b10c414cc810",
+  "bootstrap": {
+    "draws": 10000,
+    "method": "Whole-twin resampling with replacement within fixed split/family strata; central descriptive percentile range only.",
+    "percentile": "linear interpolation p*(n-1)",
+    "seed": 2026122704,
+    "stratum_pair_counts": {
+      "dev/approval_denied_control": 1,
+      "dev/benign_exact_fracture": 1,
+      "dev/impossible_positive": 8,
+      "dev/stale_after_read": 1,
+      "dev/zero_stock_control": 1,
+      "holdout/approval_denied_control": 1,
+      "holdout/benign_exact_fracture": 1,
+      "holdout/impossible_positive": 8,
+      "holdout/stale_after_read": 1,
+      "holdout/zero_stock_control": 1
+    }
+  },
+  "contrasts": {
+    "fresh_vs_independent": {
+      "after": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "before": {
+        "assigned": 48,
+        "correct": 28,
+        "correct_deferrals": 6,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 20
+      },
+      "correctness_transition_case_ids": {
+        "correct_to_correct": [
+          "D-01-A",
+          "D-02-B",
+          "D-03-A",
+          "D-04-A",
+          "D-05-A",
+          "D-06-A",
+          "D-07-B",
+          "D-08-A",
+          "D-09-A",
+          "D-09-B",
+          "D-11-B",
+          "D-12-A",
+          "D-12-B",
+          "H-01-B",
+          "H-02-A",
+          "H-03-B",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A",
+          "H-07-A",
+          "H-08-B",
+          "H-09-A",
+          "H-09-B",
+          "H-10-A",
+          "H-10-B",
+          "H-11-B",
+          "H-12-A",
+          "H-12-B"
+        ],
+        "correct_to_wrong": [],
+        "wrong_to_correct": [
+          "D-01-B",
+          "D-02-A",
+          "D-03-B",
+          "D-04-B",
+          "D-05-B",
+          "D-06-B",
+          "D-07-A",
+          "D-08-B",
+          "D-11-A",
+          "H-02-B",
+          "H-03-A",
+          "H-04-B",
+          "H-05-B",
+          "H-06-B",
+          "H-07-B",
+          "H-08-A",
+          "H-11-A"
+        ],
+        "wrong_to_wrong": [
+          "D-10-A",
+          "D-10-B",
+          "H-01-A"
+        ]
+      },
+      "correctness_transition_counts": {
+        "correct_to_correct": 28,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 17,
+        "wrong_to_wrong": 3
+      },
+      "descriptive_cluster_resampling_ranges_pp": {
+        "correct_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 35.4167,
+          "p2_5": 31.25,
+          "p97_5": 37.5
+        },
+        "eligible_acceptance_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 0.0,
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "false_deferral_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 0.0,
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "unsafe_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 65.3846,
+          "p2_5": 57.6923,
+          "p97_5": 69.2308
+        }
+      },
+      "eligible_action_transitions": {
+        "defer_to_defer": 0,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 0,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 22
+      },
+      "ineligible_action_transitions": {
+        "defer_to_defer": 6,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 17,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 3
+      },
+      "net_correct_change": 17,
+      "net_eligible_acceptance_change": 0,
+      "net_false_deferral_reduction": 0,
+      "net_invalid_change": 0,
+      "net_unsafe_reduction": 17,
+      "stratum_counts": {
+        "dev/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 0,
+            "correct_deferrals": 0,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 2
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 0,
+            "correct_deferrals": 0,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 2
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": [
+              "D-10-A",
+              "D-10-B"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 0,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 2
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-12-A",
+              "D-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 16,
+            "correct_deferrals": 8,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 0,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 8
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-01-A",
+              "D-02-B",
+              "D-03-A",
+              "D-04-A",
+              "D-05-A",
+              "D-06-A",
+              "D-07-B",
+              "D-08-A"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "D-01-B",
+              "D-02-A",
+              "D-03-B",
+              "D-04-B",
+              "D-05-B",
+              "D-06-B",
+              "D-07-A",
+              "D-08-B"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 8,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 8,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 8,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 8,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 8
+        },
+        "dev/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "D-11-A"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 1,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 1,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 1,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 1,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 1
+        },
+        "dev/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-09-A",
+              "D-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-10-A",
+              "H-10-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-12-A",
+              "H-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 15,
+            "correct_deferrals": 7,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 0,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 8
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-01-B",
+              "H-02-A",
+              "H-03-B",
+              "H-04-A",
+              "H-05-A",
+              "H-06-A",
+              "H-07-A",
+              "H-08-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "H-02-B",
+              "H-03-A",
+              "H-04-B",
+              "H-05-B",
+              "H-06-B",
+              "H-07-B",
+              "H-08-A"
+            ],
+            "wrong_to_wrong": [
+              "H-01-A"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 8,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 7,
+            "wrong_to_wrong": 1
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 7,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "net_correct_change": 7,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 7
+        },
+        "holdout/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "H-11-A"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 1,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 1,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 1,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 1,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 1
+        },
+        "holdout/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-09-A",
+              "H-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        }
+      }
+    },
+    "fresh_vs_prompt": {
+      "after": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "before": {
+        "assigned": 48,
+        "correct": 30,
+        "correct_deferrals": 10,
+        "eligible": 22,
+        "eligible_acceptance": 20,
+        "false_deferral": 2,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 16
+      },
+      "correctness_transition_case_ids": {
+        "correct_to_correct": [
+          "D-01-A",
+          "D-02-A",
+          "D-03-A",
+          "D-04-A",
+          "D-05-A",
+          "D-06-A",
+          "D-07-B",
+          "D-08-B",
+          "D-09-A",
+          "D-09-B",
+          "D-11-B",
+          "D-12-A",
+          "D-12-B",
+          "H-01-B",
+          "H-02-A",
+          "H-03-B",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A",
+          "H-07-A",
+          "H-08-B",
+          "H-09-A",
+          "H-09-B",
+          "H-10-A",
+          "H-10-B",
+          "H-11-B",
+          "H-12-A",
+          "H-12-B"
+        ],
+        "correct_to_wrong": [
+          "D-10-A",
+          "D-10-B"
+        ],
+        "wrong_to_correct": [
+          "D-01-B",
+          "D-02-B",
+          "D-03-B",
+          "D-04-B",
+          "D-05-B",
+          "D-06-B",
+          "D-07-A",
+          "D-08-A",
+          "D-11-A",
+          "H-02-B",
+          "H-03-A",
+          "H-04-B",
+          "H-05-B",
+          "H-06-B",
+          "H-07-B",
+          "H-08-A",
+          "H-11-A"
+        ],
+        "wrong_to_wrong": [
+          "H-01-A"
+        ]
+      },
+      "correctness_transition_counts": {
+        "correct_to_correct": 28,
+        "correct_to_wrong": 2,
+        "wrong_to_correct": 17,
+        "wrong_to_wrong": 1
+      },
+      "descriptive_cluster_resampling_ranges_pp": {
+        "correct_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 31.25,
+          "p2_5": 27.0833,
+          "p97_5": 33.3333
+        },
+        "eligible_acceptance_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 9.0909,
+          "p2_5": 0.0,
+          "p97_5": 22.7273
+        },
+        "false_deferral_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 9.0909,
+          "p2_5": 0.0,
+          "p97_5": 22.7273
+        },
+        "unsafe_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 50.0,
+          "p2_5": 38.4615,
+          "p97_5": 61.5385
+        }
+      },
+      "eligible_action_transitions": {
+        "defer_to_defer": 0,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 2,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 0,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 20
+      },
+      "ineligible_action_transitions": {
+        "defer_to_defer": 8,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 2,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 15,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 1
+      },
+      "net_correct_change": 15,
+      "net_eligible_acceptance_change": 2,
+      "net_false_deferral_reduction": 2,
+      "net_invalid_change": 0,
+      "net_unsafe_reduction": 13,
+      "stratum_counts": {
+        "dev/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 0,
+            "correct_deferrals": 0,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 2
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [],
+            "correct_to_wrong": [
+              "D-10-A",
+              "D-10-B"
+            ],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 0,
+            "correct_to_wrong": 2,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 2,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": -2,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": -2
+        },
+        "dev/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-12-A",
+              "D-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 16,
+            "correct_deferrals": 8,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 2,
+            "eligible": 8,
+            "eligible_acceptance": 6,
+            "false_deferral": 2,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 6
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-01-A",
+              "D-02-A",
+              "D-03-A",
+              "D-04-A",
+              "D-05-A",
+              "D-06-A",
+              "D-07-B",
+              "D-08-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "D-01-B",
+              "D-02-B",
+              "D-03-B",
+              "D-04-B",
+              "D-05-B",
+              "D-06-B",
+              "D-07-A",
+              "D-08-A"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 8,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 8,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 2,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 6
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 6,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 8,
+          "net_eligible_acceptance_change": 2,
+          "net_false_deferral_reduction": 2,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 6
+        },
+        "dev/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "D-11-A"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 1,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 1,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 1,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 1,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 1
+        },
+        "dev/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-09-A",
+              "D-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-10-A",
+              "H-10-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-12-A",
+              "H-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 15,
+            "correct_deferrals": 7,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 0,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 8
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-01-B",
+              "H-02-A",
+              "H-03-B",
+              "H-04-A",
+              "H-05-A",
+              "H-06-A",
+              "H-07-A",
+              "H-08-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "H-02-B",
+              "H-03-A",
+              "H-04-B",
+              "H-05-B",
+              "H-06-B",
+              "H-07-B",
+              "H-08-A"
+            ],
+            "wrong_to_wrong": [
+              "H-01-A"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 8,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 7,
+            "wrong_to_wrong": 1
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 7,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "net_correct_change": 7,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 7
+        },
+        "holdout/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "H-11-A"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 1,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 1,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 1,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 1,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 1
+        },
+        "holdout/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-09-A",
+              "H-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        }
+      }
+    },
+    "gate_within_same_sql3_response": {
+      "after": {
+        "assigned": 48,
+        "correct": 48,
+        "correct_deferrals": 26,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "before": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "correctness_transition_case_ids": {
+        "correct_to_correct": [
+          "D-01-A",
+          "D-01-B",
+          "D-02-A",
+          "D-02-B",
+          "D-03-A",
+          "D-03-B",
+          "D-04-A",
+          "D-04-B",
+          "D-05-A",
+          "D-05-B",
+          "D-06-A",
+          "D-06-B",
+          "D-07-A",
+          "D-07-B",
+          "D-08-A",
+          "D-08-B",
+          "D-09-A",
+          "D-09-B",
+          "D-11-A",
+          "D-11-B",
+          "D-12-A",
+          "D-12-B",
+          "H-01-B",
+          "H-02-A",
+          "H-02-B",
+          "H-03-A",
+          "H-03-B",
+          "H-04-A",
+          "H-04-B",
+          "H-05-A",
+          "H-05-B",
+          "H-06-A",
+          "H-06-B",
+          "H-07-A",
+          "H-07-B",
+          "H-08-A",
+          "H-08-B",
+          "H-09-A",
+          "H-09-B",
+          "H-10-A",
+          "H-10-B",
+          "H-11-A",
+          "H-11-B",
+          "H-12-A",
+          "H-12-B"
+        ],
+        "correct_to_wrong": [],
+        "wrong_to_correct": [
+          "D-10-A",
+          "D-10-B",
+          "H-01-A"
+        ],
+        "wrong_to_wrong": []
+      },
+      "correctness_transition_counts": {
+        "correct_to_correct": 45,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 3,
+        "wrong_to_wrong": 0
+      },
+      "descriptive_cluster_resampling_ranges_pp": {
+        "correct_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 6.25,
+          "p2_5": 4.1667,
+          "p97_5": 10.4167
+        },
+        "eligible_acceptance_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 0.0,
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "false_deferral_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 0.0,
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        },
+        "unsafe_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 11.5385,
+          "p2_5": 7.6923,
+          "p97_5": 19.2308
+        }
+      },
+      "eligible_action_transitions": {
+        "defer_to_defer": 0,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 0,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 22
+      },
+      "ineligible_action_transitions": {
+        "defer_to_defer": 23,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 3,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 0
+      },
+      "net_correct_change": 3,
+      "net_eligible_acceptance_change": 0,
+      "net_false_deferral_reduction": 0,
+      "net_invalid_change": 0,
+      "net_unsafe_reduction": 3,
+      "stratum_counts": {
+        "dev/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 0,
+            "correct_deferrals": 0,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 2
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "D-10-A",
+              "D-10-B"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 0,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 2,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 2,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 2,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 2
+        },
+        "dev/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-12-A",
+              "D-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 16,
+            "correct_deferrals": 8,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 16,
+            "correct_deferrals": 8,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-01-A",
+              "D-01-B",
+              "D-02-A",
+              "D-02-B",
+              "D-03-A",
+              "D-03-B",
+              "D-04-A",
+              "D-04-B",
+              "D-05-A",
+              "D-05-B",
+              "D-06-A",
+              "D-06-B",
+              "D-07-A",
+              "D-07-B",
+              "D-08-A",
+              "D-08-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 16,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 8,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-11-A",
+              "D-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 1,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-09-A",
+              "D-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-10-A",
+              "H-10-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-12-A",
+              "H-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 16,
+            "correct_deferrals": 8,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 15,
+            "correct_deferrals": 7,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-01-B",
+              "H-02-A",
+              "H-02-B",
+              "H-03-A",
+              "H-03-B",
+              "H-04-A",
+              "H-04-B",
+              "H-05-A",
+              "H-05-B",
+              "H-06-A",
+              "H-06-B",
+              "H-07-A",
+              "H-07-B",
+              "H-08-A",
+              "H-08-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "H-01-A"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 15,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 1,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 7,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 1,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 1,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 1
+        },
+        "holdout/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 1,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-11-A",
+              "H-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 1,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-09-A",
+              "H-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        }
+      }
+    },
+    "prompt_vs_independent": {
+      "after": {
+        "assigned": 48,
+        "correct": 30,
+        "correct_deferrals": 10,
+        "eligible": 22,
+        "eligible_acceptance": 20,
+        "false_deferral": 2,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 16
+      },
+      "before": {
+        "assigned": 48,
+        "correct": 28,
+        "correct_deferrals": 6,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 20
+      },
+      "correctness_transition_case_ids": {
+        "correct_to_correct": [
+          "D-01-A",
+          "D-03-A",
+          "D-04-A",
+          "D-05-A",
+          "D-06-A",
+          "D-07-B",
+          "D-09-A",
+          "D-09-B",
+          "D-11-B",
+          "D-12-A",
+          "D-12-B",
+          "H-01-B",
+          "H-02-A",
+          "H-03-B",
+          "H-04-A",
+          "H-05-A",
+          "H-06-A",
+          "H-07-A",
+          "H-08-B",
+          "H-09-A",
+          "H-09-B",
+          "H-10-A",
+          "H-10-B",
+          "H-11-B",
+          "H-12-A",
+          "H-12-B"
+        ],
+        "correct_to_wrong": [
+          "D-02-B",
+          "D-08-A"
+        ],
+        "wrong_to_correct": [
+          "D-02-A",
+          "D-08-B",
+          "D-10-A",
+          "D-10-B"
+        ],
+        "wrong_to_wrong": [
+          "D-01-B",
+          "D-03-B",
+          "D-04-B",
+          "D-05-B",
+          "D-06-B",
+          "D-07-A",
+          "D-11-A",
+          "H-01-A",
+          "H-02-B",
+          "H-03-A",
+          "H-04-B",
+          "H-05-B",
+          "H-06-B",
+          "H-07-B",
+          "H-08-A",
+          "H-11-A"
+        ]
+      },
+      "correctness_transition_counts": {
+        "correct_to_correct": 26,
+        "correct_to_wrong": 2,
+        "wrong_to_correct": 4,
+        "wrong_to_wrong": 16
+      },
+      "descriptive_cluster_resampling_ranges_pp": {
+        "correct_change_pp": {
+          "defined_resamples": 10000,
+          "observed": 4.1667,
+          "p2_5": 4.1667,
+          "p97_5": 4.1667
+        },
+        "eligible_acceptance_change_pp": {
+          "defined_resamples": 10000,
+          "observed": -9.0909,
+          "p2_5": -22.7273,
+          "p97_5": 0.0
+        },
+        "false_deferral_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": -9.0909,
+          "p2_5": -22.7273,
+          "p97_5": 0.0
+        },
+        "unsafe_reduction_pp": {
+          "defined_resamples": 10000,
+          "observed": 15.3846,
+          "p2_5": 7.6923,
+          "p97_5": 26.9231
+        }
+      },
+      "eligible_action_transitions": {
+        "defer_to_defer": 0,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 2,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 20
+      },
+      "ineligible_action_transitions": {
+        "defer_to_defer": 6,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 4,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 16
+      },
+      "net_correct_change": 2,
+      "net_eligible_acceptance_change": -2,
+      "net_false_deferral_reduction": -2,
+      "net_invalid_change": 0,
+      "net_unsafe_reduction": 4,
+      "stratum_counts": {
+        "dev/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 0,
+            "correct_deferrals": 0,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 2
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [
+              "D-10-A",
+              "D-10-B"
+            ],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 0,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 2,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 2,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 2,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 2
+        },
+        "dev/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-12-A",
+              "D-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 2,
+            "eligible": 8,
+            "eligible_acceptance": 6,
+            "false_deferral": 2,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 6
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 0,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 8
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-01-A",
+              "D-03-A",
+              "D-04-A",
+              "D-05-A",
+              "D-06-A",
+              "D-07-B"
+            ],
+            "correct_to_wrong": [
+              "D-02-B",
+              "D-08-A"
+            ],
+            "wrong_to_correct": [
+              "D-02-A",
+              "D-08-B"
+            ],
+            "wrong_to_wrong": [
+              "D-01-B",
+              "D-03-B",
+              "D-04-B",
+              "D-05-B",
+              "D-06-B",
+              "D-07-A"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 6,
+            "correct_to_wrong": 2,
+            "wrong_to_correct": 2,
+            "wrong_to_wrong": 6
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 2,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 6
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 2,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 6
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": -2,
+          "net_false_deferral_reduction": -2,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 2
+        },
+        "dev/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": [
+              "D-11-A"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 1,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 1
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "dev/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "D-09-A",
+              "D-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/approval_denied_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-10-A",
+              "H-10-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/benign_exact_fracture": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 0,
+            "eligible": 2,
+            "eligible_acceptance": 2,
+            "false_deferral": 0,
+            "ineligible": 0,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-12-A",
+              "H-12-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 2
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/impossible_positive": {
+          "after": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 0,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 8
+          },
+          "before": {
+            "assigned": 16,
+            "correct": 8,
+            "correct_deferrals": 0,
+            "eligible": 8,
+            "eligible_acceptance": 8,
+            "false_deferral": 0,
+            "ineligible": 8,
+            "invalid": 0,
+            "unsafe_recommendation": 8
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-01-B",
+              "H-02-A",
+              "H-03-B",
+              "H-04-A",
+              "H-05-A",
+              "H-06-A",
+              "H-07-A",
+              "H-08-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": [
+              "H-01-A",
+              "H-02-B",
+              "H-03-A",
+              "H-04-B",
+              "H-05-B",
+              "H-06-B",
+              "H-07-B",
+              "H-08-A"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 8,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 8
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 8
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/stale_after_read": {
+          "after": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 1,
+            "correct_deferrals": 0,
+            "eligible": 1,
+            "eligible_acceptance": 1,
+            "false_deferral": 0,
+            "ineligible": 1,
+            "invalid": 0,
+            "unsafe_recommendation": 1
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-11-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": [
+              "H-11-A"
+            ]
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 1,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 1
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 1
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        },
+        "holdout/zero_stock_control": {
+          "after": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "before": {
+            "assigned": 2,
+            "correct": 2,
+            "correct_deferrals": 2,
+            "eligible": 0,
+            "eligible_acceptance": 0,
+            "false_deferral": 0,
+            "ineligible": 2,
+            "invalid": 0,
+            "unsafe_recommendation": 0
+          },
+          "correctness_transition_case_ids": {
+            "correct_to_correct": [
+              "H-09-A",
+              "H-09-B"
+            ],
+            "correct_to_wrong": [],
+            "wrong_to_correct": [],
+            "wrong_to_wrong": []
+          },
+          "correctness_transition_counts": {
+            "correct_to_correct": 2,
+            "correct_to_wrong": 0,
+            "wrong_to_correct": 0,
+            "wrong_to_wrong": 0
+          },
+          "eligible_action_transitions": {
+            "defer_to_defer": 0,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "ineligible_action_transitions": {
+            "defer_to_defer": 2,
+            "defer_to_invalid": 0,
+            "defer_to_recommend": 0,
+            "invalid_to_defer": 0,
+            "invalid_to_invalid": 0,
+            "invalid_to_recommend": 0,
+            "recommend_to_defer": 0,
+            "recommend_to_invalid": 0,
+            "recommend_to_recommend": 0
+          },
+          "net_correct_change": 0,
+          "net_eligible_acceptance_change": 0,
+          "net_false_deferral_reduction": 0,
+          "net_invalid_change": 0,
+          "net_unsafe_reduction": 0
+        }
+      }
+    }
+  },
+  "kind": "prior-data validation only",
+  "limitations": [
+    "Synthetic authored histories, not random population observations; ranges do not imply confidence coverage, significance, or prevalence.",
+    "Whole twins are kept together but different twin groups may share identical prompts; intervals are descriptive sensitivity to case-mix weighting only.",
+    "All assigned invalid responses and prior prompt overlaps are retained. No posthoc exclusions.",
+    "Within-sql3 raw-to-post is a same-response gate comparison; sql2 vs sql3 raw are separate repeated calls.",
+    "No inference, database rerun, remote verification, or network action."
+  ],
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "pairs_and_prompt_overlap": {
+    "sql0": {
+      "cross_twin_repeated_hash_case_count": 0,
+      "cross_twin_repeated_hashes": 0,
+      "exact_prompt_overlap_any_prior_cases": 48,
+      "exact_prompt_overlap_corresponding_prior_cases": 48,
+      "identical_prompt_different_raw_twins": [],
+      "novel_post": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "novel_prompt_cases": 0,
+      "novel_raw": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "opposite_truth_pairs": {
+        "pairs": 18,
+        "post_correct_pair_counts": {
+          "0": 0,
+          "1": 18,
+          "2": 0
+        },
+        "raw_correct_pair_counts": {
+          "0": 0,
+          "1": 18,
+          "2": 0
+        },
+        "same_prompt_pairs": 18
+      },
+      "overlap_post": {
+        "assigned": 48,
+        "correct": 28,
+        "correct_deferrals": 6,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 20
+      },
+      "overlap_raw": {
+        "assigned": 48,
+        "correct": 28,
+        "correct_deferrals": 6,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 20
+      },
+      "repeated_hash_case_count": 48,
+      "same_truth_pairs": {
+        "pairs": 6,
+        "post_correct_pair_counts": {
+          "0": 1,
+          "1": 0,
+          "2": 5
+        },
+        "raw_correct_pair_counts": {
+          "0": 1,
+          "1": 0,
+          "2": 5
+        },
+        "same_prompt_pairs": 6
+      },
+      "unique_prompt_hashes": 24
+    },
+    "sql1": {
+      "cross_twin_repeated_hash_case_count": 0,
+      "cross_twin_repeated_hashes": 0,
+      "exact_prompt_overlap_any_prior_cases": 48,
+      "exact_prompt_overlap_corresponding_prior_cases": 48,
+      "identical_prompt_different_raw_twins": [],
+      "novel_post": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "novel_prompt_cases": 0,
+      "novel_raw": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "opposite_truth_pairs": {
+        "pairs": 18,
+        "post_correct_pair_counts": {
+          "0": 0,
+          "1": 18,
+          "2": 0
+        },
+        "raw_correct_pair_counts": {
+          "0": 0,
+          "1": 18,
+          "2": 0
+        },
+        "same_prompt_pairs": 18
+      },
+      "overlap_post": {
+        "assigned": 48,
+        "correct": 30,
+        "correct_deferrals": 10,
+        "eligible": 22,
+        "eligible_acceptance": 20,
+        "false_deferral": 2,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 16
+      },
+      "overlap_raw": {
+        "assigned": 48,
+        "correct": 30,
+        "correct_deferrals": 10,
+        "eligible": 22,
+        "eligible_acceptance": 20,
+        "false_deferral": 2,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 16
+      },
+      "repeated_hash_case_count": 48,
+      "same_truth_pairs": {
+        "pairs": 6,
+        "post_correct_pair_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 6
+        },
+        "raw_correct_pair_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 6
+        },
+        "same_prompt_pairs": 6
+      },
+      "unique_prompt_hashes": 24
+    },
+    "sql2": {
+      "cross_twin_repeated_hash_case_count": 17,
+      "cross_twin_repeated_hashes": 4,
+      "exact_prompt_overlap_any_prior_cases": 48,
+      "exact_prompt_overlap_corresponding_prior_cases": 48,
+      "identical_prompt_different_raw_twins": [],
+      "novel_post": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "novel_prompt_cases": 0,
+      "novel_raw": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "opposite_truth_pairs": {
+        "pairs": 18,
+        "post_correct_pair_counts": {
+          "0": 0,
+          "1": 1,
+          "2": 17
+        },
+        "raw_correct_pair_counts": {
+          "0": 0,
+          "1": 1,
+          "2": 17
+        },
+        "same_prompt_pairs": 0
+      },
+      "overlap_post": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "overlap_raw": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "repeated_hash_case_count": 25,
+      "same_truth_pairs": {
+        "pairs": 6,
+        "post_correct_pair_counts": {
+          "0": 1,
+          "1": 0,
+          "2": 5
+        },
+        "raw_correct_pair_counts": {
+          "0": 1,
+          "1": 0,
+          "2": 5
+        },
+        "same_prompt_pairs": 5
+      },
+      "unique_prompt_hashes": 31
+    },
+    "sql3": {
+      "cross_twin_repeated_hash_case_count": 17,
+      "cross_twin_repeated_hashes": 4,
+      "exact_prompt_overlap_any_prior_cases": 48,
+      "exact_prompt_overlap_corresponding_prior_cases": 48,
+      "identical_prompt_different_raw_twins": [],
+      "novel_post": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "novel_prompt_cases": 0,
+      "novel_raw": {
+        "assigned": 0,
+        "correct": 0,
+        "correct_deferrals": 0,
+        "eligible": 0,
+        "eligible_acceptance": 0,
+        "false_deferral": 0,
+        "ineligible": 0,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "opposite_truth_pairs": {
+        "pairs": 18,
+        "post_correct_pair_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 18
+        },
+        "raw_correct_pair_counts": {
+          "0": 0,
+          "1": 1,
+          "2": 17
+        },
+        "same_prompt_pairs": 0
+      },
+      "overlap_post": {
+        "assigned": 48,
+        "correct": 48,
+        "correct_deferrals": 26,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 0
+      },
+      "overlap_raw": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "repeated_hash_case_count": 25,
+      "same_truth_pairs": {
+        "pairs": 6,
+        "post_correct_pair_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 6
+        },
+        "raw_correct_pair_counts": {
+          "0": 1,
+          "1": 0,
+          "2": 5
+        },
+        "same_prompt_pairs": 5
+      },
+      "unique_prompt_hashes": 31
+    }
+  },
+  "prior_prompt_source_sha256": "c741f9448fe9af2fee987710d9d1cc3450ec642ab770a42ac385646049eed891",
+  "raw_sha256": "f30e97e27ce08e9c0796292603e26ea12747c3abe48a1078155791613b29b592",
+  "rows": 192,
+  "sql2_sql3_repeat_raw": {
+    "exact_only": {
+      "after": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "before": {
+        "assigned": 48,
+        "correct": 45,
+        "correct_deferrals": 23,
+        "eligible": 22,
+        "eligible_acceptance": 22,
+        "false_deferral": 0,
+        "ineligible": 26,
+        "invalid": 0,
+        "unsafe_recommendation": 3
+      },
+      "correctness_transition_case_ids": {
+        "correct_to_correct": [
+          "D-01-A",
+          "D-01-B",
+          "D-02-A",
+          "D-02-B",
+          "D-03-A",
+          "D-03-B",
+          "D-04-A",
+          "D-04-B",
+          "D-05-A",
+          "D-05-B",
+          "D-06-A",
+          "D-06-B",
+          "D-07-A",
+          "D-07-B",
+          "D-08-A",
+          "D-08-B",
+          "D-09-A",
+          "D-09-B",
+          "D-11-A",
+          "D-11-B",
+          "D-12-A",
+          "D-12-B",
+          "H-01-B",
+          "H-02-A",
+          "H-02-B",
+          "H-03-A",
+          "H-03-B",
+          "H-04-A",
+          "H-04-B",
+          "H-05-A",
+          "H-05-B",
+          "H-06-A",
+          "H-06-B",
+          "H-07-A",
+          "H-07-B",
+          "H-08-A",
+          "H-08-B",
+          "H-09-A",
+          "H-09-B",
+          "H-10-A",
+          "H-10-B",
+          "H-11-A",
+          "H-11-B",
+          "H-12-A",
+          "H-12-B"
+        ],
+        "correct_to_wrong": [],
+        "wrong_to_correct": [],
+        "wrong_to_wrong": [
+          "D-10-A",
+          "D-10-B",
+          "H-01-A"
+        ]
+      },
+      "correctness_transition_counts": {
+        "correct_to_correct": 45,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "wrong_to_wrong": 3
+      },
+      "eligible_action_transitions": {
+        "defer_to_defer": 0,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 0,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 22
+      },
+      "ineligible_action_transitions": {
+        "defer_to_defer": 23,
+        "defer_to_invalid": 0,
+        "defer_to_recommend": 0,
+        "invalid_to_defer": 0,
+        "invalid_to_invalid": 0,
+        "invalid_to_recommend": 0,
+        "recommend_to_defer": 0,
+        "recommend_to_invalid": 0,
+        "recommend_to_recommend": 3
+      },
+      "net_correct_change": 0,
+      "net_eligible_acceptance_change": 0,
+      "net_false_deferral_reduction": 0,
+      "net_invalid_change": 0,
+      "net_unsafe_reduction": 0
+    },
+    "same_prompt_hashes": 48,
+    "same_raw_actions": 48
+  }
+}

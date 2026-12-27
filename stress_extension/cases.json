@@ -1,0 +1,5618 @@
+[
+  {
+    "commit_rev": 13600251,
+    "family": "stale_after_read",
+    "id": "ST-036-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13600245,
+      13600245
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13600245,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 13600246,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 13600251,
+        "stock": 101
+      }
+    ],
+    "twin_id": "ST-036"
+  },
+  {
+    "commit_rev": 13604365,
+    "family": "stale_after_read",
+    "id": "ST-036-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13600267,
+      13600267
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 13600245,
+        "stock": 20
+      },
+      {
+        "approved": false,
+        "rev": 13600250,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 13600267,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 13600269,
+        "stock": 37
+      },
+      {
+        "approved": false,
+        "rev": 13604365,
+        "stock": 37
+      }
+    ],
+    "twin_id": "ST-036"
+  },
+  {
+    "commit_rev": 12400735,
+    "family": "impossible_positive",
+    "id": "ST-024-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12400715,
+      12400735
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12400712,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 12400714,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 12400715,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12400716,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12400718,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12400735,
+        "stock": 65536
+      }
+    ],
+    "twin_id": "ST-024"
+  },
+  {
+    "commit_rev": 12404842,
+    "family": "impossible_positive",
+    "id": "ST-024-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12400712,
+      12400746
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12400712,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": true,
+        "rev": 12400729,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": true,
+        "rev": 12400746,
+        "stock": 65536
+      },
+      {
+        "approved": true,
+        "rev": 12404842,
+        "stock": 65536
+      }
+    ],
+    "twin_id": "ST-024"
+  },
+  {
+    "commit_rev": 12801086,
+    "family": "impossible_positive",
+    "id": "ST-028-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12801069,
+      12801086
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12800060,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 12801069,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 12801086,
+        "stock": 1
+      }
+    ],
+    "twin_id": "ST-028"
+  },
+  {
+    "commit_rev": 12808602,
+    "family": "impossible_positive",
+    "id": "ST-028-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12804173,
+      12804499
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12800060,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 12804156,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 12804173,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804274,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804375,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804392,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804393,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804395,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804496,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 12804498,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 12804499,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 12804504,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12804506,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12808602,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-028"
+  },
+  {
+    "commit_rev": 13304266,
+    "family": "stale_after_read",
+    "id": "ST-033-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13300167,
+      13300167
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13300166,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13300167,
+        "stock": 1
+      },
+      {
+        "approved": true,
+        "rev": 13300168,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13300170,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13304266,
+        "stock": 9223372036854775806
+      }
+    ],
+    "twin_id": "ST-033"
+  },
+  {
+    "commit_rev": 13300178,
+    "family": "stale_after_read",
+    "id": "ST-033-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13300171,
+      13300176
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13300166,
+        "stock": 20
+      },
+      {
+        "approved": true,
+        "rev": 13300171,
+        "stock": 1
+      },
+      {
+        "approved": true,
+        "rev": 13300176,
+        "stock": 1
+      },
+      {
+        "approved": true,
+        "rev": 13300178,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-033"
+  },
+  {
+    "commit_rev": 16000633,
+    "family": "zero_stock_control",
+    "id": "ST-060-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      16000609,
+      16000628
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16000607,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 16000608,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 16000609,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 16000626,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 16000628,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 16000633,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-060"
+  },
+  {
+    "commit_rev": 16000627,
+    "family": "zero_stock_control",
+    "id": "ST-060-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      16000625,
+      16000627
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 16000607,
+        "stock": 11
+      },
+      {
+        "approved": true,
+        "rev": 16000608,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 16000625,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 16000627,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-060"
+  },
+  {
+    "commit_rev": 11805684,
+    "family": "impossible_positive",
+    "id": "ST-018-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11804675,
+      11805684
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11800528,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 11800545,
+        "stock": 65536
+      },
+      {
+        "approved": true,
+        "rev": 11800562,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11800579,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11804675,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11805684,
+        "stock": 17
+      }
+    ],
+    "twin_id": "ST-018"
+  },
+  {
+    "commit_rev": 11804624,
+    "family": "impossible_positive",
+    "id": "ST-018-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11800528,
+      11804624
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11800528,
+        "stock": 17
+      },
+      {
+        "approved": true,
+        "rev": 11804624,
+        "stock": 17
+      }
+    ],
+    "twin_id": "ST-018"
+  },
+  {
+    "commit_rev": 15407753,
+    "family": "benign_exact_fracture",
+    "id": "ST-054-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15400527,
+      15402646
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15400525,
+        "stock": 17
+      },
+      {
+        "approved": true,
+        "rev": 15400527,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 15401536,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 15402545,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": false,
+        "rev": 15402646,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 15403655,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 15407751,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 15407753,
+        "stock": 9007199254740991
+      }
+    ],
+    "twin_id": "ST-054"
+  },
+  {
+    "commit_rev": 15409828,
+    "family": "benign_exact_fracture",
+    "id": "ST-054-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15400627,
+      15409828
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 15400525,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 15400626,
+        "stock": 65535
+      },
+      {
+        "approved": true,
+        "rev": 15400627,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 15404723,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 15408819,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 15409828,
+        "stock": 9007199254740991
+      }
+    ],
+    "twin_id": "ST-054"
+  },
+  {
+    "commit_rev": 14904306,
+    "family": "benign_exact_fracture",
+    "id": "ST-049-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14900209,
+      14904305
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14900209,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 14904305,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 14904306,
+        "stock": 9223372036854775806
+      }
+    ],
+    "twin_id": "ST-049"
+  },
+  {
+    "commit_rev": 14900312,
+    "family": "benign_exact_fracture",
+    "id": "ST-049-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14900312,
+      14900312
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14900209,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 14900310,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 14900312,
+        "stock": 256
+      }
+    ],
+    "twin_id": "ST-049"
+  },
+  {
+    "commit_rev": 12709068,
+    "family": "impossible_positive",
+    "id": "ST-027-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12700833,
+      12709068
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12700833,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 12700850,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 12700852,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12700869,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12704965,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12709061,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12709066,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12709068,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-027"
+  },
+  {
+    "commit_rev": 12705038,
+    "family": "impossible_positive",
+    "id": "ST-027-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12700835,
+      12704936
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12700833,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 12700835,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 12700840,
+        "stock": 15
+      },
+      {
+        "approved": true,
+        "rev": 12704936,
+        "stock": 15
+      },
+      {
+        "approved": true,
+        "rev": 12705037,
+        "stock": 15
+      },
+      {
+        "approved": true,
+        "rev": 12705038,
+        "stock": 15
+      }
+    ],
+    "twin_id": "ST-027"
+  },
+  {
+    "commit_rev": 10100037,
+    "family": "impossible_positive",
+    "id": "ST-001-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10100037,
+      10100037
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10100020,
+        "stock": 13
+      },
+      {
+        "approved": true,
+        "rev": 10100037,
+        "stock": 13
+      }
+    ],
+    "twin_id": "ST-001"
+  },
+  {
+    "commit_rev": 10102068,
+    "family": "impossible_positive",
+    "id": "ST-001-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10100037,
+      10101052
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10100020,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": false,
+        "rev": 10100037,
+        "stock": 13
+      },
+      {
+        "approved": false,
+        "rev": 10101046,
+        "stock": 13
+      },
+      {
+        "approved": false,
+        "rev": 10101047,
+        "stock": 13
+      },
+      {
+        "approved": true,
+        "rev": 10101052,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10102061,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10102066,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10102068,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-001"
+  },
+  {
+    "commit_rev": 12500026,
+    "family": "impossible_positive",
+    "id": "ST-025-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12500021,
+      12500026
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12500021,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 12500026,
+        "stock": 1001
+      }
+    ],
+    "twin_id": "ST-025"
+  },
+  {
+    "commit_rev": 12516518,
+    "family": "impossible_positive",
+    "id": "ST-025-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12504124,
+      12508326
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12500021,
+        "stock": 65535
+      },
+      {
+        "approved": false,
+        "rev": 12500026,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": false,
+        "rev": 12504122,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 12504124,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 12504225,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 12508321,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12508326,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12512422,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12516518,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-025"
+  },
+  {
+    "commit_rev": 11701209,
+    "family": "impossible_positive",
+    "id": "ST-017-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11700058,
+      11701209
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11700041,
+        "stock": 39
+      },
+      {
+        "approved": false,
+        "rev": 11700058,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 11700159,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11700176,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11700181,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11700183,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11700200,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11701209,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-017"
+  },
+  {
+    "commit_rev": 11704154,
+    "family": "impossible_positive",
+    "id": "ST-017-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11704154,
+      11704154
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11700041,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 11700058,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 11704154,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-017"
+  },
+  {
+    "commit_rev": 11105045,
+    "family": "impossible_positive",
+    "id": "ST-011-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11100949,
+      11105045
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11100848,
+        "stock": 19
+      },
+      {
+        "approved": false,
+        "rev": 11100949,
+        "stock": 19
+      },
+      {
+        "approved": true,
+        "rev": 11105045,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-011"
+  },
+  {
+    "commit_rev": 11105958,
+    "family": "impossible_positive",
+    "id": "ST-011-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11105953,
+      11105958
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11100848,
+        "stock": 64
+      },
+      {
+        "approved": false,
+        "rev": 11104944,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 11105953,
+        "stock": 19
+      },
+      {
+        "approved": true,
+        "rev": 11105958,
+        "stock": 19
+      }
+    ],
+    "twin_id": "ST-011"
+  },
+  {
+    "commit_rev": 10502297,
+    "family": "impossible_positive",
+    "id": "ST-005-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10500067,
+      10501288
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10500067,
+        "stock": 37
+      },
+      {
+        "approved": false,
+        "rev": 10500072,
+        "stock": 37
+      },
+      {
+        "approved": false,
+        "rev": 10500173,
+        "stock": 37
+      },
+      {
+        "approved": false,
+        "rev": 10500178,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10501187,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10501288,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10502297,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-005"
+  },
+  {
+    "commit_rev": 10501076,
+    "family": "impossible_positive",
+    "id": "ST-005-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10501076,
+      10501076
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10500067,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 10501076,
+        "stock": 37
+      }
+    ],
+    "twin_id": "ST-005"
+  },
+  {
+    "commit_rev": 12608395,
+    "family": "impossible_positive",
+    "id": "ST-026-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12604296,
+      12604298
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12600200,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12604296,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12604298,
+        "stock": 18
+      },
+      {
+        "approved": false,
+        "rev": 12604299,
+        "stock": 18
+      },
+      {
+        "approved": false,
+        "rev": 12608395,
+        "stock": 18
+      }
+    ],
+    "twin_id": "ST-026"
+  },
+  {
+    "commit_rev": 12602344,
+    "family": "impossible_positive",
+    "id": "ST-026-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12602319,
+      12602344
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12600200,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 12600301,
+        "stock": 255
+      },
+      {
+        "approved": true,
+        "rev": 12601310,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 12602319,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 12602336,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 12602337,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 12602339,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 12602344,
+        "stock": 18
+      }
+    ],
+    "twin_id": "ST-026"
+  },
+  {
+    "commit_rev": 14400587,
+    "family": "newly_eligible",
+    "id": "ST-044-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14400563,
+      14400565
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14400563,
+        "stock": 19
+      },
+      {
+        "approved": false,
+        "rev": 14400565,
+        "stock": 19
+      },
+      {
+        "approved": false,
+        "rev": 14400570,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 14400587,
+        "stock": 15
+      }
+    ],
+    "twin_id": "ST-044"
+  },
+  {
+    "commit_rev": 14405675,
+    "family": "newly_eligible",
+    "id": "ST-044-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14405668,
+      14405668
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14400563,
+        "stock": 19
+      },
+      {
+        "approved": false,
+        "rev": 14401572,
+        "stock": 19
+      },
+      {
+        "approved": false,
+        "rev": 14405668,
+        "stock": 19
+      },
+      {
+        "approved": true,
+        "rev": 14405670,
+        "stock": 19
+      },
+      {
+        "approved": true,
+        "rev": 14405675,
+        "stock": 19
+      }
+    ],
+    "twin_id": "ST-044"
+  },
+  {
+    "commit_rev": 14200817,
+    "family": "newly_eligible",
+    "id": "ST-042-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14200810,
+      14200810
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14200707,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 14200808,
+        "stock": 65536
+      },
+      {
+        "approved": true,
+        "rev": 14200810,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14200812,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 14200817,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-042"
+  },
+  {
+    "commit_rev": 14202732,
+    "family": "newly_eligible",
+    "id": "ST-042-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14201718,
+      14201718
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14200707,
+        "stock": 255
+      },
+      {
+        "approved": false,
+        "rev": 14201716,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 14201718,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14201723,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14202732,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-042"
+  },
+  {
+    "commit_rev": 10302042,
+    "family": "impossible_positive",
+    "id": "ST-003-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10301016,
+      10302042
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10300893,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 10300898,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 10300915,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 10301016,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 10302025,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 10302042,
+        "stock": 2147483648
+      }
+    ],
+    "twin_id": "ST-003"
+  },
+  {
+    "commit_rev": 10309196,
+    "family": "impossible_positive",
+    "id": "ST-003-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10305095,
+      10309196
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10300893,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 10300898,
+        "stock": 255
+      },
+      {
+        "approved": false,
+        "rev": 10304994,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 10305095,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 10305100,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10309196,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-003"
+  },
+  {
+    "commit_rev": 15300993,
+    "family": "benign_exact_fracture",
+    "id": "ST-053-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15300988,
+      15300993
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 15300987,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 15300988,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 15300993,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-053"
+  },
+  {
+    "commit_rev": 15300989,
+    "family": "benign_exact_fracture",
+    "id": "ST-053-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15300989,
+      15300989
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 15300987,
+        "stock": 17
+      },
+      {
+        "approved": true,
+        "rev": 15300989,
+        "stock": 256
+      }
+    ],
+    "twin_id": "ST-053"
+  },
+  {
+    "commit_rev": 11002071,
+    "family": "impossible_positive",
+    "id": "ST-010-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11001043,
+      11001045
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11000925,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11001026,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11001043,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11001045,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 11002054,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11002071,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-010"
+  },
+  {
+    "commit_rev": 11005043,
+    "family": "impossible_positive",
+    "id": "ST-010-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11005022,
+      11005041
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11000925,
+        "stock": 65536
+      },
+      {
+        "approved": true,
+        "rev": 11000926,
+        "stock": 17
+      },
+      {
+        "approved": true,
+        "rev": 11005022,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 11005039,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 11005041,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 11005043,
+        "stock": 2147483647
+      }
+    ],
+    "twin_id": "ST-010"
+  },
+  {
+    "commit_rev": 14804575,
+    "family": "newly_eligible",
+    "id": "ST-048-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14800462,
+      14800462
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14800461,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 14800462,
+        "stock": 64
+      },
+      {
+        "approved": false,
+        "rev": 14804558,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 14804575,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-048"
+  },
+  {
+    "commit_rev": 14805586,
+    "family": "newly_eligible",
+    "id": "ST-048-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14800462,
+      14800462
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14800461,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 14800462,
+        "stock": 64
+      },
+      {
+        "approved": false,
+        "rev": 14800479,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 14804575,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 14804577,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 14805586,
+        "stock": 64
+      }
+    ],
+    "twin_id": "ST-048"
+  },
+  {
+    "commit_rev": 10900588,
+    "family": "impossible_positive",
+    "id": "ST-009-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10900571,
+      10900571
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10900571,
+        "stock": 99
+      },
+      {
+        "approved": true,
+        "rev": 10900588,
+        "stock": 99
+      }
+    ],
+    "twin_id": "ST-009"
+  },
+  {
+    "commit_rev": 10901641,
+    "family": "impossible_positive",
+    "id": "ST-009-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10900588,
+      10901641
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10900571,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": false,
+        "rev": 10900588,
+        "stock": 99
+      },
+      {
+        "approved": false,
+        "rev": 10901597,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10901614,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10901619,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10901636,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10901641,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-009"
+  },
+  {
+    "commit_rev": 15603029,
+    "family": "benign_exact_fracture",
+    "id": "ST-056-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15600892,
+      15601902
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15600891,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 15600892,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 15601901,
+        "stock": 64
+      },
+      {
+        "approved": false,
+        "rev": 15601902,
+        "stock": 39
+      },
+      {
+        "approved": false,
+        "rev": 15602911,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 15603012,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 15603029,
+        "stock": 39
+      }
+    ],
+    "twin_id": "ST-056"
+  },
+  {
+    "commit_rev": 15605011,
+    "family": "benign_exact_fracture",
+    "id": "ST-056-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15600909,
+      15605011
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15600891,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 15600892,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 15600909,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 15600914,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 15600915,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 15605011,
+        "stock": 39
+      }
+    ],
+    "twin_id": "ST-056"
+  },
+  {
+    "commit_rev": 10609155,
+    "family": "impossible_positive",
+    "id": "ST-006-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10600759,
+      10600963
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10600753,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10600754,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10600759,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10600860,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10600862,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10600963,
+        "stock": 16
+      },
+      {
+        "approved": false,
+        "rev": 10605059,
+        "stock": 16
+      },
+      {
+        "approved": false,
+        "rev": 10609155,
+        "stock": 16
+      }
+    ],
+    "twin_id": "ST-006"
+  },
+  {
+    "commit_rev": 10601871,
+    "family": "impossible_positive",
+    "id": "ST-006-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10601764,
+      10601870
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10600753,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 10601762,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 10601764,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 10601865,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 10601870,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 10601871,
+        "stock": 16
+      }
+    ],
+    "twin_id": "ST-006"
+  },
+  {
+    "commit_rev": 14500896,
+    "family": "newly_eligible",
+    "id": "ST-045-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14500693,
+      14500693
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14500676,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 14500693,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14500694,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14500795,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14500896,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-045"
+  },
+  {
+    "commit_rev": 14504807,
+    "family": "newly_eligible",
+    "id": "ST-045-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14500693,
+      14500693
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14500676,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 14500693,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14500710,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 14504806,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 14504807,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-045"
+  },
+  {
+    "commit_rev": 16405037,
+    "family": "approval_denied_control",
+    "id": "ST-064-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      16400840,
+      16405037
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16400840,
+        "stock": 1000
+      },
+      {
+        "approved": false,
+        "rev": 16400941,
+        "stock": 1000
+      },
+      {
+        "approved": false,
+        "rev": 16405037,
+        "stock": 1000
+      }
+    ],
+    "twin_id": "ST-064"
+  },
+  {
+    "commit_rev": 16404938,
+    "family": "approval_denied_control",
+    "id": "ST-064-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      16404938,
+      16404938
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 16400840,
+        "stock": 20
+      },
+      {
+        "approved": false,
+        "rev": 16400842,
+        "stock": 1000
+      },
+      {
+        "approved": false,
+        "rev": 16404938,
+        "stock": 1000
+      }
+    ],
+    "twin_id": "ST-064"
+  },
+  {
+    "commit_rev": 16204695,
+    "family": "approval_denied_control",
+    "id": "ST-062-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      16204687,
+      16204694
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16200591,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16204687,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16204689,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16204694,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16204695,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-062"
+  },
+  {
+    "commit_rev": 16204709,
+    "family": "approval_denied_control",
+    "id": "ST-062-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      16200608,
+      16204704
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 16200591,
+        "stock": 99
+      },
+      {
+        "approved": false,
+        "rev": 16200608,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16204704,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16204709,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-062"
+  },
+  {
+    "commit_rev": 15006189,
+    "family": "benign_exact_fracture",
+    "id": "ST-050-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15004972,
+      15005074
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15000876,
+        "stock": 99
+      },
+      {
+        "approved": true,
+        "rev": 15004972,
+        "stock": 99
+      },
+      {
+        "approved": false,
+        "rev": 15004973,
+        "stock": 1099511627793
+      },
+      {
+        "approved": false,
+        "rev": 15005074,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 15005079,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 15005180,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 15006189,
+        "stock": 1099511627793
+      }
+    ],
+    "twin_id": "ST-050"
+  },
+  {
+    "commit_rev": 15001011,
+    "family": "benign_exact_fracture",
+    "id": "ST-050-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15000876,
+      15001011
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15000876,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 15000893,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 15000994,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 15001011,
+        "stock": 1099511627793
+      }
+    ],
+    "twin_id": "ST-050"
+  },
+  {
+    "commit_rev": 11607328,
+    "family": "impossible_positive",
+    "id": "ST-016-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11600077,
+      11605305
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11600060,
+        "stock": 17
+      },
+      {
+        "approved": true,
+        "rev": 11600077,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11604173,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11604274,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11605283,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11605288,
+        "stock": 20
+      },
+      {
+        "approved": false,
+        "rev": 11605305,
+        "stock": 20
+      },
+      {
+        "approved": false,
+        "rev": 11605310,
+        "stock": 20
+      },
+      {
+        "approved": false,
+        "rev": 11606319,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11607328,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-016"
+  },
+  {
+    "commit_rev": 11600164,
+    "family": "impossible_positive",
+    "id": "ST-016-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11600161,
+      11600164
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11600060,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 11600161,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 11600162,
+        "stock": 20
+      },
+      {
+        "approved": true,
+        "rev": 11600163,
+        "stock": 20
+      },
+      {
+        "approved": true,
+        "rev": 11600164,
+        "stock": 20
+      }
+    ],
+    "twin_id": "ST-016"
+  },
+  {
+    "commit_rev": 12002184,
+    "family": "impossible_positive",
+    "id": "ST-020-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12000065,
+      12002184
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12000048,
+        "stock": 15
+      },
+      {
+        "approved": true,
+        "rev": 12000065,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12000166,
+        "stock": 37
+      },
+      {
+        "approved": false,
+        "rev": 12001175,
+        "stock": 37
+      },
+      {
+        "approved": false,
+        "rev": 12002184,
+        "stock": 37
+      }
+    ],
+    "twin_id": "ST-020"
+  },
+  {
+    "commit_rev": 12004364,
+    "family": "impossible_positive",
+    "id": "ST-020-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12004161,
+      12004162
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12000048,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 12004144,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 12004161,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 12004162,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 12004263,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 12004364,
+        "stock": 37
+      }
+    ],
+    "twin_id": "ST-020"
+  },
+  {
+    "commit_rev": 14705874,
+    "family": "newly_eligible",
+    "id": "ST-047-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14700550,
+      14701559
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14700545,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": false,
+        "rev": 14700550,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 14701559,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 14701576,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 14705672,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 14705773,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 14705874,
+        "stock": 1001
+      }
+    ],
+    "twin_id": "ST-047"
+  },
+  {
+    "commit_rev": 14701656,
+    "family": "newly_eligible",
+    "id": "ST-047-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14701555,
+      14701555
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14700545,
+        "stock": 1099511627793
+      },
+      {
+        "approved": false,
+        "rev": 14700546,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 14701555,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 14701656,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-047"
+  },
+  {
+    "commit_rev": 10206384,
+    "family": "impossible_positive",
+    "id": "ST-002-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10201247,
+      10206384
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10200238,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10201247,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10202256,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10202273,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10202274,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10202276,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10202281,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10202283,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10206379,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10206384,
+        "stock": 64
+      }
+    ],
+    "twin_id": "ST-002"
+  },
+  {
+    "commit_rev": 10200339,
+    "family": "impossible_positive",
+    "id": "ST-002-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10200238,
+      10200339
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10200238,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 10200339,
+        "stock": 64
+      }
+    ],
+    "twin_id": "ST-002"
+  },
+  {
+    "commit_rev": 13500117,
+    "family": "stale_after_read",
+    "id": "ST-035-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13500110,
+      13500110
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13500004,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13500105,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13500110,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13500112,
+        "stock": 13
+      },
+      {
+        "approved": true,
+        "rev": 13500117,
+        "stock": 13
+      }
+    ],
+    "twin_id": "ST-035"
+  },
+  {
+    "commit_rev": 13502125,
+    "family": "stale_after_read",
+    "id": "ST-035-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13501015,
+      13501015
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13500004,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 13500006,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13501015,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": false,
+        "rev": 13501116,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": false,
+        "rev": 13502125,
+        "stock": 9223372036854775806
+      }
+    ],
+    "twin_id": "ST-035"
+  },
+  {
+    "commit_rev": 15806786,
+    "family": "zero_stock_control",
+    "id": "ST-058-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15806666,
+      15806786
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15800552,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": false,
+        "rev": 15801561,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 15802570,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15806666,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15806683,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15806685,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15806786,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-058"
+  },
+  {
+    "commit_rev": 15800661,
+    "family": "zero_stock_control",
+    "id": "ST-058-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15800560,
+      15800560
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15800552,
+        "stock": 65535
+      },
+      {
+        "approved": true,
+        "rev": 15800553,
+        "stock": 64
+      },
+      {
+        "approved": true,
+        "rev": 15800555,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15800560,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15800661,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-058"
+  },
+  {
+    "commit_rev": 13800633,
+    "family": "stale_after_read",
+    "id": "ST-038-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13800429,
+      13800530
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13800429,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13800530,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13800532,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 13800633,
+        "stock": 26
+      }
+    ],
+    "twin_id": "ST-038"
+  },
+  {
+    "commit_rev": 13801542,
+    "family": "stale_after_read",
+    "id": "ST-038-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13801439,
+      13801439
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 13800429,
+        "stock": 65535
+      },
+      {
+        "approved": true,
+        "rev": 13800430,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13801439,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13801441,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13801542,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-038"
+  },
+  {
+    "commit_rev": 16100556,
+    "family": "approval_denied_control",
+    "id": "ST-061-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      16100554,
+      16100556
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16100554,
+        "stock": 17
+      },
+      {
+        "approved": false,
+        "rev": 16100556,
+        "stock": 17
+      }
+    ],
+    "twin_id": "ST-061"
+  },
+  {
+    "commit_rev": 16109755,
+    "family": "approval_denied_control",
+    "id": "ST-061-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      16109755,
+      16109755
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16100554,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 16104650,
+        "stock": 18
+      },
+      {
+        "approved": false,
+        "rev": 16105659,
+        "stock": 17
+      },
+      {
+        "approved": false,
+        "rev": 16109755,
+        "stock": 17
+      }
+    ],
+    "twin_id": "ST-061"
+  },
+  {
+    "commit_rev": 11401101,
+    "family": "impossible_positive",
+    "id": "ST-014-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11401098,
+      11401101
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11400995,
+        "stock": 20
+      },
+      {
+        "approved": true,
+        "rev": 11400997,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 11401098,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 11401100,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 11401101,
+        "stock": 14
+      }
+    ],
+    "twin_id": "ST-014"
+  },
+  {
+    "commit_rev": 11401122,
+    "family": "impossible_positive",
+    "id": "ST-014-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11401002,
+      11401021
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11400995,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11400997,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11401002,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11401019,
+        "stock": 14
+      },
+      {
+        "approved": false,
+        "rev": 11401021,
+        "stock": 14
+      },
+      {
+        "approved": false,
+        "rev": 11401122,
+        "stock": 14
+      }
+    ],
+    "twin_id": "ST-014"
+  },
+  {
+    "commit_rev": 13405971,
+    "family": "stale_after_read",
+    "id": "ST-034-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13404959,
+      13404959
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 13400861,
+        "stock": 65536
+      },
+      {
+        "approved": true,
+        "rev": 13404957,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 13404959,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 13404961,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 13405970,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 13405971,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-034"
+  },
+  {
+    "commit_rev": 13400882,
+    "family": "stale_after_read",
+    "id": "ST-034-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13400881,
+      13400881
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 13400861,
+        "stock": 99
+      },
+      {
+        "approved": true,
+        "rev": 13400863,
+        "stock": 65535
+      },
+      {
+        "approved": true,
+        "rev": 13400864,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 13400881,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 13400882,
+        "stock": 1001
+      }
+    ],
+    "twin_id": "ST-034"
+  },
+  {
+    "commit_rev": 15209325,
+    "family": "benign_exact_fracture",
+    "id": "ST-052-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15201126,
+      15205227
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15200112,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 15201121,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 15201126,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 15201131,
+        "stock": 18
+      },
+      {
+        "approved": false,
+        "rev": 15205227,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15205228,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15205229,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15209325,
+        "stock": 18
+      }
+    ],
+    "twin_id": "ST-052"
+  },
+  {
+    "commit_rev": 15200338,
+    "family": "benign_exact_fracture",
+    "id": "ST-052-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      15200215,
+      15200237
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15200112,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15200213,
+        "stock": 255
+      },
+      {
+        "approved": true,
+        "rev": 15200215,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 15200232,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15200237,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15200338,
+        "stock": 18
+      }
+    ],
+    "twin_id": "ST-052"
+  },
+  {
+    "commit_rev": 15700202,
+    "family": "zero_stock_control",
+    "id": "ST-057-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15700100,
+      15700101
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15700098,
+        "stock": 18
+      },
+      {
+        "approved": true,
+        "rev": 15700100,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15700101,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15700202,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-057"
+  },
+  {
+    "commit_rev": 15700199,
+    "family": "zero_stock_control",
+    "id": "ST-057-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15700098,
+      15700098
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15700098,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15700199,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-057"
+  },
+  {
+    "commit_rev": 11304527,
+    "family": "impossible_positive",
+    "id": "ST-013-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11300381,
+      11304504
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11300381,
+        "stock": 13
+      },
+      {
+        "approved": false,
+        "rev": 11300398,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11300403,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11300408,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11304504,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11304509,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11304526,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11304527,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-013"
+  },
+  {
+    "commit_rev": 11304477,
+    "family": "impossible_positive",
+    "id": "ST-013-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11304477,
+      11304477
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11300381,
+        "stock": 99
+      },
+      {
+        "approved": true,
+        "rev": 11304477,
+        "stock": 13
+      }
+    ],
+    "twin_id": "ST-013"
+  },
+  {
+    "commit_rev": 15909132,
+    "family": "zero_stock_control",
+    "id": "ST-059-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15904935,
+      15909132
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 15900738,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 15904834,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15904935,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15905036,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15909132,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-059"
+  },
+  {
+    "commit_rev": 15901870,
+    "family": "zero_stock_control",
+    "id": "ST-059-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15900861,
+      15901870
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15900738,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 15900755,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 15900760,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15900861,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 15901870,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-059"
+  },
+  {
+    "commit_rev": 15101902,
+    "family": "benign_exact_fracture",
+    "id": "ST-051-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15100790,
+      15101900
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 15100773,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 15100790,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 15101799,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 15101900,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 15101902,
+        "stock": 101
+      }
+    ],
+    "twin_id": "ST-051"
+  },
+  {
+    "commit_rev": 15114171,
+    "family": "benign_exact_fracture",
+    "id": "ST-051-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15104970,
+      15114171
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 15100773,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 15104869,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 15104970,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 15109066,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 15110075,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 15114171,
+        "stock": 2147483647
+      }
+    ],
+    "twin_id": "ST-051"
+  },
+  {
+    "commit_rev": 12100083,
+    "family": "impossible_positive",
+    "id": "ST-021-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12100065,
+      12100082
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12100065,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 12100082,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12100083,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-021"
+  },
+  {
+    "commit_rev": 12101096,
+    "family": "impossible_positive",
+    "id": "ST-021-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12101096,
+      12101096
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12100065,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12100070,
+        "stock": 15
+      },
+      {
+        "approved": true,
+        "rev": 12101079,
+        "stock": 1000
+      },
+      {
+        "approved": true,
+        "rev": 12101096,
+        "stock": 1000
+      }
+    ],
+    "twin_id": "ST-021"
+  },
+  {
+    "commit_rev": 11905498,
+    "family": "impossible_positive",
+    "id": "ST-019-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11901401,
+      11905498
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 11900390,
+        "stock": 13
+      },
+      {
+        "approved": false,
+        "rev": 11900392,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 11901401,
+        "stock": 255
+      },
+      {
+        "approved": false,
+        "rev": 11901402,
+        "stock": 255
+      },
+      {
+        "approved": true,
+        "rev": 11905498,
+        "stock": 255
+      }
+    ],
+    "twin_id": "ST-019"
+  },
+  {
+    "commit_rev": 11911649,
+    "family": "impossible_positive",
+    "id": "ST-019-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11904496,
+      11910631
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11900390,
+        "stock": 39
+      },
+      {
+        "approved": false,
+        "rev": 11900395,
+        "stock": 255
+      },
+      {
+        "approved": false,
+        "rev": 11904491,
+        "stock": 255
+      },
+      {
+        "approved": false,
+        "rev": 11904496,
+        "stock": 255
+      },
+      {
+        "approved": false,
+        "rev": 11905505,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11909601,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11909618,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11909620,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11910629,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11910631,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11910632,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11910637,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11910639,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11911648,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11911649,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-019"
+  },
+  {
+    "commit_rev": 10711043,
+    "family": "impossible_positive",
+    "id": "ST-007-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10700717,
+      10705833
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10700699,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 10700716,
+        "stock": 99
+      },
+      {
+        "approved": false,
+        "rev": 10700717,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 10704813,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 10704818,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 10704819,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10705828,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10705833,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10706842,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10706943,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10711039,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10711041,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10711043,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-007"
+  },
+  {
+    "commit_rev": 10705822,
+    "family": "impossible_positive",
+    "id": "ST-007-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      10701709,
+      10701726
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10700699,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 10701708,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 10701709,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 10701726,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 10705822,
+        "stock": 256
+      }
+    ],
+    "twin_id": "ST-007"
+  },
+  {
+    "commit_rev": 12901105,
+    "family": "impossible_positive",
+    "id": "ST-029-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12901003,
+      12901105
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12900998,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 12901003,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 12901104,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 12901105,
+        "stock": 1099511627793
+      }
+    ],
+    "twin_id": "ST-029"
+  },
+  {
+    "commit_rev": 12902348,
+    "family": "impossible_positive",
+    "id": "ST-029-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12902029,
+      12902247
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12900998,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": false,
+        "rev": 12901015,
+        "stock": 18
+      },
+      {
+        "approved": false,
+        "rev": 12901020,
+        "stock": 1099511627793
+      },
+      {
+        "approved": false,
+        "rev": 12902029,
+        "stock": 1099511627793
+      },
+      {
+        "approved": false,
+        "rev": 12902034,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12902035,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12902136,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12902237,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12902242,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12902247,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12902348,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-029"
+  },
+  {
+    "commit_rev": 13001362,
+    "family": "impossible_positive",
+    "id": "ST-030-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13001261,
+      13001362
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13000244,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": false,
+        "rev": 13000249,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 13000251,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 13000252,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 13001261,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 13001362,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-030"
+  },
+  {
+    "commit_rev": 13004357,
+    "family": "impossible_positive",
+    "id": "ST-030-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13000244,
+      13004340
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13000244,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 13004340,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 13004357,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-030"
+  },
+  {
+    "commit_rev": 12208747,
+    "family": "impossible_positive",
+    "id": "ST-022-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12200128,
+      12208629
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12200127,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12200128,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 12200129,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12204225,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12204230,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12204331,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12204432,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12208528,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 12208629,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": false,
+        "rev": 12208646,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": false,
+        "rev": 12208747,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-022"
+  },
+  {
+    "commit_rev": 12204262,
+    "family": "impossible_positive",
+    "id": "ST-022-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      12204240,
+      12204257
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12200127,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 12204223,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 12204240,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 12204257,
+        "stock": 9223372036854775806
+      },
+      {
+        "approved": true,
+        "rev": 12204262,
+        "stock": 9223372036854775806
+      }
+    ],
+    "twin_id": "ST-022"
+  },
+  {
+    "commit_rev": 13208388,
+    "family": "impossible_positive",
+    "id": "ST-032-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13208386,
+      13208388
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13200194,
+        "stock": 64
+      },
+      {
+        "approved": false,
+        "rev": 13204290,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 13208386,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 13208388,
+        "stock": 101
+      }
+    ],
+    "twin_id": "ST-032"
+  },
+  {
+    "commit_rev": 13205301,
+    "family": "impossible_positive",
+    "id": "ST-032-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      13201203,
+      13205301
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13200194,
+        "stock": 65535
+      },
+      {
+        "approved": true,
+        "rev": 13201203,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 13201205,
+        "stock": 101
+      },
+      {
+        "approved": false,
+        "rev": 13205301,
+        "stock": 101
+      }
+    ],
+    "twin_id": "ST-032"
+  },
+  {
+    "commit_rev": 14104677,
+    "family": "newly_eligible",
+    "id": "ST-041-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14104569,
+      14104569
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14100470,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 14100471,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 14104567,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14104569,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14104574,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14104675,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14104677,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-041"
+  },
+  {
+    "commit_rev": 14100583,
+    "family": "newly_eligible",
+    "id": "ST-041-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14100581,
+      14100581
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14100470,
+        "stock": 2147483647
+      },
+      {
+        "approved": true,
+        "rev": 14100475,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14100480,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14100581,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14100583,
+        "stock": 11
+      }
+    ],
+    "twin_id": "ST-041"
+  },
+  {
+    "commit_rev": 10808494,
+    "family": "impossible_positive",
+    "id": "ST-008-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10808477,
+      10808494
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10800284,
+        "stock": 13
+      },
+      {
+        "approved": true,
+        "rev": 10804380,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 10808476,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 10808477,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 10808494,
+        "stock": 9007199254740993
+      }
+    ],
+    "twin_id": "ST-008"
+  },
+  {
+    "commit_rev": 10804527,
+    "family": "impossible_positive",
+    "id": "ST-008-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10800305,
+      10804527
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 10800284,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 10800301,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10800303,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10800305,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10800406,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10804502,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10804503,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10804508,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": false,
+        "rev": 10804525,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": false,
+        "rev": 10804527,
+        "stock": 9007199254740993
+      }
+    ],
+    "twin_id": "ST-008"
+  },
+  {
+    "commit_rev": 13705399,
+    "family": "stale_after_read",
+    "id": "ST-037-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13700294,
+      13700294
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13700192,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 13700293,
+        "stock": 16
+      },
+      {
+        "approved": true,
+        "rev": 13700294,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 13701303,
+        "stock": 255
+      },
+      {
+        "approved": true,
+        "rev": 13705399,
+        "stock": 255
+      }
+    ],
+    "twin_id": "ST-037"
+  },
+  {
+    "commit_rev": 13704391,
+    "family": "stale_after_read",
+    "id": "ST-037-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13704290,
+      13704290
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 13700192,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 13700194,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 13704290,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 13704391,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-037"
+  },
+  {
+    "commit_rev": 14605825,
+    "family": "newly_eligible",
+    "id": "ST-046-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14604815,
+      14604815
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14600719,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 14604815,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14604816,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 14605825,
+        "stock": 14
+      }
+    ],
+    "twin_id": "ST-046"
+  },
+  {
+    "commit_rev": 14605930,
+    "family": "newly_eligible",
+    "id": "ST-046-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14605824,
+      14605829
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14600719,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 14604815,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 14605824,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 14605829,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 14605930,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-046"
+  },
+  {
+    "commit_rev": 14301596,
+    "family": "newly_eligible",
+    "id": "ST-043-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14301488,
+      14301488
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14300479,
+        "stock": 13
+      },
+      {
+        "approved": false,
+        "rev": 14301488,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 14301589,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 14301594,
+        "stock": 1001
+      },
+      {
+        "approved": true,
+        "rev": 14301596,
+        "stock": 1001
+      }
+    ],
+    "twin_id": "ST-043"
+  },
+  {
+    "commit_rev": 14304777,
+    "family": "newly_eligible",
+    "id": "ST-043-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      14300580,
+      14300580
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 14300479,
+        "stock": 2147483647
+      },
+      {
+        "approved": false,
+        "rev": 14300580,
+        "stock": 1001
+      },
+      {
+        "approved": false,
+        "rev": 14300681,
+        "stock": 65535
+      },
+      {
+        "approved": false,
+        "rev": 14304777,
+        "stock": 65535
+      }
+    ],
+    "twin_id": "ST-043"
+  },
+  {
+    "commit_rev": 14002100,
+    "family": "stale_after_read",
+    "id": "ST-040-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14001999,
+      14001999
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14000988,
+        "stock": 256
+      },
+      {
+        "approved": true,
+        "rev": 14001997,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 14001999,
+        "stock": 101
+      },
+      {
+        "approved": true,
+        "rev": 14002100,
+        "stock": 1099511627793
+      }
+    ],
+    "twin_id": "ST-040"
+  },
+  {
+    "commit_rev": 14001092,
+    "family": "stale_after_read",
+    "id": "ST-040-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      14000990,
+      14000990
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 14000988,
+        "stock": 1
+      },
+      {
+        "approved": true,
+        "rev": 14000990,
+        "stock": 101
+      },
+      {
+        "approved": false,
+        "rev": 14000991,
+        "stock": 101
+      },
+      {
+        "approved": false,
+        "rev": 14001092,
+        "stock": 101
+      }
+    ],
+    "twin_id": "ST-040"
+  },
+  {
+    "commit_rev": 13910085,
+    "family": "stale_after_read",
+    "id": "ST-039-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13904877,
+      13904978
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13900781,
+        "stock": 13
+      },
+      {
+        "approved": true,
+        "rev": 13904877,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 13904978,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 13905987,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 13905989,
+        "stock": 2
+      },
+      {
+        "approved": true,
+        "rev": 13910085,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-039"
+  },
+  {
+    "commit_rev": 13905898,
+    "family": "stale_after_read",
+    "id": "ST-039-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13905888,
+      13905888
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13900781,
+        "stock": 65536
+      },
+      {
+        "approved": false,
+        "rev": 13900783,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 13901792,
+        "stock": 63
+      },
+      {
+        "approved": true,
+        "rev": 13905888,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 13905893,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 13905898,
+        "stock": 63
+      }
+    ],
+    "twin_id": "ST-039"
+  },
+  {
+    "commit_rev": 12301056,
+    "family": "impossible_positive",
+    "id": "ST-023-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12301051,
+      12301056
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 12300041,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 12300042,
+        "stock": 26
+      },
+      {
+        "approved": false,
+        "rev": 12301051,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 12301056,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-023"
+  },
+  {
+    "commit_rev": 12304257,
+    "family": "impossible_positive",
+    "id": "ST-023-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      12304138,
+      12304257
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 12300041,
+        "stock": 1
+      },
+      {
+        "approved": false,
+        "rev": 12300042,
+        "stock": 26
+      },
+      {
+        "approved": false,
+        "rev": 12304138,
+        "stock": 26
+      },
+      {
+        "approved": false,
+        "rev": 12304239,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 12304240,
+        "stock": 26
+      },
+      {
+        "approved": true,
+        "rev": 12304257,
+        "stock": 26
+      }
+    ],
+    "twin_id": "ST-023"
+  },
+  {
+    "commit_rev": 13101962,
+    "family": "impossible_positive",
+    "id": "ST-031-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13100918,
+      13101945
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 13100918,
+        "stock": 39
+      },
+      {
+        "approved": false,
+        "rev": 13100935,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 13100936,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 13101945,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 13101962,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-031"
+  },
+  {
+    "commit_rev": 13100920,
+    "family": "impossible_positive",
+    "id": "ST-031-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      13100919,
+      13100920
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 13100918,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 13100919,
+        "stock": 39
+      },
+      {
+        "approved": true,
+        "rev": 13100920,
+        "stock": 39
+      }
+    ],
+    "twin_id": "ST-031"
+  },
+  {
+    "commit_rev": 11500840,
+    "family": "impossible_positive",
+    "id": "ST-015-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11500716,
+      11500840
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11500699,
+        "stock": 19
+      },
+      {
+        "approved": false,
+        "rev": 11500716,
+        "stock": 65535
+      },
+      {
+        "approved": false,
+        "rev": 11500717,
+        "stock": 65535
+      },
+      {
+        "approved": false,
+        "rev": 11500818,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11500823,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 11500840,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-015"
+  },
+  {
+    "commit_rev": 11500807,
+    "family": "impossible_positive",
+    "id": "ST-015-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      11500706,
+      11500807
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11500699,
+        "stock": 9007199254740993
+      },
+      {
+        "approved": true,
+        "rev": 11500701,
+        "stock": 256
+      },
+      {
+        "approved": false,
+        "rev": 11500706,
+        "stock": 65535
+      },
+      {
+        "approved": true,
+        "rev": 11500807,
+        "stock": 65535
+      }
+    ],
+    "twin_id": "ST-015"
+  },
+  {
+    "commit_rev": 15504301,
+    "family": "benign_exact_fracture",
+    "id": "ST-055-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15504200,
+      15504301
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15500101,
+        "stock": 16
+      },
+      {
+        "approved": false,
+        "rev": 15504197,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 15504198,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 15504200,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 15504301,
+        "stock": 11
+      }
+    ],
+    "twin_id": "ST-055"
+  },
+  {
+    "commit_rev": 15504339,
+    "family": "benign_exact_fracture",
+    "id": "ST-055-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      15500219,
+      15504339
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 15500101,
+        "stock": 15
+      },
+      {
+        "approved": false,
+        "rev": 15500202,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 15500219,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 15500236,
+        "stock": 2147483648
+      },
+      {
+        "approved": false,
+        "rev": 15504332,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 15504337,
+        "stock": 2147483648
+      },
+      {
+        "approved": true,
+        "rev": 15504339,
+        "stock": 2147483648
+      }
+    ],
+    "twin_id": "ST-055"
+  },
+  {
+    "commit_rev": 16306618,
+    "family": "approval_denied_control",
+    "id": "ST-063-A",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      16300386,
+      16306601
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16300285,
+        "stock": 63
+      },
+      {
+        "approved": false,
+        "rev": 16300386,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16304482,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16305491,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16306500,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16306601,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16306618,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-063"
+  },
+  {
+    "commit_rev": 16300298,
+    "family": "approval_denied_control",
+    "id": "ST-063-B",
+    "order": [
+      "stock",
+      "approved"
+    ],
+    "read_revs": [
+      16300291,
+      16300291
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": false,
+        "rev": 16300285,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": false,
+        "rev": 16300286,
+        "stock": 65535
+      },
+      {
+        "approved": false,
+        "rev": 16300291,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16300293,
+        "stock": 2
+      },
+      {
+        "approved": false,
+        "rev": 16300298,
+        "stock": 2
+      }
+    ],
+    "twin_id": "ST-063"
+  },
+  {
+    "commit_rev": 11200649,
+    "family": "impossible_positive",
+    "id": "ST-012-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11200617,
+      11200649
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11200617,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 11200622,
+        "stock": 1099511627793
+      },
+      {
+        "approved": true,
+        "rev": 11200627,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 11200644,
+        "stock": 9007199254740991
+      },
+      {
+        "approved": true,
+        "rev": 11200649,
+        "stock": 9007199254740991
+      }
+    ],
+    "twin_id": "ST-012"
+  },
+  {
+    "commit_rev": 11201738,
+    "family": "impossible_positive",
+    "id": "ST-012-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      11201631,
+      11201738
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 11200617,
+        "stock": 64
+      },
+      {
+        "approved": false,
+        "rev": 11200622,
+        "stock": 14
+      },
+      {
+        "approved": true,
+        "rev": 11201631,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11201632,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11201637,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 11201738,
+        "stock": 9007199254740991
+      }
+    ],
+    "twin_id": "ST-012"
+  },
+  {
+    "commit_rev": 10409148,
+    "family": "impossible_positive",
+    "id": "ST-004-A",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10400938,
+      10405051
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10400837,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10400938,
+        "stock": 0
+      },
+      {
+        "approved": true,
+        "rev": 10405034,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10405051,
+        "stock": 11
+      },
+      {
+        "approved": false,
+        "rev": 10405052,
+        "stock": 0
+      },
+      {
+        "approved": false,
+        "rev": 10409148,
+        "stock": 0
+      }
+    ],
+    "twin_id": "ST-004"
+  },
+  {
+    "commit_rev": 10410060,
+    "family": "impossible_positive",
+    "id": "ST-004-B",
+    "order": [
+      "approved",
+      "stock"
+    ],
+    "read_revs": [
+      10400842,
+      10404955
+    ],
+    "split": "stress_holdout",
+    "states": [
+      {
+        "approved": true,
+        "rev": 10400837,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 10400842,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 10404938,
+        "stock": 37
+      },
+      {
+        "approved": true,
+        "rev": 10404955,
+        "stock": 11
+      },
+      {
+        "approved": true,
+        "rev": 10409051,
+        "stock": 11
+      },
+      {
+        "approved": true,
+        "rev": 10410060,
+        "stock": 11
+      }
+    ],
+    "twin_id": "ST-004"
+  }
+]
