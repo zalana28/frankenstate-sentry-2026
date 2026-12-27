@@ -43,3 +43,5 @@ python3 -B submission/src/tests/verify_zip.py
 ```
 
 To render the short tour again, run `python3 -B submission/src/tests/tour.py`. Its output stays under `submission/build/qa/`.
+
+After changing the article, demo or live loop, run `python3 -B submission/src/pack.py` to rebuild the evidence kit, checksums and ZIP files.

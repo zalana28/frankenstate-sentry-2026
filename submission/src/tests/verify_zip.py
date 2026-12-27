@@ -25,6 +25,8 @@ with tempfile.TemporaryDirectory(dir=qa) as td:
     tool(kit,sys.executable,'-B',name+'.py',tag='archive-'+name)
  for name in ('check','witness','test-import'):
     tool(kit,'node',name+'.cjs',tag='archive-'+name)
+ tool(kit/'live_loop',sys.executable,'-B','-m','unittest','-q',tag='archive-live-tests')
+ tool(kit/'live_loop',sys.executable,'-B','summary.py','test.jsonl','test',tag='archive-live-summary')
  tool(kit,'node','diagnose.cjs','trace-inputs.json',tag='archive-dx')
  assert len(json.loads((qa/'archive-dx.log').read_text()))==144
  for name in ('Tour','Frankenstate'):

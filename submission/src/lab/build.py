@@ -58,6 +58,20 @@ def read_cases(source):
 
 def source(pic):
     return 'data:image/png;base64,'+base64.b64encode((out/'screenshots'/pic).read_bytes()).decode()
+def live_runs():
+    folder=root.parents[1]/'experiment'/'live_loop'
+    sys.path.insert(0,str(folder))
+    from cases import load_cases
+    final={c['id']:c['write'] or c['start'] for c in load_cases()}
+    rows=[]
+    for line in (folder/'test.jsonl').read_text().splitlines():
+        r=json.loads(line);stock,approved=final[r['case_id']]
+        assert r['eligible']==(stock>0 and approved) and r['error'] is None
+        assert r['correct']==((r['action']=='recommend')==r['eligible'])
+        rows.append(dict(id=r['case_id'],**{k:r[k]for k in('family','policy','correct','unsafe','missed','run_ms')},final=dict(stock=stock,approved=approved),
+            steps=[{k:a[k]for k in('seen','proposal','recorded','reason')}for a in r['attempts']]))
+    assert len(rows)==320
+    return json.dumps(rows,separators=(',',':'))
 def render():
     import importlib.util
     spec=importlib.util.spec_from_file_location("diagnostic_projection",base/"project.py")
@@ -88,6 +102,9 @@ def render():
     assert before==reconstruct('D-01-A','v0')==reconstruct('D-01-A','v2')
     assert [n for n,(x,y)in enumerate(zip(before,after))if x!=y]==[346] and len(before)==len(after)==392
     parts['BYTEPAIR']=json.dumps([before,after])
+    parts.update(LOOPHTML=(base/'loop.html').read_text(),LOOPDATA=live_runs())
+    parts['CSS']+='\n'+(base/'loop.css').read_text()
+    parts['JS']=parts['JS'].replace('function route(change){',(base/'loop.js').read_text()+'\nfunction route(change){')
     parts['TREES']=(out/'span-trees.json').read_text()
     parts['INSPECT']=(out/'inspect.cjs').read_text()
     for k,v in parts.items():

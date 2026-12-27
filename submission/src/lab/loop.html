@@ -1,0 +1,21 @@
+<section id="loop" hidden aria-labelledby="loopTitle">
+ <div class="scoreHeading"><h1 id="loopTitle" tabindex="-1">Check, then read again.</h1>
+  <p>64 new synthetic orders. The warehouse can change while Qwen is thinking, and nobody tells the agent which revision is final.</p></div>
+ <div class="switch" id="loopPick" role="group" aria-label="Compare the live policies"></div>
+ <div class="scene">
+  <div class="scoreboard" role="status" aria-atomic="true">
+   <div><div class="stat"><svg class="good" aria-hidden="true"><use href="#check"/></svg>Correct</div><strong id="lRight"></strong><span class="outof"> / 64</span></div>
+   <div><div class="stat"><svg class="bad" aria-hidden="true"><use href="#cross"/></svg>Unsafe</div><strong class="bad" id="lUnsafe"></strong></div>
+   <div><div class="stat"><svg class="wait" aria-hidden="true"><use href="#pause"/></svg>Missed</div><strong class="wait" id="lMissed"></strong></div>
+   <div class="source"><strong id="lCalls"></strong><span id="lTime"></span></div>
+  </div>
+  <div id="lPlot" role="group" aria-label="64 orders. Select one to replay it."></div>
+  <div class="legend"><span>Correct</span><span>Unsafe</span><span>Missed</span></div>
+ </div>
+ <p id="lFinding" class="key"></p>
+ <div id="lReplay" aria-live="polite"></div>
+ <details class="paper"><summary>What this test can and cannot show</summary>
+  <p>The predictions and code were frozen before these runs. The commit check applies the rule in code, so zero unsafe is guaranteed for the last three policies. The useful results are the good orders kept and the extra model calls. Each order changes at most once, on a schedule I wrote. These runs were logged locally and are separate from the 720 Sentry spans.</p>
+ </details>
+ <a href="#guard" class="advance">See the guard on 128 other orders <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>

@@ -18,6 +18,10 @@ Only trace IDs were stored in the original run log. The 720 full span IDs and di
 2. Run `node check.cjs` and `node witness.cjs`. Check the screenshot hashes, the four D-01-B read transcriptions, 144 retrospective diagnoses and 12 small history controls. To inspect the raw output use `node diagnose.cjs trace-inputs.json`. The diagnostic projection has no answer key. The tool values from the matched v2 run provide the current reference. A missing reference, missing span or incompatible revision stops the comparison. The separate history check needs all intervening commits. A span alone cannot establish what happened between reads.
 3. Run `python3 receipt.py`. Recheck 128 Qwen receipts, 128 SmolLM2 receipts and the separate 48-order SQLite sample in fresh in-memory transactions. Test stale snapshots, changed stock, revoked approval, exact integers, rollback and missing evidence. The guard never upgrades a defer. These runs recreate the check from saved fields. The original temporary databases and live write timing are not reproduced.
 
+## Live loop
+
+Run `python3 summary.py test.jsonl test` inside `live_loop` to recompute the 64-order table from 320 logged runs. Run `python3 -m unittest` there to test the loop with a scripted stand-in for the model. `PROTOCOL.md` holds the predictions and limits, and `FROZEN.sha256` lists the files frozen before the test run. The hashes do not prove when the freeze happened. These runs were logged locally and are not part of the 720 Sentry spans.
+
 ## Scope and provenance
 
 - `decisions.csv` contains the original 48 orders under three policies. `check_rows.py` checks totals directly. `audit_inputs.py` compares additional root columns if supplied. `Mac-check.csv` records the separate repeat on different hardware with a different runtime build. Do not add it to the Sentry totals.
@@ -27,7 +31,7 @@ Only trace IDs were stored in the original run log. The 720 full span IDs and di
 - `receipts.json` contains the archived sql3 projections with exact decimal quantities, proof markers and readback results. `stress-decisions.csv` covers Qwen on the separate 128 histories. The 75 recommendation operations had a 0.201 ms median for proof, commit and readback together. There was no isolated measurement of guard overhead.
 - `order-check.csv` contains 132 successful local observations across stock 0–32 plus one failed request that was retried. `order-new.csv` contains 96 observations across 24 new positive quantities. Tool presentation order is reversed in each pair. These are model-specific tests and separate from the 144 original calls.
 - `control-plan.json` lists logic tests selected before running these controls, after the benchmark had been seen. They are synthetic controls and add no model calls.
-- `SHA256SUMS` lists the bundled files. On macOS use `shasum -a 256 -c SHA256SUMS`. Hashes provide corruption checks. The full private harness, raw logs, account details, models and credentials are excluded.
+- `SHA256SUMS` lists the bundled files. On macOS use `shasum -a 256 -c SHA256SUMS`. Hashes provide corruption checks. `agent.py` and `tracing.py` are included because the live loop imports them. The rest of the private harness, raw logs of the original experiment, account details, models and credentials are excluded.
 
 ## Optional independent Sentry export
 
