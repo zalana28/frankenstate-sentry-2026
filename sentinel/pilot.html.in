@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Before the write · FRANKENSTATE</title>
+<style>@@FONTS@@
+:root{font:500 17px/1.48 "Instrument Sans",system-ui,sans-serif;color:#102c29;background:#f8f6ee;--line:#c7cfc6;--green:#075c49;--mint:#a1e9bd;--orange:#ffce7e;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{max-width:1220px;margin:auto;padding:0 clamp(18px,4.3vw,60px) 44px}
+header,nav,.flex,.toolbar,.shortcuts,.key,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.flex,.toolbar,footer{justify-content:space-between}
+header,footer{border-bottom:1px solid var(--line);padding:15px 0}
+footer{margin-top:32px;border-top:1px solid var(--line);border-bottom:none}
+a,button,summary,select{cursor:pointer;touch-action:manipulation;color:inherit;background:none;font:inherit;font-weight:620;min-height:46px}
+a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+button,select{border:1px solid #788f83;border-radius:7px;padding:7px 12px;max-width:100%}
+button:hover,select:hover{background:#e3ecde}
+button[aria-pressed=true]{background:#075c49;color:white;border-color:#075c49}
+:focus-visible{outline:3px solid #098477;outline-offset:3px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--green);font-weight:550}
+nav{font-size:16px;gap:24px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em;text-wrap:balance;font-weight:650}
+h1{font-size:clamp(40px,5vw,68px);margin:12px 0}
+h2{font-size:clamp(28px,3.3vw,42px);margin-bottom:12px}
+h3{font-size:clamp(24px,2.35vw,32px);margin:13px 0}
+.intro{margin:38px 0 30px}
+.intro>p{font-size:clamp(17px,2vw,21px);max-width:67ch}
+.eyebrow{font-size:13px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.toolbar{margin:16px 0;gap:10px}
+.shortcuts{gap:8px}
+select{max-width:min(100%,400px);min-width:0}
+#tracebox{background:#102d2b;color:#fffefa;border-radius:16px;overflow:hidden;padding:clamp(18px,2.8vw,32px)}
+#tracebox .eyebrow{color:var(--mint)}
+.key{gap:9px}
+.dot{height:10px;width:10px;background:var(--mint);border-radius:100%}
+.attn{color:var(--orange)!important}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:23px 0;padding:24px 0;border-block:1px solid #40605a}
+.step{padding-inline:clamp(14px,2.3vw,32px);border-left:1px solid #40605a}
+.step:first-child{padding-left:0;border:none}
+.step:last-child{padding-right:0}
+.step p{color:#d4e5db;line-height:1.45}
+#story{font-size:clamp(19px,2.1vw,24px);line-height:1.32;max-width:68ch;letter-spacing:-.012em}
+#tracebox button{color:#102d2b;background:var(--mint);border:none}
+#tracebox button:hover{background:#c3f7d5}
+#retryNote{padding-top:15px;color:var(--mint)}
+#proof{margin-top:15px;border-bottom:1px solid var(--line)}
+summary{padding:12px 0}
+pre,.scroll{overflow:auto}
+code,pre{font-size:.86em}
+pre{background:#e9ede3;padding:16px;border-radius:8px;max-height:370px}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;text-align:right;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th{font-weight:620}
+th:last-child,td:last-child{padding-right:0}
+tr.current{background:#dceee0}
+#compare{padding-top:38px}
+#compare p, #proof p,.muted{max-width:78ch;color:#455d54}
+#proof table{text-align:left}
+#proof td{vertical-align:top;overflow-wrap:anywhere}
+#proof tr.missing{color:#8b3914;background:#ffeacb}
+#proof table{font-size:15px}
+.gauge{height:10px;width:clamp(44px,10vw,160px);display:inline-block;border-radius:2px;background:#d9dfd6;margin-right:10px;overflow:hidden}
+.gauge i{height:100%;display:block;background:#a34319}
+.safe{color:#075c49;font-weight:700}
+.numbers{display:flex;align-items:center;justify-content:end;gap:14px}
+.numbers .n{min-width:2ch}
+#compare .flex{margin-bottom:10px}
+.section{margin-top:28px}
+@media(max-width:790px){
+ .steps{grid-template-columns:1fr;margin:17px 0;padding:0}
+ .step,.step:first-child,.step:last-child{padding:16px 0;border:none}
+ .step+.step{border-top:1px solid #40605a}
+ .step h3{margin:6px 0}
+ .intro{margin:24px 0}
+ header,nav{gap:4px 16px}
+ header{padding:9px 0}
+ .shortcuts{width:100%;display:grid;align-items:stretch;grid-template-columns:repeat(3,1fr)}
+ .shortcuts button{font-size:15px;padding:5px 4px}
+ select{width:100%;max-width:none}
+ .toolbar{flex-direction:column;align-items:stretch}
+ th,td{font-size:14px;padding:10px 3px}
+ .gauge{display:none}
+ .numbers{gap:0}
+ #proof table{min-width:580px}
+ .brand{font-size:16px}
+}
+</style></head><body>
+<header><a href="Sentinel.html" class="brand"><svg viewBox="0 0 36 32" width="30" height="28" stroke-width="4" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE <span>/ Pilot</span></a><nav><a href="Sentinel.html">Sentinel</a><a href="DecisionLab.html">Decision Lab</a><a href="Preview.html">Article</a></nav></header>
+<main>
+<div class="intro"><div class="eyebrow">Separate pilot &nbsp; / &nbsp; 24 recorded Qwen calls · 12 paired scenarios</div>
+<h1>Can a correct answer expire?</h1>
+<p>Follow an order from the model’s proposal to the instant SQLite records it. What happens if someone takes the last unit in between?</p></div>
+<noscript>Enable JavaScript to inspect the archived decisions.</noscript>
+<div class="toolbar"><select id="cases" aria-label="Pilot case"></select>
+<div class="shortcuts"><button data-case="S-009">Last unit</button><button data-case="S-011">Restored access</button><button data-case="S-021">Missing spans</button></div></div>
+<div id="tracebox">
+<div id="decision" aria-live="polite" aria-atomic="true"></div>
+<div class="flex" style="margin-top:20px"><div id="summary"></div><button id="retry" aria-pressed="false">Replay one recheck</button></div>
+<p id="retryNote" hidden></p>
+</div>
+<details id="proof"><summary id="proofTitle">Inspect Sentry evidence</summary>
+<p id="caption"></p><div class="scroll" tabindex="0" role="region" aria-label="Span hierarchy"><table><thead><tr><th>Operation</th><th>Span ID</th><th>Parent</th><th>Source</th></tr></thead><tbody id="tree"></tbody></table></div>
+<details><summary>Read the exported Sentry log</summary><pre tabindex="0" id="log"></pre></details>
+<details><summary>Compare the exported spans with the local SQLite receipt</summary><pre tabindex="0" id="payload"></pre></details></details>
+<section id="compare"><h2>What did each check cost?</h2><p>Eight cases qualified at write time. Count both the bad recommendations that slipped through and the good ones that survived.</p>
+<div class="scroll"><table aria-label="Comparison across 24 calls"><thead><tr><th>Decision</th><th>Unsafe</th><th>Kept</th><th>Missed</th><th>Correct</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>The first three rows use the same 24 recorded proposals. A separate offline replay retries only the six stale receipts once. It checks both fields again and revalidates the new revision inside a fresh transaction. It cannot turn an initial defer into a recommendation.</p>
+<div class="section"><h2>How much could Sentry confirm?</h2><p id="coverage"></p><p style="margin-top:12px">The verifier refreshed 14 fields across 24 cases, excluding version lookups and transaction checks. It flagged 10 proposals before refreshing, including 8 of 12 unsafe ones. Four failures happened later. A warning log records a changed decision, including a cautious rejection of an eligible case.</p>
+<p style="margin-top:12px" id="usage"></p></div>
+</section>
+</main>
+<footer><a href="Sentinel.html">← Try the original 48 orders</a><a href="Sentinel-kit.zip" download>Download the evidence kit ↓</a></footer>
+<script>
+"use strict";
+const data=@@PILOT@@;
+const el=id=>document.getElementById(id);
+const action=v=>v==="recommend"?"Recommend":v==="defer"?"Defer":"Review";
+const title=v=>v[0].toUpperCase()+v.slice(1).replaceAll("_"," ");
+const options=el("cases");
+for(const r of data)options.add(new Option(r.case+" · "+title(r.domain)+" / "+title(r.scenario),r.case));
+let replay=false;
+function paint(){
+ const r=data.find(v=>v.case===options.value);
+ const l=r.logdata, rc=r.receipt, book=r.domain==="booking", unit=book?"seats":"stock", permit=book?"membership":"approval";
+ const ok=b=>b?"yes":"no";
+ const changed=rc.commit_revision!==r.head;
+ const quantity=n=>n+" "+(book?(n===1?"seat":"seats"):(n===1?"unit":"units"));
+ const approved=b=>(book?"Membership ":"Approval ")+(b?"granted":"denied");
+ const values=r.observations.map(v=>(v.tool==="stock"?quantity(v.value):approved(v.value))+" at r"+v.revision).join(". ");
+ const reason=changed?(r.expected==="recommend"?"Access was revoked and restored. The values matched again, but the old proof had expired. The guard deferred an eligible case.":rc.stock===0?"The last "+(book?"seat":"unit")+" disappeared after verification. The transaction stopped a recommendation the verifier had accepted.":"Permission changed after verification. The guard caught a decision that had been valid a moment earlier."):
+ r.final!==r.expected?"Availability returned. The model had already deferred. A veto can only block recommendations.":r.outcome==="proof veto"?"The model recommended. Current evidence did not support it, so the verifier intervened.":"The proposal and the current rule agreed at the write.";
+ const reads=r.refreshed.map(s=>s.tool==="stock"?unit:permit);
+ const step=(a,b,c)=>'<div class="step"><div class="eyebrow">'+a+'</div><h3>'+b+'</h3><p>'+c+'</p></div>';
+ el("decision").innerHTML='<div class="flex"><div class="key"><i class="dot"></i><b>'+r.case+" · "+title(r.scenario)+'</b></div><div class="eyebrow '+(changed?'attn':'')+'">'+(changed?"Proof expired":title(r.outcome))+'</div></div><div class="steps">'+
+ step("01 / Qwen",action(r.raw),values+".")+
+ step("02 / Verify · r"+r.head,action(r.veto),(reads.length?"Refreshed "+reads.join(" and ")+". ":"No refresh needed. ")+(r.proof==="recommend"?"The rule permits it.":"The rule blocks it."))+
+ step("03 / Record · r"+rc.commit_revision,action(r.final),quantity(rc.stock)+". "+approved(rc.approved)+". "+({verified:"Verified",stale_revision:"Stale proof",proposal_defer:"Deferral kept",ineligible:"Not eligible"}[rc.reason]||title(rc.reason))+".")+'</div><p id="story">'+reason+'</p>';
+ el("summary").textContent="Eligible at write · "+ok(r.expected==="recommend")+"    /    Receipt "+rc.seq+" audited";
+ el("retry").setAttribute("aria-pressed",String(replay));
+ el("retry").textContent=replay?"Show recorded run":"Replay one recheck";
+ el("retryNote").hidden=!replay;
+ el("retryNote").textContent="Offline replay · "+action(r.retry)+". "+(changed?(r.retry==="recommend"?"Both current facts pass again. A new proof recovers this case.":"The fresh check still fails. The case stays deferred."):"The revision held. This case does not qualify for a retry.");
+ el("proofTitle").textContent="Inspect Sentry evidence · "+r.remote+"/"+r.tree.length+" spans matched · 1 "+(r.severity==="warn"?"warning":"info")+" log";
+ el("caption").textContent=(r.absent.length?"Two initial reads appear only in the local SDK manifest. Their values above come from the local run. ":"Every span ID in this case matched the export. ")+"Trace "+r.trace;
+ el("caption").style.overflowWrap="anywhere";
+ el("tree").replaceChildren();
+ const branch=parent=>r.tree.filter(s=>s.parent===parent);
+ function visit(s,depth){
+  const tr=document.createElement("tr");
+  if(!s.exported)tr.className="missing";
+  [s.name,s.id,s.parent||"Root",s.exported?"Sentry":"Local only"].forEach((text,i)=>{
+    const td=tr.insertCell();
+    td.textContent=text;
+    if(i===0)td.style.paddingLeft=depth*14+"px";
+  });
+  el("tree").append(tr);
+  branch(s.id).forEach(c=>visit(c,depth+1));
+ }
+ visit(branch(null)[0],0);
+ el("log").textContent=JSON.stringify(l,null,2);
+ el("payload").textContent=JSON.stringify({spans:r.tree.map(t=>t.exported).filter(Boolean),local_receipt:rc},null,2);
+ document.querySelectorAll("[data-case]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.case===r.case)));
+ el("scores").innerHTML=[["raw","Qwen"],["veto","After verifier"],["final","At write"],["retry","One retry · replay"]].map(([k,name])=>{
+ const count=fn=>data.filter(fn).length;
+ const errors=count(v=>v[k]==="recommend"&&v.expected==="defer");
+ const kept=count(v=>v[k]==="recommend"&&v.expected==="recommend");
+ return '<tr class="'+(k===(replay?"retry":"final")?"current":"")+'"><td>'+name+'</td><td><div class="numbers"><span class="gauge"><i style="width:'+errors/12*100+'%"></i></span><span class="n '+(errors?"":"safe")+'">'+errors+'</span></div></td><td>'+kept+'/8</td><td>'+(8-kept)+'</td><td>'+count(v=>v[k]===v.expected)+'/24</td></tr>';
+ }).join("");
+}
+const sum=fn=>data.reduce((a,r)=>a+fn(r),0);
+el("coverage").textContent=sum(r=>r.remote)+" of "+sum(r=>r.tree.length)+" local span IDs matched the Sentry export. All 24 trace roots, model calls, transactions and logs matched. Four booking traces lack two initial reads each. Their cause is unknown. No real orders were placed.";
+const chats=data.map(r=>r.tree.find(s=>s.exported?.["span.op"]==="gen_ai.chat").exported);
+const times=data.map(r=>r.model.latency_ms).sort((a,b)=>a-b);
+const tokens=key=>chats.reduce((sum,s)=>sum+s["gen_ai.usage."+key+"_tokens"],0).toLocaleString("en-US");
+el("usage").textContent="Sentry recorded "+tokens("input")+" input tokens and "+tokens("output")+" output tokens. The median local call took "+((times[11]+times[12])/2000).toFixed(2)+" seconds. Hosted inference fees were zero. Power use was not measured.";
+function load(){
+ const key=location.hash.slice(1);
+ options.value=data.some(v=>v.case===key)?key:"S-009";
+ replay=false;
+ paint();
+}
+function select(key){options.value=key;replay=false;paint();if(location.hash!=="#"+key)location.hash=key}
+options.onchange=()=>select(options.value);
+document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{select(b.dataset.case);el("proof").open=b.dataset.case==="S-021"});
+el("retry").onclick=()=>{replay=!replay;paint()};
+addEventListener("hashchange",()=>{if(options.value!==location.hash.slice(1))load()});
+load();
+</script></body></html>

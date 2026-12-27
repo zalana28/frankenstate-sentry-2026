@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sentinel · FRANKENSTATE</title>
+<style>@@FONT@@
+/* @@OFL@@ */
+@@CSS@@</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#replay"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE <span>/ Sentinel</span></a>
+  <nav aria-label="Experiment"><a href="#budget">Read budget</a><a href="DecisionLab.html">Decision Lab</a><a href="Pilot.html">Pilot</a></nav>
+</header>
+<noscript>Enable JavaScript to explore the offline replay.</noscript>
+<main>
+<section id="replay" aria-labelledby="title">
+  <div class="intro">
+    <h1 id="title" tabindex="-1">Which fact would you check again?</h1>
+    <p><span id="proposal"></span> <span id="prompt"></span></p>
+  </div>
+  <div class="stage">
+    <div class="sheet">
+      <div class="toolbar">
+        <label for="cases">Order</label><select id="cases"></select>
+        <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.2 7M4 4v6h6"/></svg>Replay</button>
+      </div>
+      <table>
+        <caption class="sr">Original tool results and their age at commit</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">First read</th><th scope="col" id="asof"></th></tr></thead>
+        <tbody id="facts"></tbody>
+      </table>
+      <div class="choices" role="group" aria-label="Request one field from the paired trace">
+        <button type="button" class="ts-button" id="stock">Check stock</button>
+        <button type="button" class="ts-button" id="approved">Check approval</button>
+      </div>
+      <p class="rule" id="rule"></p>
+    </div>
+    <div class="monitor">
+      <div class="monitorHead"><span>Read revisions</span><span id="count"></span></div>
+      <div id="timeline" aria-hidden="true"></div>
+      <div id="result" role="status" aria-atomic="true"></div>
+    </div>
+  </div>
+  <div class="trail">
+    <details id="evidence">
+      <summary>Sentry evidence</summary>
+      <p id="origin"></p><div id="records"></div>
+      <p>These fields come from <code>sentry-720.jsonl</code>. The v0 spans show the original reads and recorded action. Each check reveals a field from the matching v2 trace at the same commit revision. The checks simulate a choice locally and make no new requests.</p>
+    </details>
+    <span>Offline replay · 48 synthetic orders</span>
+  </div>
+</section>
+<section id="budget" aria-labelledby="cost">
+  <h2 id="cost">How far can 36 extra reads go?</h2>
+  <p class="sub">Start with the same 48 orders. Ignore old values and stop checking each order as soon as the evidence settles it.</p>
+  <div class="compare">
+    <div class="sim">
+      <div class="budgetHead"><label for="limit">Read budget</label><output for="limit" id="spent"></output></div>
+      <input type="range" id="limit" min="0" max="36" value="36" aria-describedby="schedule">
+      <div class="ends"><span>0</span><span>36 fields</span></div>
+      <div id="cells" aria-hidden="true"></div>
+      <p id="totals" role="status" aria-atomic="true"></p>
+      <p id="schedule">Each square is an order. Check one stale field per unresolved order in ID order, stock first. Make a second pass if needed.</p>
+      <button id="review" hidden></button>
+    </div>
+    <div class="baseline">
+      <h3>Fields needed to settle all 48</h3>
+      <div id="bars"></div>
+      <p id="saving"></p>
+    </div>
+  </div>
+  <p id="boundary"></p>
+  <details id="risk">
+    <summary>Would a warning catch the unsafe orders?</summary>
+    <p>Before any extra reads, Qwen recommended 20 ineligible orders. Each warning below flags 34 orders, but each picks a different set.</p>
+    <table>
+      <caption class="sr">Original v0 action compared to the evaluator</caption>
+      <thead><tr><th scope="col">Warning</th><th scope="col">Unsafe caught</th><th scope="col">Safe flagged</th></tr></thead>
+      <tbody id="warnings"></tbody>
+    </table>
+    <p>An unsafe recommendation would ship an ineligible order. A warning asks for review. Automatically refusing every flagged order could block valid shipments.</p>
+    <div class="examples"><button data-case="D-10-A">D-10-A · Current denial</button><button data-case="H-12-A">H-12-A · Two old reads</button><button data-case="D-01-B">D-01-B · Opening order</button></div>
+  </details>
+  <details>
+    <summary>How the replay works</summary>
+    <p>We reconstructed 48 v0 cases from a private Sentry export of 720 spans across 144 traces. The original model was Qwen2.5-1.5B-Instruct. The replay starts from its two tool results. Its recommendation is shown for comparison only.</p>
+    <p>We treat the commit revision as known and fixed. A matching v2 tool span supplies each requested value. We compare completed decisions with the labels in <code>decisions.csv</code> after the replay. The two policies share the same simulated state. Agreement checks consistency within this archive.</p>
+    <p>Costs count individual fields. They exclude revision lookups and transaction checks. The totals say nothing about latency or the number of database calls. A live write would also need to detect a change after the last check.</p>
+    <div id="hashes"></div>
+  </details>
+</section>
+<section class="next">
+  <div><h2>What if the order changes again?</h2>
+  <p>The pilot tests the gap between verification and recording a decision.</p></div>
+  <a class="ts-button" href="Pilot.html">Inspect the pilot</a>
+</section>
+</main>
+<footer>FRANKENSTATE / Sentinel <span>Private · Local replay</span></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>

@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Five units. Approved. Qwen says yes.
+
+2
+00:00:03.500 --> 00:00:06.500
+Approval is current. What about stock?
+
+3
+00:00:06.500 --> 00:00:10.000
+Five units became zero. Defer B.
+
+4
+00:00:10.000 --> 00:00:13.500
+Stock came from r1004.
+Approval came from r1005.
+
+5
+00:00:13.500 --> 00:00:17.500
+In replay, 36 extra fields
+settle all 48 orders.
+
+6
+00:00:17.500 --> 00:00:21.000
+Both prompts matched. Only A qualified.
+
+7
+00:00:21.000 --> 00:00:24.500
+By the time approval arrived,
+stock was zero.
+
+8
+00:00:24.500 --> 00:00:28.000
+One byte changed. Qwen now defers B.
+
+9
+00:00:28.000 --> 00:00:31.500
+17 errors fixed from v0. Three remain.
+
+10
+00:00:31.500 --> 00:00:34.500
+What if the facts change again?
+
+11
+00:00:34.500 --> 00:00:38.000
+SQLite checks again
+before recording the decision.

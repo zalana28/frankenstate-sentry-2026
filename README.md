@@ -1,14 +1,16 @@
-# FRANKENSTATE
+# FRANKENSTATE · Sentinel
 
 **Both tools told the truth. Sentry showed why my agent was wrong.**
 
 An agent saw five units in stock and an approved order. By the time approval arrived, stock was zero. The agent combined two successful reads into a state the warehouse never had.
 
-[**Try the offline demo**](submission/Frankenstate-720-Privat.zip?raw=1) · [30-second tour](submission/Frankenstate-720/Tour.mp4?raw=1) · [Read the article](submission/Frankenstate-720/DEV.md) · [Check the 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
+[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [38-second intro](sentinel/story/Intro.mp4?raw=1) · [Inspect the pilot and its limits](sentinel/README.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
 
-Extract the private review ZIP and open `Preview.html` for the complete story or `DecisionLab.html` for the interactive experiment. Everything runs locally. No account, API key or model download is required.
+Extract the ZIP and open `Preview.html` for the article, `Sentinel.html` for the 48-order interactive replay or `Pilot.html` for the separate transaction experiment. No credentials, setup or model download are required.
 
-## Follow one order
+**New in Sentinel.** A rule replay resolves 48 archived cases with 36 extra field reads. In a separate 24-call pilot, four recommendations that were supported at verification became unsafe before the write. SQLite blocked all four and also deferred two eligible cases. A one-retry simulation recovered the two. The pilot inspector distinguishes 198 exported spans from eight local-only reads. All 24 decisions have matching Sentry logs.
+
+## Follow one order in Decision Lab
 
 1. Select **Recommend both** and **View Sentry spans**. Order B had five units at revision 1004. Approval arrived at revision 1005.
 2. Hide the stock span. The diagnosis is withheld when the evidence is incomplete.
@@ -45,4 +47,4 @@ python3 -B receipt.py
 
 [Full walkthrough](submission/Frankenstate-720/Frankenstate.mp4?raw=1) · [Evidence guide](submission/evidence/README.md) · [Build and test](submission/src/README.md) · [Experiment code](experiment/)
 
-**Private review only.** This repository includes raw trace identifiers, experiment logs and an unpublished DEV draft. The [static bundle](submission/Frankenstate-720-Site.zip?raw=1) is for local review. No deployment is configured here.
+**Private review only.** This repository includes raw trace identifiers, experiment logs and an unpublished DEV draft. Use the Sentinel bundle linked above for local review. No deployment is configured here.

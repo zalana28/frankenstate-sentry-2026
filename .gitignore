@@ -8,3 +8,9 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
+
+# Local captures and pilot journals
+sentinel/ui/.taste-skill/
+sentinel/**/*.sqlite
+sentinel/**/*.sqlite-wal
+sentinel/**/*.sqlite-shm

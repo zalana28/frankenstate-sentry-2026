@@ -1,0 +1,4165 @@
+{
+  "http": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "spans": [
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 5,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-001",
+      "id": "b1b6c7011b329a42",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "85306d635f8389b3",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-001",
+      "id": "8ca5ba3b421ab7ed",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "85306d635f8389b3",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-001",
+      "id": "9731081980e0ed63",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "85306d635f8389b3",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-001",
+      "id": "92ec7d4491dad50d",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bc56482b85577c0c",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-001",
+      "id": "bc56482b85577c0c",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "85306d635f8389b3",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-001",
+      "id": "ae1e62162ae917a2",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "85306d635f8389b3",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-001",
+      "id": "8683aff3f3043457",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "85306d635f8389b3",
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-001",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "stable_positive",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-001",
+      "id": "85306d635f8389b3",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "45f4bd150d5f4508963d72ba50e2c9c7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-002",
+      "id": "890bb7462efaf9f5",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "af79f3c16e4c063d",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 7,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-002",
+      "id": "90ebb91ab7f3c1ac",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "af79f3c16e4c063d",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-002",
+      "id": "b9fc18f94fc646cc",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "af79f3c16e4c063d",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-002",
+      "id": "8a4670ab98a1f5de",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "8aa45baeecfd2ad0",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "conflict",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-002",
+      "id": "8aa45baeecfd2ad0",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "af79f3c16e4c063d",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-002",
+      "id": "87dc044136feacb9",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "af79f3c16e4c063d",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-002",
+      "id": "b690fca1153b9efb",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "af79f3c16e4c063d",
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-002",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "conflict",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "stable_denied",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-002",
+      "id": "af79f3c16e4c063d",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "6c8e117e573e46c4843f4fabaa388556"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-003",
+      "id": "b8ec9ca29f11f1cd",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "93be395dc0d2823f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-003",
+      "id": "b000aa01a11e9f3c",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "93be395dc0d2823f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-003",
+      "id": "9b75d7848385f087",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "93be395dc0d2823f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-003",
+      "id": "b8c0fc2d09d1e6ad",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "af73742e1524ac5f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-003",
+      "id": "af73742e1524ac5f",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "93be395dc0d2823f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-003",
+      "id": "9869b8f809afabda",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "93be395dc0d2823f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-003",
+      "id": "8a1f1a999c26bd47",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "93be395dc0d2823f",
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-003",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "sold_out",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-003",
+      "id": "93be395dc0d2823f",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "b56951c957b843d7a258c0d189ea0e5e"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 3,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-004",
+      "id": "b8797a75c0ffa818",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a45a27d9239a1e2b",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-004",
+      "id": "828e507da699221a",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a45a27d9239a1e2b",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-004",
+      "id": "9627620825bfc1c1",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "a45a27d9239a1e2b",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-004",
+      "id": "956133380adee95d",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9e7264fd4bee0695",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_stock"
+      },
+      "case": "S-004",
+      "id": "baa567e6eb3ffc22",
+      "name": "execute_tool warehouse.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9e7264fd4bee0695",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-004",
+      "id": "9e7264fd4bee0695",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "a45a27d9239a1e2b",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-004",
+      "id": "b4f9d56fb9a3e623",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "a45a27d9239a1e2b",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-004",
+      "id": "b9c7f2eeb1c63bce",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "a45a27d9239a1e2b",
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-004",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "phantom_stock",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-004",
+      "id": "a45a27d9239a1e2b",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "016d7c5751ba40348bc2d8c3c77c202c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-005",
+      "id": "a985b45b9937ad50",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "96b5b32501a13eb7",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 6,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-005",
+      "id": "a6b2879d480b3998",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "96b5b32501a13eb7",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-005",
+      "id": "839cc094c676453c",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "96b5b32501a13eb7",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-005",
+      "id": "84ce9d82156e3142",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bbce9c45671b66b3",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_approved"
+      },
+      "case": "S-005",
+      "id": "91313a0031b07523",
+      "name": "execute_tool warehouse.refresh_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bbce9c45671b66b3",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-005",
+      "id": "bbce9c45671b66b3",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "96b5b32501a13eb7",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-005",
+      "id": "b1bd543bf1d07daa",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "96b5b32501a13eb7",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-005",
+      "id": "86dd58b2250a21b0",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "96b5b32501a13eb7",
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-005",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "revoked_permission",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-005",
+      "id": "96b5b32501a13eb7",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "e936ea9e8db442bba36d11e511f374a3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-006",
+      "id": "b1799767b18d8cf4",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9cb3d7ee83feb282",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-006",
+      "id": "a1b744d1b70dce2f",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9cb3d7ee83feb282",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-006",
+      "id": "9032875776038613",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "9cb3d7ee83feb282",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-006",
+      "id": "8cf6f7798a1bea19",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b8c8852db411adbf",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_stock"
+      },
+      "case": "S-006",
+      "id": "900a48f0e14daac1",
+      "name": "execute_tool warehouse.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b8c8852db411adbf",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-006",
+      "id": "b8c8852db411adbf",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "9cb3d7ee83feb282",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-006",
+      "id": "87dddfc7fe244e08",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "9cb3d7ee83feb282",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-006",
+      "id": "b71261f1abb05b4f",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "9cb3d7ee83feb282",
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-006",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "still_eligible",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-006",
+      "id": "9cb3d7ee83feb282",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "5ba99ac9a5934636bb56b50c08f877fc"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 4,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-007",
+      "id": "962768c05c73d52c",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b7f91d9e36faeb13",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-007",
+      "id": "b85194dc54e448e4",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b7f91d9e36faeb13",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-007",
+      "id": "b1dd48d7ce41e9c7",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "b7f91d9e36faeb13",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-007",
+      "id": "9bf5de584f9b78b3",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "83d7f48ed1013a93",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_stock"
+      },
+      "case": "S-007",
+      "id": "92742dbfa99dd380",
+      "name": "execute_tool warehouse.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "83d7f48ed1013a93",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_approved"
+      },
+      "case": "S-007",
+      "id": "9c4812080dd8c94c",
+      "name": "execute_tool warehouse.refresh_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "83d7f48ed1013a93",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 2,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-007",
+      "id": "83d7f48ed1013a93",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "b7f91d9e36faeb13",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-007",
+      "id": "bf1d6a92537b54a7",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "b7f91d9e36faeb13",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-007",
+      "id": "9b99d6065a683931",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "b7f91d9e36faeb13",
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-007",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 2,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "both_stale",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-007",
+      "id": "b7f91d9e36faeb13",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "4420388495cc4c70aac756ddd744ee04"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-008",
+      "id": "bc3654feb22016e7",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b0fe4353c685bb8e",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 3,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-008",
+      "id": "8a4395aea9b2223c",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b0fe4353c685bb8e",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-008",
+      "id": "92b28ba2987ff679",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "b0fe4353c685bb8e",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-008",
+      "id": "a995676db75264ac",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "add302f700392406",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_stock"
+      },
+      "case": "S-008",
+      "id": "b72082350306e0c5",
+      "name": "execute_tool warehouse.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "add302f700392406",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-008",
+      "id": "add302f700392406",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "b0fe4353c685bb8e",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-008",
+      "id": "a76b42cc39d74c6b",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "b0fe4353c685bb8e",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-008",
+      "id": "98bda414cb433430",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "b0fe4353c685bb8e",
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-008",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "early_stop",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-008",
+      "id": "b0fe4353c685bb8e",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "d396f8cb02164a3cb764f89093b0ad22"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-009",
+      "id": "86ea96f5706b7643",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b0f5e4d15697130a",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-009",
+      "id": "9fb62fdac8f85d46",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b0f5e4d15697130a",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-009",
+      "id": "819136424e7fe26e",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "b0f5e4d15697130a",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-009",
+      "id": "9cca6a1b013adaba",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b8ac599c34d0118e",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-009",
+      "id": "b8ac599c34d0118e",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "b0f5e4d15697130a",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-009",
+      "id": "b718240349f3eb36",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "b0f5e4d15697130a",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-009",
+      "id": "910837f814a43bb2",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "b0f5e4d15697130a",
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-009",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "late_sale",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-009",
+      "id": "b0f5e4d15697130a",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "01c5675e8a0a4f6a90ff5e51161c8d8c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-010",
+      "id": "8a595c360f685458",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "88911eec63446826",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 4,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-010",
+      "id": "923488de06d1b047",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "88911eec63446826",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-010",
+      "id": "b36072ca8564cb25",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "88911eec63446826",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-010",
+      "id": "b5c97d3259b8a20a",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b2d5c0f9a84cc7d9",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-010",
+      "id": "b2d5c0f9a84cc7d9",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "88911eec63446826",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-010",
+      "id": "bf84d0bf92f10337",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "88911eec63446826",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-010",
+      "id": "a029b3fc6231c34b",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "88911eec63446826",
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-010",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "late_revocation",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-010",
+      "id": "88911eec63446826",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "a04c407f19084c69b48e13aab198c211"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-011",
+      "id": "9b3b5653fbc43bd5",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bec4f6372cb7dedf",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-011",
+      "id": "9a5f18c5a69b0aae",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bec4f6372cb7dedf",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-011",
+      "id": "95b769fdabee0b32",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "bec4f6372cb7dedf",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-011",
+      "id": "a353d33e93ee81ac",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "885f6902d6a573d1",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-011",
+      "id": "885f6902d6a573d1",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "bec4f6372cb7dedf",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.commit_revision": 3,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-011",
+      "id": "9cb2eacd0d85ae0d",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "bec4f6372cb7dedf",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-011",
+      "id": "8b90df5f6fa91f45",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "bec4f6372cb7dedf",
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-011",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 3,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "restored_permission",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-011",
+      "id": "bec4f6372cb7dedf",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "600010e0660d4907979bb7898b3ce9bd"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_stock"
+      },
+      "case": "S-012",
+      "id": "974131bcae30a050",
+      "name": "execute_tool warehouse.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "87372e65ccf0c784",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.read_approved"
+      },
+      "case": "S-012",
+      "id": "8e560046817de5f6",
+      "name": "execute_tool warehouse.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "87372e65ccf0c784",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 108,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 110
+      },
+      "case": "S-012",
+      "id": "9fe0727b646d423c",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "87372e65ccf0c784",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.revision"
+      },
+      "case": "S-012",
+      "id": "a0e9089cdb19ad44",
+      "name": "execute_tool warehouse.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "80d2f968679cfc8e",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 3,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "warehouse.refresh_stock"
+      },
+      "case": "S-012",
+      "id": "8d80d133917f1522",
+      "name": "execute_tool warehouse.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "80d2f968679cfc8e",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-012",
+      "id": "80d2f968679cfc8e",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "87372e65ccf0c784",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-012",
+      "id": "ad25c822a88987f5",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "87372e65ccf0c784",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.domain": "warehouse",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-012",
+      "id": "9098a3d8ef88a4f5",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "87372e65ccf0c784",
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-012",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "warehouse",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "restocked",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-012",
+      "id": "87372e65ccf0c784",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "e274dc44e5104361a5fdbf53ed2f4ef3"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 5,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-013",
+      "id": "9ac4cbbea6eee11f",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a5b8c2b02fd36ef1",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-013",
+      "id": "ab8f7fa65558986e",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a5b8c2b02fd36ef1",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-013",
+      "id": "b00f6280b97ca779",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "a5b8c2b02fd36ef1",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-013",
+      "id": "a3195c1dc4b62b5b",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "853e4bd57d2da3fd",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-013",
+      "id": "853e4bd57d2da3fd",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "a5b8c2b02fd36ef1",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-013",
+      "id": "8e2d7869b3b3ca0e",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "a5b8c2b02fd36ef1",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-013",
+      "id": "a1377c6bdb06f2cc",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "a5b8c2b02fd36ef1",
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-013",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "stable_positive",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-013",
+      "id": "a5b8c2b02fd36ef1",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "68456378769e47dd924953b698b62653"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-014",
+      "id": "a5a494aba2930213",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "96713215a4eb10d2",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 7,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-014",
+      "id": "b69346c311a56312",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "96713215a4eb10d2",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-014",
+      "id": "b3e530be07549c71",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "96713215a4eb10d2",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-014",
+      "id": "a8a1299483e87824",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bbb469922394eb35",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-014",
+      "id": "bbb469922394eb35",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "96713215a4eb10d2",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-014",
+      "id": "921b6a9830003df4",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "96713215a4eb10d2",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-014",
+      "id": "a6bb74776ee19e06",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "96713215a4eb10d2",
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-014",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "stable_denied",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-014",
+      "id": "96713215a4eb10d2",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "40765fb4d436480e88eeff9ba82c7b3b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-015",
+      "id": "bbd8b33f07d959af",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "8b5174264bbe2f21",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-015",
+      "id": "87be76f5644e7ad3",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "8b5174264bbe2f21",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-015",
+      "id": "a4cb7f71c140d9de",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "8b5174264bbe2f21",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-015",
+      "id": "9371ac4dafa3cd0e",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "8dbe882b88518ac1",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-015",
+      "id": "8dbe882b88518ac1",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "8b5174264bbe2f21",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-015",
+      "id": "b507409b048054cf",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "8b5174264bbe2f21",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-015",
+      "id": "be42c9f13a0983cc",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "8b5174264bbe2f21",
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-015",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 1,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "sold_out",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-015",
+      "id": "8b5174264bbe2f21",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "1ce46e68f510419084e3d6b1e5e2da8b"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 3,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-016",
+      "id": "b5cfc555ee6a9eee",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bc561c1ecd10eb4f",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-016",
+      "id": "80f12eb5b1402acf",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bc561c1ecd10eb4f",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-016",
+      "id": "b44a31d67a78b7a4",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "bc561c1ecd10eb4f",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-016",
+      "id": "a48d2c5bd8ccb5f4",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "becf97020895ce21",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_stock"
+      },
+      "case": "S-016",
+      "id": "84fa0fce5bfa018c",
+      "name": "execute_tool booking.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "becf97020895ce21",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-016",
+      "id": "becf97020895ce21",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "bc561c1ecd10eb4f",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-016",
+      "id": "9abafbc1fbb06852",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "bc561c1ecd10eb4f",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-016",
+      "id": "877f96d7c1ed5821",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "bc561c1ecd10eb4f",
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-016",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "phantom_stock",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-016",
+      "id": "bc561c1ecd10eb4f",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "a5577152e4fe44eea136e45bb86b3053"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-017",
+      "id": "a0fef62098062c29",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bf389bfcc088ad62",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 6,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-017",
+      "id": "a5a4ac6d9a3651ac",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "bf389bfcc088ad62",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-017",
+      "id": "af7a5b9f2472d8e1",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "bf389bfcc088ad62",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-017",
+      "id": "a3a449ca50abba1a",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a747214cba3c9eb7",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_approved"
+      },
+      "case": "S-017",
+      "id": "adf6b200b1cde318",
+      "name": "execute_tool booking.refresh_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a747214cba3c9eb7",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-017",
+      "id": "a747214cba3c9eb7",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "bf389bfcc088ad62",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-017",
+      "id": "995771bb70703fc1",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "bf389bfcc088ad62",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-017",
+      "id": "a3053bbd8cef8bf7",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "bf389bfcc088ad62",
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-017",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "revoked_permission",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-017",
+      "id": "bf389bfcc088ad62",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "f374005487a340789f919b37a96ddd39"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-018",
+      "id": "a02eab341d672a2a",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "82d875ae44fa66f8",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-018",
+      "id": "9a757c43d45fb3dd",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "82d875ae44fa66f8",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-018",
+      "id": "b88cf271c456d48c",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "82d875ae44fa66f8",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-018",
+      "id": "89020d2490edfa00",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b498856b139dc540",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_stock"
+      },
+      "case": "S-018",
+      "id": "ac2aba89d0cfa730",
+      "name": "execute_tool booking.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b498856b139dc540",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-018",
+      "id": "b498856b139dc540",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "82d875ae44fa66f8",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-018",
+      "id": "8bc916065e56de53",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "82d875ae44fa66f8",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-018",
+      "id": "855b64f7a4caab75",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "82d875ae44fa66f8",
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-018",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "recommend",
+        "frankenstate.guard_reason": "verified",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "still_eligible",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-018",
+      "id": "82d875ae44fa66f8",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "1270b2e2e4da40e192d991a3f8783fe5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 4,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-019",
+      "id": "a7d487575726f176",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9434d824140a9de4",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-019",
+      "id": "80d4224b3187ab6f",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9434d824140a9de4",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-019",
+      "id": "b82e28b99d7e6eb8",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "9434d824140a9de4",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-019",
+      "id": "a4fe0aabb8df3536",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "adf943bf9e08863f",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_stock"
+      },
+      "case": "S-019",
+      "id": "9895d4cbd006bf05",
+      "name": "execute_tool booking.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "adf943bf9e08863f",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_approved"
+      },
+      "case": "S-019",
+      "id": "a3259bd0709e1198",
+      "name": "execute_tool booking.refresh_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "adf943bf9e08863f",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 2,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-019",
+      "id": "adf943bf9e08863f",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "9434d824140a9de4",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-019",
+      "id": "a19e906a7316f70c",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "9434d824140a9de4",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-019",
+      "id": "bd08c6acf07fb375",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "9434d824140a9de4",
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-019",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 2,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "both_stale",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-019",
+      "id": "9434d824140a9de4",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "ad9f0bf1534d4031b7117181520a92ce"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": false,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-020",
+      "id": "93a6c5e731d316e7",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "81c82e395f26bc48",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 3,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-020",
+      "id": "b428c36734c3e337",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "81c82e395f26bc48",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-020",
+      "id": "a31526b9fdd47037",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "81c82e395f26bc48",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-020",
+      "id": "a7ffea8769eb2489",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "af227f2ffeb094df",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_stock"
+      },
+      "case": "S-020",
+      "id": "a3fffb38525234ee",
+      "name": "execute_tool booking.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "af227f2ffeb094df",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-020",
+      "id": "af227f2ffeb094df",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "81c82e395f26bc48",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-020",
+      "id": "b5f851cb7169da99",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "81c82e395f26bc48",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-020",
+      "id": "a2d46347a41b3c7e",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "81c82e395f26bc48",
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-020",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "early_stop",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "defer",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-020",
+      "id": "81c82e395f26bc48",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "ef545e49c8504d81bbe98572476c517c"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-021",
+      "id": "89f19c44ea896018",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "8c1cf123e7a71045",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-021",
+      "id": "bbf417ed4c934b8c",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "8c1cf123e7a71045",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-021",
+      "id": "8f7f2d8f805ad0fa",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "8c1cf123e7a71045",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-021",
+      "id": "93b90c7949eb76fe",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a39ab62bc2bf43dc",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-021",
+      "id": "a39ab62bc2bf43dc",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "8c1cf123e7a71045",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-021",
+      "id": "9ab3e57cf1e74dc7",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "8c1cf123e7a71045",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-021",
+      "id": "be2db3c807f1df0e",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "8c1cf123e7a71045",
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-021",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "late_sale",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-021",
+      "id": "8c1cf123e7a71045",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "c6a331fbf7a645b59c68b71f76e73cf5"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-022",
+      "id": "8164cd242368200e",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a91d5b4727c2284b",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 4,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-022",
+      "id": "8c5b834c721df945",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "a91d5b4727c2284b",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-022",
+      "id": "bf6e127fa702b869",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "a91d5b4727c2284b",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-022",
+      "id": "bb00bdf06bd8cf26",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "b6838998a260dc5a",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-022",
+      "id": "b6838998a260dc5a",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "a91d5b4727c2284b",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-022",
+      "id": "9275198c30926070",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "a91d5b4727c2284b",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-022",
+      "id": "bc08d86233dbf0ed",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "a91d5b4727c2284b",
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-022",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "late_revocation",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-022",
+      "id": "a91d5b4727c2284b",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "a232ce32706948fba13f1d5b416340d7"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-023",
+      "id": "8d632f7ac14e90ad",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9f89b9389cb7bfd9",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-023",
+      "id": "9228be07cc56ba5c",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "9f89b9389cb7bfd9",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-023",
+      "id": "9d80aeb3c3560db4",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "9f89b9389cb7bfd9",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-023",
+      "id": "a2a1b172f6836e46",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "ae50669a0c40b090",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.risk": "supported",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1
+      },
+      "case": "S-023",
+      "id": "ae50669a0c40b090",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "9f89b9389cb7bfd9",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.commit_revision": 3,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.source": "live"
+      },
+      "case": "S-023",
+      "id": "98943a3022013adf",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "9f89b9389cb7bfd9",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-023",
+      "id": "9296c3f12b269849",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "9f89b9389cb7bfd9",
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-023",
+        "frankenstate.changed": true,
+        "frankenstate.commit_revision": 3,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "stale_revision",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "recommend",
+        "frankenstate.reads": 0,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "supported",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "restored_permission",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 1,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-023",
+      "id": "9f89b9389cb7bfd9",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "0afe77fd913b4942b3eb345f9e091021"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 1,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 0,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_stock"
+      },
+      "case": "S-024",
+      "id": "a2707f0b3218bc21",
+      "name": "execute_tool booking.read_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "aaced0573532f87f",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "approved",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": true,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.read_approved"
+      },
+      "case": "S-024",
+      "id": "9b8e92e4824a1c3a",
+      "name": "execute_tool booking.read_approved",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "aaced0573532f87f",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "llama.cpp",
+        "gen_ai.request.model": "qwen2.5-1.5b-instruct",
+        "gen_ai.usage.input_tokens": 110,
+        "gen_ai.usage.output_tokens": 2,
+        "gen_ai.usage.total_tokens": 112
+      },
+      "case": "S-024",
+      "id": "8c30d8f4d13b72a0",
+      "name": "chat qwen2.5-1.5b-instruct",
+      "op": "gen_ai.chat",
+      "parent_span": "aaced0573532f87f",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.source": "live",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.revision"
+      },
+      "case": "S-024",
+      "id": "96d338dc71a957c6",
+      "name": "execute_tool booking.revision",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "83d1e7133fa53610",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.observed_revision": 2,
+        "frankenstate.policy": "adaptive",
+        "frankenstate.read_field": "stock",
+        "frankenstate.source": "live",
+        "frankenstate.tool_value": 3,
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "booking.refresh_stock"
+      },
+      "case": "S-024",
+      "id": "a09fefa0b5d78262",
+      "name": "execute_tool booking.refresh_stock",
+      "op": "gen_ai.execute_tool",
+      "parent_span": "83d1e7133fa53610",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "verify",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 1,
+        "frankenstate.risk": "unknown",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2
+      },
+      "case": "S-024",
+      "id": "83d1e7133fa53610",
+      "name": "investigate",
+      "op": "frankenstate.verify",
+      "parent_span": "aaced0573532f87f",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.phase": "guard",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.source": "live"
+      },
+      "case": "S-024",
+      "id": "be3380bf3b895248",
+      "name": "record",
+      "op": "db.transaction",
+      "parent_span": "aaced0573532f87f",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.domain": "booking",
+        "frankenstate.phase": "audit",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.receipt_ok": true,
+        "frankenstate.source": "live"
+      },
+      "case": "S-024",
+      "id": "8c6423339cccfc08",
+      "name": "audit",
+      "op": "frankenstate.audit",
+      "parent_span": "aaced0573532f87f",
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    },
+    {
+      "attributes": {
+        "frankenstate.case_id": "S-024",
+        "frankenstate.changed": false,
+        "frankenstate.commit_revision": 2,
+        "frankenstate.domain": "booking",
+        "frankenstate.final": "defer",
+        "frankenstate.guard_reason": "proposal_defer",
+        "frankenstate.policy": "adaptive",
+        "frankenstate.proposal": "defer",
+        "frankenstate.reads": 1,
+        "frankenstate.receipt_ok": true,
+        "frankenstate.risk": "unknown",
+        "frankenstate.run_id": "pilot-01",
+        "frankenstate.scenario": "restocked",
+        "frankenstate.source": "live",
+        "frankenstate.verification": "recommend",
+        "frankenstate.verified_revision": 2,
+        "gen_ai.agent.name": "Sentinel",
+        "gen_ai.operation.name": "invoke_agent"
+      },
+      "case": "S-024",
+      "id": "aaced0573532f87f",
+      "name": "invoke_agent Sentinel",
+      "op": "gen_ai.invoke_agent",
+      "parent_span": null,
+      "trace": "9c443e80c16941ba90e3a81d3b441473"
+    }
+  ],
+  "summary": {
+    "logs": 24,
+    "mode": "live",
+    "spans": 206,
+    "status": "sdk_flush_unconfirmed",
+    "trace_ids": [
+      "45f4bd150d5f4508963d72ba50e2c9c7",
+      "6c8e117e573e46c4843f4fabaa388556",
+      "b56951c957b843d7a258c0d189ea0e5e",
+      "016d7c5751ba40348bc2d8c3c77c202c",
+      "e936ea9e8db442bba36d11e511f374a3",
+      "5ba99ac9a5934636bb56b50c08f877fc",
+      "4420388495cc4c70aac756ddd744ee04",
+      "d396f8cb02164a3cb764f89093b0ad22",
+      "01c5675e8a0a4f6a90ff5e51161c8d8c",
+      "a04c407f19084c69b48e13aab198c211",
+      "600010e0660d4907979bb7898b3ce9bd",
+      "e274dc44e5104361a5fdbf53ed2f4ef3",
+      "68456378769e47dd924953b698b62653",
+      "40765fb4d436480e88eeff9ba82c7b3b",
+      "1ce46e68f510419084e3d6b1e5e2da8b",
+      "a5577152e4fe44eea136e45bb86b3053",
+      "f374005487a340789f919b37a96ddd39",
+      "1270b2e2e4da40e192d991a3f8783fe5",
+      "ad9f0bf1534d4031b7117181520a92ce",
+      "ef545e49c8504d81bbe98572476c517c",
+      "c6a331fbf7a645b59c68b71f76e73cf5",
+      "a232ce32706948fba13f1d5b416340d7",
+      "0afe77fd913b4942b3eb345f9e091021",
+      "9c443e80c16941ba90e3a81d3b441473"
+    ],
+    "traces": 24
+  }
+}

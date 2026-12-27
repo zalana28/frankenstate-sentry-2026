@@ -1,0 +1,34 @@
+# FRANKENSTATE · Sentinel reproducibility kit
+
+Use Python 3.10 or newer in the extracted directory. The checks below do not contact Sentry, start a model, or need a login. All orders and bookings are fictional.
+
+```sh
+python3 -B sentinel/research.py --check
+python3 -B sentinel/audit_export.py
+python3 -B sentinel/verify_pilot.py
+python3 -B sentinel/monitor.py
+python3 -B -m unittest sentinel.test_guard sentinel.test_research sentinel.test_pilot
+```
+
+**One check is supposed to go red.** Run `python3 -B sentinel/audit_export.py --require-complete`. It must exit 2 and flag S-014, S-020, S-021 and S-022. Each lacks two initial tool spans. A gap is never filled from the SDK index in that command. The trace ID on each line identifies a specific regression case. The other checks verify the recorded counts, including those gaps.
+
+## Two separate experiments
+
+* `submission/evidence` holds the 720 original Sentry spans and labels. The historical replay classifies all 48 v0 orders, including deferrals, by revealing one current field at a time from another recorded policy. The 36 fields exclude revision and transaction checks. 47 refreshes would cover every stale field. 96 would read both on every order. See `sentinel/RESEARCH.md`.
+* `sentinel/schedules.json` fixes 12 schedules. Each row contains the name, first field, initial pair, optional change between reads, optional change before verification, then any changes before the write. Each pair contains available units and permission. S-001 to S-012 are warehouse cases. S-013 to S-024 use the same rule for seats and membership. These are paired scenarios, not independent samples from production.
+* `sentinel/data/pilot.json` records the 24 local model responses and inert SQLite receipts. `trace-index.json` contains the SDK's local index. The SDK HTTP status codes do not prove that Sentry indexed a span.
+* `sentinel/data/sentry-pilot.jsonl` is the Sentry Explore export of 198 unique spans. `logs.jsonl` contains only decision attributes, severity, timestamp, message and identifiers from the 24 Sentry logs. All 24 agent roots, model calls, verification spans, database transactions, audit spans and 78 of 86 tool spans matched the manifest. The eight missing initial reads are local only. Their cause is undetermined. The Sentry-only diagnosis uses these exports without labels, proposals from local files or the SDK manifest.
+* `verify_pilot.py` rebuilds the prompts, verifies token counts, labels from the schedules, guarded transactions, the graph and logs. It replays a single retry on six stale proofs in a **separate** SQLite database. This follow-up keeps 6 of 8 eligible cases instead of 4. It costs six fresh full reads and six new receipt writes. It cannot rescue a model deferral. A second change still blocks the retry. It adds no new Sentry calls or model results. This is a retrospective improvement on deliberately selected cases.
+* `pilot.sha256` pins five input files for reproducibility. It is not an external timestamp or authenticity certificate.
+
+## Using Sentry Explore on a new batch
+
+Isolate one batch by project and absolute time window. Use `frankenstate.policy:adaptive`. Select `id`, `trace`, `parent_span`, `span.op`, `span.description`, `timestamp`, `frankenstate.case_id`, `frankenstate.proposal`, `frankenstate.final`, `frankenstate.guard_reason`, `frankenstate.risk`, `gen_ai.usage.input_tokens`, and `gen_ai.usage.output_tokens`. Export JSONL with a row limit above the batch size. The export must include `transaction.span_id`. Export Logs as JSONL with all columns in the same time window for the same pilot. Keep those files private.
+
+```sh
+python3 -B sentinel/audit_export.py --spans path/to/spans.jsonl --logs path/to/logs.jsonl --require-complete
+```
+
+Group `span.op:db.transaction frankenstate.guard_reason:stale_revision` by trace to investigate late changes. Look up the related root and verify the two revisions in its log. A warning records a changed proposal. The pre-refresh signal is a different measurement. It flags a recommendation when the initial proof is unknown or contradicts it.
+
+The model harness and its weights are unnecessary for replay. The included subset of the original harness supplies the prompt formatter, parser and optional local llama.cpp client. The original training data, model files, account settings and live credentials are not included.
