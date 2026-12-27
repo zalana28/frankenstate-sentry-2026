@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Two tools report five units and approval for both orders. Would you ship?
+
+2
+00:00:03.000 --> 00:00:07.000
+A qualified. B had five units before approval. By the time approval arrived, B had sold out.
+
+3
+00:00:07.000 --> 00:00:11.000
+Four Sentry read spans for B. The original stock came from revision 1004. Approval came from 1005.
+
+4
+00:00:11.000 --> 00:00:13.500
+Hide one read. The checker withholds the diagnosis.
+
+5
+00:00:13.500 --> 00:00:17.000
+Read both at revision 1005. One digit in the prompt changes. The agent now defers B.
+
+6
+00:00:17.000 --> 00:00:20.000
+A separate SQLite experiment on 128 orders. Qwen alone made twelve unsafe recommendations.
+
+7
+00:00:20.000 --> 00:00:23.500
+In the same transaction the guard checks the current row and writes a harmless receipt. All twelve are blocked.
+
+8
+00:00:23.500 --> 00:00:26.500
+All 63 valid recommendations pass. This order is approved and still has stock.
+
+9
+00:00:26.500 --> 00:00:30.000
+One eligible order is still missed. A veto cannot rescue a defer.
+

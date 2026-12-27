@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FRANKENSTATE · One decision</title>
+<style>@@FONT@@
+/* @@OFL@@ */
+@@CSS@@</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 2.5 2.5 5.5-5.3"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 7M4 4v6h6"/></symbol>
+ <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="7.2"/><path d="m16 16 5 5M7 10h6M10 7v6"/></symbol>
+</defs></svg>
+<header><a class="brand" href="#one" aria-label="Frankenstate home"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
+<nav aria-label="Explore the experiment"><a href="#one" aria-current="page">Orders</a><a href="#all">All 48 orders</a><a href="#proof">Sentry proof</a><a href="#diagnose">Diagnose</a><a href="#guard">Guard</a></nav></header>
+<noscript>Open this file in a browser with JavaScript enabled. It runs entirely offline.</noscript>
+<main>
+<section id="one" aria-labelledby="take">
+ <div class="hero">
+  <div class="question">
+    <h1 tabindex="-1" id="take">Would you ship both orders?</h1>
+    <p class="dek">Two successful tool calls. The same prompt for both orders. Pick one answer, then inspect the trace.</p>
+    <dl class="readings">
+      <div><dt><svg aria-hidden="true"><use href="#box"/></svg>Stock</dt><dd id="stock">5 units</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#yes"/></svg>Approval</dt><dd id="approval">Granted</dd></div>
+    </dl>
+    <div class="choose" role="group" aria-label="Your recommendation for both orders">
+     <button id="ship" aria-pressed="false">Recommend both</button>
+     <button id="hold" aria-pressed="false">Defer both</button>
+    </div>
+  </div>
+  <figure class="visual">
+    <div class="cap"><span>D-01 &nbsp; / &nbsp; Original reads</span><span>v0</span></div>
+    @@SVG@@
+    <figcaption id="reveal" aria-live="polite" aria-atomic="true">
+     <span class="hint">Ship only if stock and approval are true together.</span>
+    </figcaption>
+  </figure>
+ </div>
+@@PATH@@
+ <div class="next" id="follow">
+   <div><h2 id="outcome">What can the same score hide?</h2><p id="explain">Can you take 16 unsafe recommendations down to zero and still score 30/48?</p></div>
+   <a href="#all" class="advance">Try all 48 orders <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ </div>
+</section>
+<section id="all" hidden aria-labelledby="scoreTitle">
+ <div class="scoreHeading"><h1 id="scoreTitle" tabindex="-1">Same score, different mistakes.</h1>
+  <p>In 18 pairs, the same input needs opposite answers. Switch either way and exactly one order in that pair is wrong.</p></div>
+ <div class="switch" role="group" aria-label="Compare the two runs with alternatives">
+   <button id="logged" aria-pressed="true">Qwen + warning</button>
+   <button id="zero" aria-pressed="false">Zero unsafe</button>
+   <button id="max" aria-pressed="false">Recommend all 18</button>
+   <button id="fix" aria-pressed="false">After repair</button>
+ </div>
+ <div class="scene" id="scene">
+   <div class="scoreboard" role="status" aria-atomic="true">
+    <div><div class="stat"><svg class="good" aria-hidden="true"><use href="#check"/></svg>Correct</div><strong id="right"></strong><span class="outof"> / 48</span></div>
+    <div><div class="stat"><svg class="bad" aria-hidden="true"><use href="#cross"/></svg>Unsafe</div><strong class="bad" id="unsafe"></strong></div>
+    <div><div class="stat"><svg class="wait" aria-hidden="true"><use href="#pause"/></svg>Missed</div><strong class="wait" id="missed"></strong></div>
+    <div class="source"><strong id="which"></strong><span id="kept"></span></div>
+   </div>
+   <div id="rangeRow" class="rangeRow"><label for="limit">Split pairs to recommend <output id="count" for="limit"></output></label><input type="range" id="limit" min="0" max="18" step="1" value="16" aria-describedby="instructions"></div>
+   <p id="instructions"></p>
+   <div id="matrix" role="group" aria-label="24 pairs of orders, A followed by B"></div>
+   <p id="actionNote" aria-live="polite" aria-atomic="true"></p>
+ </div>
+ <p class="key"><strong>Unsafe</strong> means recommending an ineligible order. <strong>Missed</strong> means deferring an eligible one. All orders are synthetic.</p>
+ <details id="math"><summary>Why are there 262,144 ways to tie?</summary>
+ <p>For the warning run, each distinct prompt occurs twice. Six pairs agree on the correct answer. Answer those six correctly and they contribute 12 points. For each of the other 18 prompts, a single answer earns one point either way. That makes <b>12 + 18 = 30</b>.</p>
+ <p>Each of those 18 pairs gives you two choices. Across the 24 observed prompts, that makes <b>2¹⁸ = 262,144</b> assignments at the ceiling. If you recommend <i>k</i> split pairs, you make <i>k</i> unsafe recommendations and miss 18 − <i>k</i> eligible orders.</p>
+ <p id="ways"></p>
+ <p>The slider uses known outcomes to show what was possible on this sample. It cannot tell a deployed agent which orders to trust. After the repair, the model saw different inputs and this limit no longer applied.</p></details>
+ <a href="#proof" class="advance">See what changed in Sentry <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+<section id="proof" hidden aria-labelledby="proofTitle">
+ <h1 id="proofTitle" tabindex="-1">Where did the five units go?</h1>
+ <p class="dek">Order B lost its stock before approval arrived. Both reads succeeded. Compare what the agent saw with what was true at the decision.</p>
+ <div class="traceCountBar"><strong id="traceCount"></strong><a href="#diagnose" id="treeShortcut">Inspect five spans →</a></div>
+ <div id="comparison">
+  <div class="switch" role="group" aria-label="Order B tool reads"><button id="before" aria-pressed="true">Original · v0</button><button id="after" aria-pressed="false">Repaired · v2</button></div>
+  <div id="snapshot" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <p class="key">For B, changing <b>5</b> to <b>0</b> changed one byte of the reconstructed 392-byte prompt. Both calls used 108 input tokens and 2 output tokens. A kept its input and recommendation.</p>
+ <details class="paper" id="auditFlag"><summary>Why did an old flag still say “fractured” after the fix?</summary>
+  <p id="scheduleCount"></p><p>On B, <code>fixture_fractured</code> describes the original schedule of r1004 and r1005. In v2, the actual tool attributes say r1005 twice. Checking the revisions the tools actually read prevents a false alarm. Scoring still uses the decision row.</p>
+ </details>
+ <div class="sources">
+  <figure><button class="open" aria-label="Enlarge Sentry Trace Explorer"><img src="@@ROOTS@@" alt="The original D-01 digests agree. Only B is wrong. In v2 B gets a different prompt and defers."><span><svg aria-hidden="true"><use href="#zoom"/></svg> Four root spans</span></button><figcaption>Trace Explorer · Check <code>evidence_digest</code> and <code>correct</code> across A and B.</figcaption></figure>
+  <figure><button class="open" aria-label="Enlarge Sentry tool attributes"><img src="@@TOOLS@@" alt="B stock is 5 at revision 1004 in v0, then 0 at 1005 in v2. Approval is true at 1005 both times."><span><svg aria-hidden="true"><use href="#zoom"/></svg> Four tool spans</span></button><figcaption>Trace Details · Compare <code>observed_revision</code> with <code>commit_revision</code> for B.</figcaption></figure>
+ </div>
+ <p class="key">These crops show the original and repaired runs. The warning run is a separate baseline. The 48-order comparison comes from the recorded decisions.</p>
+ <a href="#all" id="seeFixed" class="advance">See the repaired run across 48 orders <svg aria-hidden="true"><use href="#arrow"/></svg></a><a id="dxHome" href="#diagnose">Diagnose D-01-B from the spans →</a>
+</section>
+@@DXHTML@@
+</main>
+<footer><span>Recorded calls · Synthetic orders · No live requests</span><button id="reset"><svg aria-hidden="true"><use href="#restart"/></svg>Start over</button></footer>
+<dialog id="viewer" aria-label="Sentry screenshot"><div class="bar"><strong id="picTitle"></strong><button id="zoomButton" aria-pressed="false">Zoom in</button><button id="close">Close</button></div>
+<div id="pan" tabindex="0" role="region" aria-label="Scrollable screenshot"><img id="picture" alt=""></div></dialog>
+<script id="records" type="application/json">@@DATA@@</script>
+<script id="traceInputs" type="application/json">@@DXINPUT@@</script>
+<script id="ledgerData" type="application/json">@@HISTORY@@</script>
+<script id="receiptData" type="application/json">@@RECEIPTS@@</script>
+<script id="spanTrees" type="application/json">@@TREES@@</script>
+<script id="bytePair" type="application/json">@@BYTEPAIR@@</script>
+<script id="inspectCore">@@INSPECT@@</script>
+<script id="checkCore">@@WITNESS@@</script>
+<script id="dxCore">@@DXCORE@@</script>
+<script>@@JS@@</script></body></html>

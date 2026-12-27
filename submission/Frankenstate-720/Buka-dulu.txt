@@ -1,0 +1,28 @@
+FRANKENSTATE  /  Paket tinjauan pribadi
+
+Buka Preview.html untuk membaca artikel beserta video dan gambar. Untuk langsung mencoba demo, buka DecisionLab.html. Semua bahan inti bekerja secara lokal. Ekstrak ZIP sebelum membuka artikel agar video dan gambar ikut terbaca.
+
+Jalur cepat untuk memeriksa klaim
+
+1. Pilih Recommend both lalu View Sentry spans. Di B, stok 5 dibaca pada r1004. Persetujuan baru ada pada r1005 saat stok sudah 0. Tidak pernah ada baris yang memenuhi kedua syarat.
+2. Tutup gambar. Pilih Hide stock span. Tanpa bacaan stok, diagnosis berhenti. Pulihkan dengan Restore stock span. Pilih Read at decision time lalu Inspect full prompts. Beda hanya satu byte di offset 346 dari 392 byte. Pemeriksaan dilakukan pada perangkat bila browser menyediakan pemeriksaan SHA-256.
+3. Di All 48 orders, pindah dari hasil asli peringatan ke Zero unsafe. Skor tetap 30 dari 48, tetapi pesanan layak yang terlewat naik dari 2 ke 18. Pilih After repair untuk membandingkan dengan 45 dari 48.
+4. Di Diagnose, periksa dua himpunan berisi 18 pesanan dengan 16 anggota yang sama. Ganti baris tengah lalu sembunyikan. Riwayat yang tidak lengkap harus menghasilkan Unknown.
+5. Di Guard, bandingkan Qwen alone, Qwen + guard dan SmolLM2. Periksa 12 vetoes, 63 kept dan 1 miss. Ini eksperimen lokal terpisah pada 128 pesanan baru. Tidak ada transaksi pengiriman sungguhan.
+
+Bukti dan batasnya
+
+• Tour.mp4 berdurasi 30 detik. Frankenstate.mp4 berdurasi 1 menit 58 detik dan memperlihatkan panggilan model serta investigasi Sentry. Transkrip tersedia di pratinjau.
+• Evidence-kit.zip memuat hasil gabungan tiga ekspor Sentry, 720 span unik, 144 trace, 576 relasi induk-anak dan 288 bacaan alat. Seluruh ID trace, revisi, nilai, digest prompt, keputusan, token serta lima penanda per induk cocok dengan catatan eksperimen. Jalankan python3 verify720.py dari folder hasil ekstraksi untuk menguji ulang. Waktu ekspor dibulatkan ke detik, sehingga urutan pemanggilan alat diambil dari log.
+• Pengimpor JSONL bersifat opsional. Formatnya dijelaskan di README.md dalam arsip bukti. Data dibaca di perangkat. Contoh bawaan tidak ditimpa.
+• Tiga kegagalan masih terjadi pada v2. Uji guard 127/128 memakai kumpulan berbeda. Penolakan yang salah tetap dihitung. Hasil ini tidak menjamin peringkat kontes.
+
+Status
+
+DEV.md adalah draf bahasa Inggris dengan published: false dan tautan lokal. Repo tetap privat. Tidak ada perubahan visibilitas, unggahan, publikasi atau pengiriman entri. Paket ini tidak untuk diunggah utuh.
+
+Sesudah ada persetujuan, gunakan hanya isi paket statis Frankenstate-720-Site.zip untuk menayangkan demo. Paket statis berisi seluruh 720 ID span dan 144 ID trace, data pesanan sintetis, berkas bukti, cuplikan prompt dan video. Situs tidak membutuhkan akses ke repo atau login Sentry. Periksa tautan dari sesi tanpa login. prepare-dev.py dapat membuat salinan draf bertautan HTTPS secara lokal setelah alamat situs tersedia. Program ini tidak mengunggah apa pun atau mengubah status publikasi. Pastikan artikel memakai templat resmi, tag sentrychallenge, video atau demo yang dapat diakses, serta screenshot Sentry. Persetujuan untuk publikasi artikel tetap diperlukan.
+
+Tenggat resmi 28 Desember 2026 pukul 14.59 WIB, setara dengan 27 Desember 2026 pukul 23.59 PST. Sisihkan waktu sebelum tenggat untuk mengecek URL dari perangkat lain.
+https://dev.to/challenges/sentry-2026-12-02
+https://dev.to/page/sentry-2026-12-02-contest-rules

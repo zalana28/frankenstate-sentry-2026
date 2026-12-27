@@ -1,0 +1,69 @@
+<section id="diagnose" hidden aria-labelledby="dxTitle">
+ <h1 id="dxTitle" tabindex="-1">Which read changed eligibility?</h1>
+ <p class="dek">Pick a recorded decision. The checker joins its reads by trace ID and replaces one value at a time with a verified current read from the same order.</p>
+ <div class="dx-choices">
+  <label for="dxCase">Order<select id="dxCase"></select></label>
+  <div><span>Recorded run</span><div class="switch" role="group" aria-label="Recorded policy"><button data-policy="v0">v0 · Original</button><button data-policy="v1">v1 · Warning</button><button data-policy="v2">v2 · Repair</button></div></div>
+  <button id="dxOmit" aria-pressed="false">Hide stock span</button>
+ </div>
+ <div class="dx-report" id="dxReport">
+  <div class="dx-meta"><b id="dxSource"></b><span id="dxRev"></span></div>
+  <div role="status" aria-atomic="true"><h2 id="dxVerdict"></h2><p id="dxReason"></p></div>
+  <div id="dxGrid"></div>
+  <div class="dx-tip" id="dxTip"></div>
+ </div>
+ <section id="exportGraph" aria-labelledby="treeSummary">
+   <p class="routeTag">Sentry Trace Explorer · original export</p>
+   <h2 id="treeSummary"></h2><p id="treeHint"></p>
+   <div class="spanRow spanLabels" aria-hidden="true"><b>Operation</b><span>Span ID</span><span>Result or tokens</span><span>Duration</span></div>
+   <div id="selectedSpans"></div><p id="treeStatus"></p>
+   <p class="treeNote">This view groups each child under its agent. The two reads follow the local call order. Sentry timestamps in this export are rounded to seconds. Child time is included in agent time.</p>
+ </section>
+ <div id="liveHistory"></div>
+ <div class="dx-actions"><a href="#proof" id="dxEvidence">Inspect D-01-B in Sentry screenshots <svg aria-hidden="true"><use href="#arrow"/></svg></a><button id="dxNext">Next flagged order <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+ <details id="dxTrace">
+  <summary>Inspect trace IDs and run the checker locally</summary>
+  <div id="dxFields"></div><p id="dxExtra"></p>
+  <p>All 144 actions and 288 typed reads were extracted from Sentry. Three exports were joined on full trace and span IDs. Each trace has exactly one agent, two reads, one Qwen call and one recorded action. All 576 children point to the expected root. The screenshots show D-01-B in detail.</p>
+  <p>The input projection includes case, policy, trace, action, tool values and revisions. It excludes oracle labels and committed stock or approval fields. A matching v2 read must be at the decision revision. This is a retrospective test, so that comparison may be unavailable at decision time.</p>
+  <p>Save both files in one folder. With Node.js installed, run <code>node diagnose.cjs trace-inputs.json</code> to print the diagnoses. The download contains the complete example even if you hid a span above.</p>
+  <div class="dx-files"><button id="dxGetCode">Save checker</button><button id="dxGetData">Save trace inputs</button></div>
+ </details>
+ <details id="checkExport" class="paper">
+   <summary>Check a Sentry export on this device</summary>
+   <p>Optional. This checks a JSON Lines file against the original 144 recorded trials. It reads only the file you choose. Nothing is uploaded or saved. The example above stays unchanged.</p>
+   <p>Use one object per span with full trace and span IDs, timestamp with time zone, operation, case, policy and operation-specific fields. Include both read values and revisions to run the diagnosis. The evidence kit lists the required columns.</p>
+   <label for="inspectFile">Local export · JSONL · up to 15 MB</label>
+   <input type="file" id="inspectFile" accept=".jsonl,.ndjson,application/x-ndjson">
+   <p id="importResult" role="status" aria-atomic="true">No file selected. A match checks consistency with the archive. It cannot establish where a file came from.</p>
+   <button id="forgetFile" hidden>Clear results</button>
+ </details>
+ <h2 id="dxBatchTitle">All 48 orders</h2>
+ <p class="dx-note" id="dxBatchText"></p>
+ <div class="dx-tally" id="dxTotals"></div>
+ <p class="dx-note" id="dxSummary"></p>
+<div id="compareChecks">
+  <h2>Two sets of 18. Only 16 in common.</h2>
+  <p class="intro">In v0, two checks flagged exactly 18 orders each. Open a case to see where they disagree. These are retrospective checks against the recorded history.</p>
+  <div class="caseStrip" aria-label="Examples of disagreement">
+   <button data-see="D-11-A"><strong>Real pair, wrong decision</strong><span>D-11-A · The stock ran out later.</span></button>
+   <button data-see="D-12-B"><strong>Impossible pair, right decision</strong><span>D-12-B · Both 12 and 13 are positive.</span></button>
+   <button data-see="D-10-B"><strong>Fresh value won’t help</strong><span>D-10-B · Approval was never granted.</span></button>
+  </div>
+  <div id="detectorTable"></div><p class="dx-note" id="detectorNote"></p>
+  <details id="challengeInput" class="paper"><summary>Can two identical read records hide different histories?</summary>
+   <p>Try a controlled example with three commits. The two tool results stay fixed. Change only the middle row. These are logic tests, separate from Sentry and the 144 model runs.</p>
+   <div class="tourActions"><button data-test="0">No overlap</button><button data-test="1">One overlap</button><button data-test="2">Hide middle row</button></div>
+   <div id="twinRows"></div><div class="tourMessage" aria-live="polite"><strong id="twinVerdict"></strong><span id="twinNote"></span></div>
+  </details>
+</div>
+ <h3>Test the diagnosis</h3>
+ <div class="dx-cases">
+  <button data-case="D-01-B" data-run="v0">D-01-B · Two Sentry traces</button>
+  <button data-case="D-11-A" data-run="v0">D-11-A · Both reads old</button>
+  <button data-case="D-05-B" data-run="v0">D-05-B · Two possible vetoes</button>
+  <button data-case="D-02-A" data-run="v1">D-02-A · Correct by cancellation</button>
+  <button data-case="H-01-A" data-run="v2">H-01-A · Current but wrong</button>
+ </div>
+ <p class="key">The warehouse rule requires positive stock and approval at the decision revision. Substitutions test that rule. Only the recorded calls show what Qwen actually did.</p>
+</section>

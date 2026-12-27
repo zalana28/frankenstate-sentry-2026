@@ -1,0 +1,57 @@
+<svg viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="warehouse" fill="none">
+<defs>
+ <pattern id="iso" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 0L64 32M64 0L0 32" stroke="#A0E7C7" stroke-opacity=".13" stroke-width=".9"/><circle cx="32" cy="16" r="1.4" fill="#a5e5ca" opacity=".25"/></pattern>
+ <pattern id="slat" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .5 0 1 0 0)"><path d="M0 0V15" stroke="#9ae7bc" opacity=".44" stroke-width="4"/></pattern>
+ <pattern id="bar" width="14" height="20" patternUnits="userSpaceOnUse"><path d="M.5 0V20M4 0V20M11 0V20" stroke="#0c2723" stroke-width="1.5"/><path d="M7 0V20" stroke="#0c2723" stroke-width="3"/></pattern>
+ <linearGradient id="belt" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#315953"/><stop offset="1" stop-color="#204440"/></linearGradient>
+ <g id="wheel">
+  <circle r="7" fill="#0d2220" stroke="#83b3a3" stroke-width="1.3"/>
+  <circle r="2" fill="#729c92"/>
+ </g>
+ <g id="crate" stroke-linejoin="round">
+   <path d="M-116 6L-17 -47L109 10L14 66Z" fill="#041b17" opacity=".48" transform="translate(-10 8)"/>
+   <g stroke="#112a26" stroke-width="2.2">
+    <path d="M-103 -101L-1 -152L104 -100L0 -48Z" fill="#ffdb99"/>
+    <path d="M-103 -101L0 -49V54L-103 2Z" fill="#e59d52"/>
+    <path d="M0 -49L104 -100V2L0 54Z" fill="#b56b40"/>
+    <path d="M-103 -101L0 -49L104 -100" stroke="#fde4ae" stroke-width="1.6"/>
+    <path d="M-61 -122L-41 -132L64 -81L43 -70Z" fill="#fff0cf" stroke="none"/>
+    <path d="M43 -70L64 -81V-47L60 -48L56 -44L51 -43L45 -38L43 -40Z" fill="#f3ce92" stroke="none"/>
+    <path d="M-51 -127L54 -75" stroke="#c58346" stroke-width="1.3"/>
+    <path d="M-44 -28L-44 -13M-32 -22V-7M-49 -24L-44 -29L-39 -19M-37 -18L-32 -23L-27 -13M-51 -12L-25 1" stroke="#7a4929" stroke-width="2.3"/>
+    <path d="M-95 -6L-8 38M7 42L94 -1M-94 -88L-7 -43M5 -38L33 -52M72 -71L96 -83" stroke="#72452b" opacity=".6" stroke-width="1.2"/>
+   </g>
+   <g transform="matrix(1 .5 0 1 -88 -79)">
+    <rect width="69" height="38" rx="1.5" fill="#fff5da"/>
+    <path d="M6 7H33M52 7H62" stroke="#14322c" stroke-width="2"/>
+    <path d="M6 12H32" stroke="#14322c"/>
+    <rect x="6" y="17" width="57" height="16" fill="url(#bar)"/>
+   </g>
+   <path d="M17 18L37 8M17 24L31 17" stroke="#794027" stroke-width="2.4"/>
+ </g>
+ <g id="leg">
+   <path d="M-9 0V94L0 99L9 94V0" stroke="#568b79" fill="#15332e"/>
+   <path d="M0 0V98" stroke="#659887"/>
+ </g>
+</defs>
+<path d="M0 0H640V390H0Z" fill="url(#iso)"/>
+<g stroke-linejoin="round">
+<use href="#leg" x="109" y="210"/><use href="#leg" x="293" y="302"/><use href="#leg" x="545" y="279"/>
+<path d="M-90 79L132 -32L747 276L525 387Z" transform="translate(0 56)" fill="url(#belt)" stroke="#7fba9f" stroke-width="1.7"/>
+<path d="M-90 135L525 443V475L-90 167Z" fill="#18382f" stroke="#7fba9f" stroke-width="2"/>
+<path d="M-65 136L133 37L725 333L527 432Z" fill="#122c2a"/>
+<g transform="matrix(1 .5 -1 .5 128 37)" stroke="#578777" stroke-width="1.4">
+ <path d="M0 0H620V197H0Z" fill="url(#belt)"/>
+ <path d="M9 0V197M29 0V197M49 0V197M69 0V197M89 0V197M109 0V197M129 0V197M149 0V197M169 0V197M189 0V197M209 0V197M229 0V197M249 0V197M269 0V197M289 0V197M309 0V197M329 0V197M349 0V197M369 0V197M389 0V197M409 0V197M429 0V197M449 0V197M469 0V197M489 0V197M509 0V197M529 0V197M549 0V197M569 0V197M589 0V197M609 0V197"/>
+ <path d="M22 72L43 98L22 124M42 72L63 98L42 124M542 72L563 98L542 124M562 72L583 98L562 124" stroke="#a5e1bb" stroke-width="7"/>
+</g>
+<g fill="#254a42" stroke="#6a9f8f"><path d="M-6 179L449 407M-6 206L449 434" stroke-width="1.6"/></g>
+<g transform="matrix(1 .5 0 1 24 208)">
+  <use href="#wheel"/><use href="#wheel" x="40"/><use href="#wheel" x="80"/><use href="#wheel" x="120"/><use href="#wheel" x="160"/><use href="#wheel" x="200"/><use href="#wheel" x="240"/><use href="#wheel" x="280"/><use href="#wheel" x="320"/><use href="#wheel" x="360"/>
+  <path d="M5 23H156M172 23H362" stroke="#7ca38f" stroke-width="3" stroke-dasharray="4 9"/>
+</g>
+<g transform="translate(173 166)"><use href="#crate"/><g transform="matrix(1 -.5 0 1 65 0)"><text x="0" y="14" font-size="48" text-anchor="middle" font-weight="700" fill="#452d1c">A</text></g></g>
+<g transform="translate(431 295)"><use href="#crate"/><g transform="matrix(1 -.5 0 1 65 0)"><text x="0" y="14" font-size="48" text-anchor="middle" font-weight="700" fill="#452d1c">B</text></g></g>
+<g stroke="#9decbe" stroke-width="1.8"><path d="M92 29H51V70M584 294V335H543M284 86L402 145" stroke-dasharray="5 6"/><circle cx="284" cy="86" r="4"/><circle cx="402" cy="145" r="4"/></g>
+</g>
+</svg>

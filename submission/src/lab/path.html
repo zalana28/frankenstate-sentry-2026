@@ -1,0 +1,43 @@
+<div class="tour" id="tour" hidden>
+  <div class="caseHead"><span class="routeTag">D-01 · Sentry + local history</span><button id="again" class="textBtn">Change my answer</button></div>
+  <h2 id="caseTitle" tabindex="-1">A qualified. B never did.</h2>
+  <p id="caseText" class="intro"></p>
+  <div id="commits"></div>
+  <div class="readLegend"><span><i></i> Read by Qwen</span><span>Each row is one committed state.</span></div>
+  <div class="tourMessage" role="status" aria-atomic="true"><strong id="caseVerdict"></strong><span id="caseWhy"></span></div>
+  <div class="tourActions">
+   <button id="pin" class="solid">Read at decision time</button>
+   <button id="mask">Hide stock span</button>
+   <button id="peek" class="textBtn">View Sentry spans</button>
+  </div>
+  <div id="byteView" hidden>
+    <div class="byteTop"><strong id="byteCount"></strong><button class="textBtn" id="byteOpen" aria-expanded="false" aria-controls="bytePanel">Inspect full prompts</button></div>
+    <div class="byteLines"><div><b>v0</b><code id="line0"></code></div><div><b>v2</b><code id="line2"></code></div></div>
+    <div id="bytePanel" hidden>
+      <p>The complete synthetic prompts were reconstructed from the logged tool values. The highlighted byte is the only change. Both prompt digests matched the original run log when the demo was built.</p>
+      <div class="byteLines"><div><b>Original · v0</b><pre id="prompt0"></pre></div><div><b>Current row · v2</b><pre id="prompt2"></pre></div></div>
+      <p id="promptStatus" role="status"></p>
+    </div>
+  </div>
+  <details class="paper" id="caseSource"><summary>Check the prompt and both sources</summary>
+    <p id="caseEvidence"></p><div id="caseBytes"></div>
+    <p>All 144 actions and 288 reads here come from 720 distinct Sentry spans matched to the original run log. Every child points to its agent. The synthetic warehouse history is stored separately. A trace alone cannot prove what happened between reads.</p>
+    <div class="tourActions"><button class="textBtn" id="peekRoots">Four Sentry roots</button><a href="#diagnose">Inspect trace IDs and run the checker</a></div>
+  </details>
+</div>
+<div class="tour" id="guard" hidden>
+  <div class="caseHead"><span class="routeTag">Separate test · Local SQLite · 128 orders</span><button id="backTour" class="textBtn">Back to A and B</button></div>
+  <h2 tabindex="-1" id="guardTitle">Did the guard stop good orders too?</h2>
+  <p class="intro" id="guardLine"></p>
+  <div id="guards" role="group" aria-label="Compare recorded SQLite results"><button id="gRaw">Qwen alone</button><button id="gOn">Qwen + guard</button><button id="gSmol">SmolLM2</button></div>
+  <div class="counterBoard">
+   <div class="gScore" aria-live="polite" aria-atomic="true"><div><span>Correct</span><strong id="gCorrect"></strong></div><div><span>Unsafe</span><strong id="gUnsafe"></strong></div><div><span>Valid kept</span><strong id="gKept"></strong></div><div><span>Missed</span><strong id="gMiss"></strong></div></div>
+   <div id="gPlot" aria-hidden="true"></div>
+   <div class="legend"><span>Correct</span><span>Unsafe</span><span>Missed</span></div>
+  </div>
+  <p id="gFinding"></p>
+  <div class="tourActions" id="pickReceipt"><button id="gVeto">12 vetoes</button><button id="gPass">63 kept</button><button id="gLoss">1 miss</button><select id="gChoice" aria-label="Inspect any stress order"></select></div>
+  <div id="gReceipt" aria-live="polite"></div>
+  <details class="paper"><summary>How the guard works and what it costs</summary><p>For a recommendation, the original harness compared both reads with the current row, checked eligibility and recorded an inert receipt in one SQLite write transaction. A defer went straight to a defer receipt. No goods moved. The smaller model deferred every order.</p><p id="gTime"></p><p>This replay checks the saved proof and receipt fields. The temporary databases no longer exist. The download includes a fresh, in-memory transaction test.</p></details>
+  <div class="tourActions"><button class="solid" id="gStudy">Test the alarm on 48 orders</button><a href="#all">Explore the 30/48 ceiling</a></div>
+</div>

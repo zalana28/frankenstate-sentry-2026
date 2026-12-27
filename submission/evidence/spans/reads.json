@@ -1,0 +1,66 @@
+{
+  "observations": [
+    {
+      "trace": "aea9285b8c3949bc98ca32bcc5025dbc",
+      "span": "871e89fed209a569",
+      "tool": "stock",
+      "policy": "v0",
+      "case_id": "D-01-B",
+      "observed_revision": 1004,
+      "commit_revision": 1005,
+      "tool_value": 5,
+      "duration": "0.14ms",
+      "source": "Sentry tool attributes, inspected in Trace Details",
+      "image": "v0-stock.png",
+      "image_sha256": "16642869e92c63f5d831596756c6a918a9e621ede6e7a8d44ad3f469eef15764"
+    },
+    {
+      "trace": "aea9285b8c3949bc98ca32bcc5025dbc",
+      "span": "b9527a61b69fccc4",
+      "tool": "approved",
+      "policy": "v0",
+      "case_id": "D-01-B",
+      "observed_revision": 1005,
+      "commit_revision": 1005,
+      "tool_value": true,
+      "duration": "0.05ms",
+      "source": "Sentry tool attributes, inspected in Trace Details",
+      "image": "v0-approved.png",
+      "image_sha256": "b0744c4f4c0b612a3332e3b4571d0197db007eaa367448cee7ef1f7e4d4b7ee4"
+    },
+    {
+      "trace": "a348dbe74d0943ef8d209c86ae5c7a93",
+      "span": "9b23e93527c92845",
+      "tool": "stock",
+      "policy": "v2",
+      "case_id": "D-01-B",
+      "observed_revision": 1005,
+      "commit_revision": 1005,
+      "tool_value": 0,
+      "duration": "0.04ms",
+      "source": "Sentry tool attributes, inspected in Trace Details",
+      "image": "v2-stock.png",
+      "image_sha256": "86902d31afd6c47a3e83da1eaf9c2f6d0534f4d556cc19d9e43d7c2ffe5aa727"
+    },
+    {
+      "trace": "a348dbe74d0943ef8d209c86ae5c7a93",
+      "span": "9cd28cf5af9e3a54",
+      "tool": "approved",
+      "policy": "v2",
+      "case_id": "D-01-B",
+      "observed_revision": 1005,
+      "commit_revision": 1005,
+      "tool_value": true,
+      "duration": "0.03ms",
+      "source": "Sentry tool attributes, inspected in Trace Details",
+      "image": "v2-approved.png",
+      "image_sha256": "3a405a870b356cff25f6445540521984da4a4e09b611a03fa9deee12319c3284"
+    }
+  ],
+  "reconstruction": {
+    "length": 392,
+    "offset": 346,
+    "v0": "5",
+    "v2": "0"
+  }
+}

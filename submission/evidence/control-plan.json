@@ -1,0 +1,106 @@
+{
+  "purpose": "Test whether the same trace can come from different histories and whether the guard preserves valid proposals. Small offline controls defined before running the new tests. The original benchmark has already been inspected.",
+  "no_model_calls": true,
+  "metadata": "Local protocol. No external attestation or claim of blinded analysis.",
+  "diagnostics": [
+    [
+      "single valid commit",
+      "present"
+    ],
+    [
+      "read at 1 and 3, identical endpoints, middle state has both",
+      "present"
+    ],
+    [
+      "read at 1 and 3, identical endpoints, middle state never has both",
+      "absent"
+    ],
+    [
+      "history has an unexplained gap",
+      "unknown"
+    ],
+    [
+      "missing read",
+      "unknown"
+    ],
+    [
+      "duplicate read",
+      "unknown"
+    ],
+    [
+      "observed state disagrees with read",
+      "unknown"
+    ],
+    [
+      "same stale revision, different final",
+      "present"
+    ],
+    [
+      "order swapped, same commit",
+      "present"
+    ],
+    [
+      "bad revision type",
+      "unknown"
+    ],
+    [
+      "large exact integers differ by one",
+      "absent"
+    ],
+    [
+      "wrong case",
+      "unknown"
+    ]
+  ],
+  "receipts": [
+    [
+      "current recommend",
+      "recommend"
+    ],
+    [
+      "eligible defer",
+      "defer"
+    ],
+    [
+      "out of stock",
+      "defer"
+    ],
+    [
+      "approval revoked",
+      "defer"
+    ],
+    [
+      "stale eligible",
+      "defer"
+    ],
+    [
+      "mixed eligible",
+      "defer"
+    ],
+    [
+      "missing stock",
+      "defer"
+    ],
+    [
+      "malformed boolean",
+      "defer"
+    ],
+    [
+      "exact large integer",
+      "recommend"
+    ],
+    [
+      "large off by one",
+      "defer"
+    ],
+    [
+      "unknown action",
+      "defer"
+    ],
+    [
+      "incomplete evidence",
+      "defer"
+    ]
+  ],
+  "measurement": "Pass if all 12 co-occurrence checks return the specified three-way diagnosis, all 12 guards record the specified inert receipt, and none promote a defer. Check rollback before receipt commit separately. No fabricated trace IDs. No claim of independent holdout."
+}

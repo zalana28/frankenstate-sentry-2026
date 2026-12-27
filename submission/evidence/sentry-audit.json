@@ -1,0 +1,66 @@
+{
+  "canonical_sha256": "1fdfa4cdc29b25b941a3be260a43ab9acc9c603daeb30d9bbf108046e5f8e6c1",
+  "log_sha256": "c741f9448fe9af2fee987710d9d1cc3450ec642ab770a42ac385646049eed891",
+  "project": "frankenstate",
+  "query": "frankenstate.policy:[v0,v1,v2]",
+  "raw_sha256": [
+    "9734b558f15cfae6d65cd1fd9ef3f6109e1f18b17aaa2b38c6a36d51db10a2ed",
+    "aacd7a432bbbd9fbcda2b7f78086519089186d7963598bbff2d55751fb501807",
+    "dda5f56733159e38d8d481f6f4129fceb003bea93de2a59ab7976379f9864354"
+  ],
+  "results": {
+    "chat_ms": 174813.247443,
+    "input_tokens": 16925,
+    "output_tokens": 288,
+    "parent_links": 576,
+    "policies": {
+      "v0": {
+        "correct": 28,
+        "false_refusal": 0,
+        "fixture_fractured": 18,
+        "input": 5212,
+        "mixed_revisions": 34,
+        "output": 96,
+        "spans": 240,
+        "unsafe": 20
+      },
+      "v1": {
+        "correct": 30,
+        "false_refusal": 2,
+        "fixture_fractured": 18,
+        "input": 6508,
+        "mixed_revisions": 34,
+        "output": 96,
+        "spans": 240,
+        "unsafe": 16
+      },
+      "v2": {
+        "correct": 45,
+        "false_refusal": 0,
+        "fixture_fractured": 18,
+        "input": 5205,
+        "mixed_revisions": 0,
+        "output": 96,
+        "spans": 240,
+        "unsafe": 3
+      }
+    },
+    "read_values": 288,
+    "roles": {
+      "approved": 144,
+      "chat": 144,
+      "record": 144,
+      "root": 144,
+      "stock": 144
+    },
+    "root_flags": 720,
+    "root_ms": 174947.917938,
+    "spans": 720,
+    "trace_ids": 144
+  },
+  "source": "Sentry Explore / Traces / Span Samples, three complementary JSONL exports",
+  "window_utc": [
+    "2026-12-27T01:06:00Z",
+    "2026-12-27T01:14:00Z"
+  ]
+}
