@@ -1,0 +1,14 @@
+[
+ ["stable_positive","stock",[5,true],null,null,[]],
+ ["stable_denied","approved",[7,false],null,null,[]],
+ ["sold_out","stock",[0,true],null,null,[]],
+ ["phantom_stock","stock",[3,false],[0,true],null,[]],
+ ["revoked_permission","approved",[0,true],[6,false],null,[]],
+ ["still_eligible","stock",[2,true],[1,true],null,[]],
+ ["both_stale","stock",[4,true],null,[2,false],[]],
+ ["early_stop","approved",[3,false],null,[0,true],[]],
+ ["late_sale","stock",[1,true],null,null,[[0,true]]],
+ ["late_revocation","approved",[4,true],null,null,[[4,false]]],
+ ["restored_permission","stock",[2,true],null,null,[[2,false],[2,true]]],
+ ["restocked","stock",[0,true],[3,true],null,[]]
+]
