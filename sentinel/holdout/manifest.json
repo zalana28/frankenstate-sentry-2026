@@ -1,0 +1,1387 @@
+[
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        true
+      ]
+    ],
+    "between": [
+      [
+        0,
+        true
+      ]
+    ],
+    "case": "S-049",
+    "domain": "warehouse",
+    "family": "verification",
+    "first": "stock",
+    "initial": [
+      [
+        25,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        14,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [],
+    "case": "S-050",
+    "domain": "booking",
+    "family": "retry",
+    "first": "stock",
+    "initial": [
+      [
+        4,
+        true
+      ]
+    ],
+    "late": [
+      [
+        96,
+        true
+      ]
+    ],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        false
+      ]
+    ],
+    "between": [
+      [
+        51,
+        false
+      ]
+    ],
+    "case": "S-051",
+    "domain": "booking",
+    "family": "verification",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ],
+      [
+        71,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [],
+    "case": "S-052",
+    "domain": "booking",
+    "family": "late",
+    "first": "approved",
+    "initial": [
+      [
+        87,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        47,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        9,
+        true
+      ]
+    ],
+    "case": "S-053",
+    "domain": "booking",
+    "family": "permission",
+    "first": "approved",
+    "initial": [
+      [
+        53,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        34,
+        true
+      ]
+    ],
+    "between": [
+      [
+        0,
+        true
+      ]
+    ],
+    "case": "S-054",
+    "domain": "booking",
+    "family": "split",
+    "first": "stock",
+    "initial": [
+      [
+        15,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        true
+      ]
+    ],
+    "between": [
+      [
+        69,
+        true
+      ]
+    ],
+    "case": "S-055",
+    "domain": "booking",
+    "family": "restock",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        97,
+        false
+      ],
+      [
+        63,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        15,
+        true
+      ]
+    ],
+    "case": "S-056",
+    "domain": "warehouse",
+    "family": "late",
+    "first": "approved",
+    "initial": [
+      [
+        10,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        66,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        71,
+        false
+      ]
+    ],
+    "case": "S-057",
+    "domain": "booking",
+    "family": "split",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        41,
+        true
+      ]
+    ],
+    "case": "S-058",
+    "domain": "booking",
+    "family": "retry",
+    "first": "approved",
+    "initial": [
+      [
+        12,
+        true
+      ]
+    ],
+    "late": [
+      [
+        9,
+        true
+      ]
+    ],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        90,
+        true
+      ]
+    ],
+    "case": "S-059",
+    "domain": "booking",
+    "family": "permission",
+    "first": "stock",
+    "initial": [
+      [
+        85,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        92,
+        false
+      ],
+      [
+        3,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        84,
+        true
+      ]
+    ],
+    "case": "S-060",
+    "domain": "warehouse",
+    "family": "restock",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ],
+      [
+        63,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        78,
+        true
+      ]
+    ],
+    "case": "S-061",
+    "domain": "warehouse",
+    "family": "late",
+    "first": "stock",
+    "initial": [
+      [
+        14,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        80,
+        true
+      ]
+    ],
+    "between": [
+      [
+        0,
+        false
+      ]
+    ],
+    "case": "S-062",
+    "domain": "booking",
+    "family": "verification",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ]
+    ],
+    "before": [
+      [
+        0,
+        true
+      ]
+    ],
+    "between": [
+      [
+        0,
+        true
+      ]
+    ],
+    "case": "S-063",
+    "domain": "warehouse",
+    "family": "split",
+    "first": "stock",
+    "initial": [
+      [
+        10,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        false
+      ]
+    ],
+    "between": [
+      [
+        68,
+        false
+      ]
+    ],
+    "case": "S-064",
+    "domain": "warehouse",
+    "family": "verification",
+    "first": "approved",
+    "initial": [
+      [
+        10,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        34,
+        true
+      ]
+    ],
+    "between": [
+      [
+        67,
+        true
+      ]
+    ],
+    "case": "S-065",
+    "domain": "booking",
+    "family": "permission",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        62,
+        true
+      ]
+    ],
+    "before": [
+      [
+        0,
+        false
+      ]
+    ],
+    "between": [
+      [
+        51,
+        false
+      ]
+    ],
+    "case": "S-066",
+    "domain": "warehouse",
+    "family": "split",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        88,
+        false
+      ]
+    ],
+    "between": [
+      [
+        56,
+        true
+      ]
+    ],
+    "case": "S-067",
+    "domain": "warehouse",
+    "family": "permission",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        false
+      ]
+    ],
+    "between": [
+      [
+        26,
+        true
+      ]
+    ],
+    "case": "S-068",
+    "domain": "warehouse",
+    "family": "restock",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        30,
+        true
+      ],
+      [
+        34,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        49,
+        true
+      ]
+    ],
+    "case": "S-069",
+    "domain": "warehouse",
+    "family": "late",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        false
+      ]
+    ],
+    "between": [
+      [
+        53,
+        true
+      ]
+    ],
+    "case": "S-070",
+    "domain": "booking",
+    "family": "verification",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        84,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        7,
+        true
+      ]
+    ],
+    "case": "S-071",
+    "domain": "booking",
+    "family": "late",
+    "first": "stock",
+    "initial": [
+      [
+        41,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        52,
+        false
+      ]
+    ],
+    "before": [
+      [
+        0,
+        false
+      ]
+    ],
+    "between": [
+      [
+        65,
+        false
+      ]
+    ],
+    "case": "S-072",
+    "domain": "warehouse",
+    "family": "split",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        24,
+        true
+      ]
+    ],
+    "between": [
+      [
+        68,
+        true
+      ]
+    ],
+    "case": "S-073",
+    "domain": "booking",
+    "family": "verification",
+    "first": "approved",
+    "initial": [
+      [
+        27,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        59,
+        true
+      ]
+    ],
+    "case": "S-074",
+    "domain": "warehouse",
+    "family": "retry",
+    "first": "approved",
+    "initial": [
+      [
+        86,
+        true
+      ]
+    ],
+    "late": [
+      [
+        0,
+        true
+      ]
+    ],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        45,
+        false
+      ],
+      [
+        13,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        81,
+        true
+      ]
+    ],
+    "case": "S-075",
+    "domain": "booking",
+    "family": "late",
+    "first": "stock",
+    "initial": [
+      [
+        51,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        0,
+        true
+      ]
+    ],
+    "between": [
+      [
+        88,
+        true
+      ]
+    ],
+    "case": "S-076",
+    "domain": "warehouse",
+    "family": "restock",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        91,
+        true
+      ]
+    ],
+    "case": "S-077",
+    "domain": "warehouse",
+    "family": "permission",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        35,
+        true
+      ],
+      [
+        0,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        31,
+        true
+      ]
+    ],
+    "case": "S-078",
+    "domain": "booking",
+    "family": "late",
+    "first": "approved",
+    "initial": [
+      [
+        23,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        53,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        24,
+        true
+      ]
+    ],
+    "case": "S-079",
+    "domain": "warehouse",
+    "family": "retry",
+    "first": "stock",
+    "initial": [
+      [
+        83,
+        true
+      ]
+    ],
+    "late": [
+      [
+        11,
+        false
+      ]
+    ],
+    "order": "AB"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        48,
+        true
+      ]
+    ],
+    "between": [
+      [
+        5,
+        true
+      ]
+    ],
+    "case": "S-080",
+    "domain": "warehouse",
+    "family": "verification",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        7,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        81,
+        true
+      ]
+    ],
+    "case": "S-081",
+    "domain": "warehouse",
+    "family": "retry",
+    "first": "approved",
+    "initial": [
+      [
+        54,
+        true
+      ]
+    ],
+    "late": [
+      [
+        59,
+        true
+      ]
+    ],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        45,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        52,
+        true
+      ]
+    ],
+    "case": "S-082",
+    "domain": "booking",
+    "family": "restock",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [],
+    "before": [
+      [
+        36,
+        true
+      ]
+    ],
+    "between": [],
+    "case": "S-083",
+    "domain": "warehouse",
+    "family": "verification",
+    "first": "stock",
+    "initial": [
+      [
+        1,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ],
+      [
+        46,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        51,
+        true
+      ]
+    ],
+    "case": "S-084",
+    "domain": "booking",
+    "family": "permission",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ],
+      [
+        5,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        55,
+        true
+      ]
+    ],
+    "case": "S-085",
+    "domain": "booking",
+    "family": "restock",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        33,
+        false
+      ],
+      [
+        62,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        22,
+        true
+      ]
+    ],
+    "case": "S-086",
+    "domain": "warehouse",
+    "family": "restock",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        60,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        70,
+        true
+      ]
+    ],
+    "case": "S-087",
+    "domain": "booking",
+    "family": "retry",
+    "first": "stock",
+    "initial": [
+      [
+        38,
+        true
+      ]
+    ],
+    "late": [
+      [
+        0,
+        true
+      ]
+    ],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        61,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        58,
+        true
+      ]
+    ],
+    "case": "S-088",
+    "domain": "warehouse",
+    "family": "permission",
+    "first": "stock",
+    "initial": [
+      [
+        74,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  },
+  {
+    "after": [
+      [
+        6,
+        true
+      ]
+    ],
+    "before": [
+      [
+        28,
+        true
+      ]
+    ],
+    "between": [
+      [
+        0,
+        true
+      ]
+    ],
+    "case": "S-089",
+    "domain": "warehouse",
+    "family": "split",
+    "first": "stock",
+    "initial": [
+      [
+        91,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        0,
+        true
+      ]
+    ],
+    "case": "S-090",
+    "domain": "booking",
+    "family": "split",
+    "first": "stock",
+    "initial": [
+      [
+        65,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ],
+      [
+        47,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        78,
+        true
+      ]
+    ],
+    "case": "S-091",
+    "domain": "warehouse",
+    "family": "permission",
+    "first": "approved",
+    "initial": [
+      [
+        6,
+        false
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        85,
+        true
+      ]
+    ],
+    "case": "S-092",
+    "domain": "booking",
+    "family": "restock",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        80,
+        true
+      ]
+    ],
+    "case": "S-093",
+    "domain": "warehouse",
+    "family": "retry",
+    "first": "stock",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [
+      [
+        35,
+        true
+      ]
+    ],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        87,
+        false
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        41,
+        true
+      ]
+    ],
+    "case": "S-094",
+    "domain": "warehouse",
+    "family": "late",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        93,
+        true
+      ]
+    ],
+    "case": "S-095",
+    "domain": "booking",
+    "family": "retry",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [
+      [
+        0,
+        false
+      ]
+    ],
+    "order": "BA"
+  },
+  {
+    "after": [
+      [
+        0,
+        true
+      ]
+    ],
+    "before": [],
+    "between": [
+      [
+        73,
+        false
+      ]
+    ],
+    "case": "S-096",
+    "domain": "booking",
+    "family": "split",
+    "first": "approved",
+    "initial": [
+      [
+        0,
+        true
+      ]
+    ],
+    "late": [],
+    "order": "AB"
+  }
+]

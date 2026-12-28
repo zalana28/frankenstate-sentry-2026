@@ -1,0 +1,39 @@
+{
+  "base": "2c618ecc5ce9c9af5ed3d5e111f6fed320e931a4",
+  "environment": {
+    "python": "3.12.13",
+    "sentry_sdk": "3.1.0",
+    "server": "8a781366f9865ae46639b68dcaeffbb9e54ec6c752b7a02fee3eb82fba2fc025",
+    "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "generated_at": "2026-12-28T06:07:36.899837+00:00",
+  "hashes": {
+    "experiment/agent.py": "b6e7c8491fdec4e0f0218d0e129360d6bb8d05349ecaf6e413c53db91f932ee9",
+    "experiment/model.py": "edc5f4609c3ba91d9301ee3cbec0fe4d662d8cbf307970c5d525b5bc44042c51",
+    "sentinel/confirm/run.py": "ce3f5bc968834f7e012ee09276af0cef9c08cb3477be11fb0c961ec34720ab56",
+    "sentinel/guard.py": "19b5460baede6cdf3d94b1e7c268040a4522ee67d8b54dbc753402fb5972f85e",
+    "sentinel/holdout/PROTOCOL.md": "abb88f0b677ca3424f3a9dedc052cd47545479a8d42b9922d084e10e91a60e98",
+    "sentinel/holdout/design.py": "a34ce5df545dea192f056127fccda32b248addd223e933b1d5251f7c6b02e646",
+    "sentinel/holdout/judge.py": "003e266e453a1969386d6f8cce5266a5bd36f34bf8f9186afe3890344dd6f5fc",
+    "sentinel/holdout/run.py": "5c3d6cdc8a0f14e578fb8a8bcfc60787cecbb6dee7bd3b73fdce331dd4661563",
+    "sentinel/pilot.py": "2f326cbde8604662f4979764e68f8feaf541f66cb5d82cbdd909483682e3bd1e",
+    "sentinel/preflight.py": "9c73ffdf9c5ece97a840ca7e260ba718c5a0cbae62b29a8cfc4da7f25943d144",
+    "sentinel/research.py": "8e5551143bf315da6fad0437053fbe814874cf75f0358fc5f99178bd50b25427",
+    "sentinel/schedules.json": "aa4803ed536b35a969fca19df8f3a2b65d9d2cde2ec1ca8cb255054bd0d5af72",
+    "sentinel/telemetry.py": "9f4753ea22d8eba86cba57a861b4344da19ec36d679040498579b895fd38f2bb"
+  },
+  "manifest": "bd2ed1ea96d8cb0149ef0ba1201af14b656f6a39d1711f6e46f40612ea79196f",
+  "protocol_commit": "1c72acfd9e3039d331b8ecce0e03b72777910f95",
+  "runtime": {
+    "cache_prompt": false,
+    "context": 4096,
+    "max_tokens": 12,
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "n_gpu_layers": 0,
+    "seed": 42,
+    "temperature": 0,
+    "threads": 4,
+    "top_p": 1
+  },
+  "seed": "6a229d6330b888c653cdef6dcbed2c7b"
+}
