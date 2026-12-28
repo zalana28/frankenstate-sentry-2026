@@ -4,7 +4,7 @@
 
 An agent saw five units in stock and an approved order. By the time approval arrived, stock was zero. The agent combined two successful reads into a state the warehouse never had.
 
-[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [38-second intro](sentinel/story/Intro.mp4?raw=1) · [Read the verification notes](sentinel/README.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
+[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [38-second intro](sentinel/story/Intro.mp4?raw=1) · [Read the verification notes](sentinel/README.md) · [Private comparison of 100 entries](sentinel/review/Frankenstate-Audit-100.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
 
 Extract the ZIP and open **`Preview.html`**. Use **`Recovery.html`** to follow a retry from the model span to both SQLite transactions, then choose **Diagnose S-035**. In **`Try.html`**, load your own Sentry Explore JSONL or use the built-in sample. Each page works offline.
 
