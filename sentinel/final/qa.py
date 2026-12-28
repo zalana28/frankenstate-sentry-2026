@@ -20,6 +20,31 @@ def check(out, folder, shots, engine, b):
     p.click('article a[href="Recovery.html"]')
     ready(p)
     assert p.input_value("#cases")=="S-036"
+    for cid, names in (("S-036",["S-036-before","S-036-after","S-036-value"]),
+                       ("S-048",["S-048"]),("S-033",["S-033"]),("S-035",[])):
+        p.click(f'.choice [data-id="{cid}"]')
+        assert p.locator("#nativeProof").is_visible()==bool(names)
+        assert p.locator("#photos a").count()==len(names)
+        if names:
+            p.click("#nativeProof > summary")
+            ready(p)
+            assert cid in p.inner_text("#nativeTitle")
+            for name in names:
+                asset=name+"-timing" if name in ("S-036-before","S-036-after") else name
+                im=p.locator(f'#photos a[href="screenshots/{asset}.png"] img[src="screenshots/{name}.png"]')
+                if asset!=name:
+                    with p.expect_popup() as next_view:
+                        im.click()
+                    timing=next_view.value
+                    timing.wait_for_load_state()
+                    assert timing.locator("img").evaluate("i=>i.naturalWidth===2296 && i.naturalHeight===496")
+                    timing.close()
+                assert im.is_visible() and im.evaluate("i=>i.naturalWidth>=886 && i.naturalHeight>=496")
+    p.click('.choice [data-id="S-036"]')
+    p.click("#nativeDashboard > summary")
+    ready(p)
+    assert p.locator("#nativeDashboard img").evaluate("i=>i.naturalWidth===2208")
+    p.click("#nativeDashboard > summary")
     for cid in ("S-036","S-048"):
         p.click(f'button[data-timing="{cid}"]')
         after=next(x for x in cases if x["case"]==cid)
@@ -89,6 +114,9 @@ def check(out, folder, shots, engine, b):
             p.screenshot(path=shots/f"{engine}-proof-{w}.png")
         for key in ("S-036","S-033","S-048","S-035"):
             p.click(f'.choice [data-id="{key}"]')
+            if key!="S-035":
+                p.click("#nativeProof > summary")
+                ready(p)
             visible(p,w)
         if w in (1366,390):
             p.evaluate("window.scrollTo(0,0)")

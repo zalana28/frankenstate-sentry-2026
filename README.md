@@ -1,12 +1,12 @@
 # FRANKENSTATE · Sentinel
 
-**Both tools told the truth. Sentry showed why my agent was wrong.**
+**Three units were in stock. Why did my agent say no?**
 
-An agent saw five units in stock and an approved order. By the time approval arrived, stock was zero. The agent combined two successful reads into a state the warehouse never had.
+The Sentry waterfall for S-036 shows a 0.41 ms stock refresh after a 3.52-second model call. Qwen had already turned the order down. Moving that read before inference recovered the order. The same change saved a booking in S-048.
 
-[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [38-second intro](sentinel/story/Intro.mp4?raw=1) · [Read the verification notes](sentinel/README.md) · [Private comparison of 100 entries](sentinel/review/Frankenstate-Audit-100.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
+[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [Watch the 1:58 investigation](sentinel/story/Frankenstate.mp4?raw=1) · [Draft source with media in the ZIP](sentinel/story/DEV.md) · [Read the verification notes](sentinel/README.md) · [Private comparison of 100 entries](sentinel/review/Frankenstate-Audit-100.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
 
-Extract the ZIP and open **`Preview.html`**. Use **`Recovery.html`** to follow a retry from the model span to both SQLite transactions, then choose **Diagnose S-035**. In **`Try.html`**, load your own Sentry Explore JSONL or use the built-in sample. Each page works offline.
+Extract the ZIP and open **`Preview.html`**. Select **Inspect S-036** and expand the original Sentry screenshots. Open either waterfall for native timing bars. Choose **Last unit** to see a retry after a failed transaction. In **`Try.html`**, load your own Sentry Explore JSONL or use the built-in sample. Each page works offline.
 
 [Get the Python toolkit](sentinel/integration/Toolkit.zip?raw=1) · [How to add a guard](sentinel/integration/README.md) · [Inspect a trace locally](sentinel/adopt/README.md)
 

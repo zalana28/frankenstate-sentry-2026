@@ -69,3 +69,11 @@ Use the [log projection](../audit_export.py) on the full Explore logs export. Re
 The root and summary log distinguish `proposal`, `first_action` and `final`. The root's `guard_reason`, `verified_revision` and `commit_revision` refer to the first write. `retried` indicates whether the trace should contain the snapshot and second transaction. `retry_action`, `retry_reason` and `retry_revision` appear only on those cases. A warning means the eventual decision differed from the proposal.
 
 Omitting both exports leaves `remote` null. The strict check exits 2 for incomplete evidence and reports missing rows individually when exports are supplied. Conflicting evidence exits 1. SDK flush status and HTTP responses alone cannot establish ingestion. A match checks consistency across files and does not authenticate their origin.
+
+## A separate retry boundary test
+
+Run `python3 -B sentinel/confirm/retry_race.py --check` to recreate 32 local SQLite schedules and compare each receipt with the saved outcomes. The script checks the source proposal against S-033's exported chat span, verifies the frozen guard and plan digests and compares the complete ledger with the scheduled states. It reuses one proposal for all cases. No new model calls or remote spans enter this test.
+
+In each of the 16 pairs, one unit and approval at r1 support a recommendation. The first write observes r2 and rejects the expired proof. The r3 update arrives either before or after the retry reads the row. The final state is identical within each pair. Each of the four binary stock and approval states can occur at r2 and r3, including a revision advance with the same values. Of four eligible final states per group, four are retained before the snapshot and zero after it. All 16 late updates expire the retry proof. No unsafe recommendation is recorded in either group.
+
+This is an enumerated test of a single transaction boundary, separate from the scored runs. It measures neither concurrent traffic rates nor generalization to new model prompts. Files include `race-plan.json`, `retry-race.json` and the executable check. The plan was recorded locally, without external timestamping.

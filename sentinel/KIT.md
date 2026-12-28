@@ -40,3 +40,5 @@ python3 -B sentinel/audit_export.py --spans path/to/spans.jsonl --logs path/to/l
 Group `span.op:db.transaction frankenstate.guard_reason:stale_revision` by trace to investigate late changes. Look up the related root and verify the two revisions in its log. A warning records a changed proposal. The pre-refresh signal is a different measurement. It flags a recommendation when the initial proof is unknown or contradicts it.
 
 The model harness and its weights are unnecessary for replay. The included subset of the original harness supplies the prompt formatter, parser and optional local llama.cpp client. The original training data, model files, account settings and live credentials are not included.
+
+**Test the limit of a single retry** with `python3 -B sentinel/confirm/retry_race.py --check`. Both groups reuse one recorded S-033 proposal. Moving the last update past the retry snapshot reduces eligible cases kept from 4/4 to 0/4. See the plan, all 32 local rows and the caveats in `sentinel/confirm/`. No new Sentry events or model calls are required.

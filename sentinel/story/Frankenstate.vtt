@@ -1,0 +1,132 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Zero unsafe recommendations. I was still
+losing good orders.
+
+2
+00:00:05.000 --> 00:00:09.000
+Qwen saw zero stock and deferred. The call
+took 3.52 seconds.
+
+3
+00:00:09.000 --> 00:00:13.000
+The refresh found three in 0.41 ms. Qwen
+had already answered.
+
+4
+00:00:13.000 --> 00:00:17.000
+Stock was older than the approval. I
+checked the zero before asking Qwen.
+
+5
+00:00:17.000 --> 00:00:21.000
+Now the prompt includes the restock. Qwen
+recommends fulfillment.
+
+6
+00:00:21.000 --> 00:00:26.000
+The tool returned three at revision 2.
+SQLite accepted the same revision.
+
+7
+00:00:26.000 --> 00:00:31.000
+Three seats opened up. A fresh read put
+them in the prompt.
+
+8
+00:00:31.000 --> 00:00:36.000
+Compare the two runs. Only two of the 24
+prompts changed.
+
+9
+00:00:36.000 --> 00:00:40.000
+In a different order, someone took the last
+unit after verification.
+
+10
+00:00:40.000 --> 00:00:44.000
+The write rejected stale proof. My guard
+allowed one fresh check.
+
+11
+00:00:44.000 --> 00:00:48.000
+The last unit was still gone. The retry
+kept the order blocked.
+
+12
+00:00:48.000 --> 00:00:52.000
+Here permission returned before the retry.
+The new proof passed.
+
+13
+00:00:52.000 --> 00:00:58.000
+The verifier blocked eight unsafe
+proposals. The transaction stopped four
+more.
+
+14
+00:00:58.000 --> 00:01:02.000
+I reran the same 12 synthetic schedules in
+two domains.
+
+15
+00:01:02.000 --> 00:01:06.000
+These are known cases. I designed the fix
+after seeing the misses.
+
+16
+00:01:06.000 --> 00:01:14.000
+The opposite mistake started this project.
+Qwen recommended both orders.
+
+17
+00:01:14.000 --> 00:01:17.000
+In B, the agent read five units at revision
+1004.
+
+18
+00:01:17.000 --> 00:01:21.000
+It read approval at 1005. No row ever had
+both facts.
+
+19
+00:01:21.000 --> 00:01:27.000
+Eighteen identical prompt pairs required
+opposite answers.
+
+20
+00:01:27.000 --> 00:01:31.000
+Seven traces lacked their first two reads.
+I reproduced an empty trace header.
+
+21
+00:01:31.000 --> 00:01:36.000
+I initialized sampling context before the
+first read. All 14 new IDs arrived.
+
+22
+00:01:36.000 --> 00:01:41.000
+I joined each exported span and decision
+log back to its local record.
+
+23
+00:01:41.000 --> 00:01:45.000
+I replayed one proposal across 32 local
+schedules without calling Qwen.
+
+24
+00:01:45.000 --> 00:01:50.000
+Change the row after the retry reads it and
+all four good orders are lost.
+
+25
+00:01:50.000 --> 00:01:54.000
+Open S-036 in the inspector. Follow the
+tool span to the decision.
+
+26
+00:01:54.000 --> 00:01:58.000
+Load the sample or drop in a compatible
+Sentry export. It stays in your tab.

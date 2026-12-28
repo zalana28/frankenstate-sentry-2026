@@ -30,6 +30,7 @@ def kit(out):
                                           "README.md","test_confirm.py","measured/pilot.json","measured/logs.jsonl",
                                           "measured/trace-index.json","measured/spans.jsonl")]
     paths+=["sentinel/confirm/delivery.py","sentinel/confirm/timing.py","sentinel/confirm/control.py"]
+    paths+=["sentinel/confirm/"+k for k in ("retry_race.py","retry-race.json","race-plan.json")]
     paths+=["sentinel/confirm/current/"+k for k in ("control.json","pilot.json","trace-index.json","logs.jsonl","spans.jsonl",
                                                     "dashboard.json")]
     paths+=["sentinel/confirm/verified/"+k for k in ("pilot.json","trace-index.json","logs.jsonl","spans.jsonl",
@@ -43,16 +44,17 @@ def kit(out):
 def assemble(out):
     for script in ("ui/build.py","adopt/build.py","integration/build_toolkit.py","build_pilot.py","verify_pilot.py"):
         subprocess.run([sys.executable,"-B",str(HERE/script)],check=True,stdout=subprocess.DEVNULL)
-    for name in ("DecisionLab.html","Cover.png","Same-score.png","Frankenstate.mp4","Walkthrough.md","Evidence-kit.zip"):
+    for name in ("DecisionLab.html","Evidence-kit.zip"):
         shutil.copyfile(OLD/name,out/name)
-    shutil.copytree(OLD/"screenshots",out/"screenshots")
-    for name in ("Intro.mp4","Intro.vtt","DEV.md"):
+    subprocess.run([sys.executable,"-B",str(HERE/"final/results.py"),str(out)],check=True)
+    for name in ("frankenstate-D-01-roots.png","frankenstate-D-01-B-reads.png","frankenstate-model-token-proof.jpg"):
+        shutil.copyfile(OLD/"screenshots"/name,out/"screenshots"/name)
+    for name in ("Intro.mp4","Intro.vtt","DEV.md","Frankenstate.mp4","Frankenstate.vtt","Walkthrough.md","Cover.png","Poster.png"):
         shutil.copyfile(HERE/"story"/name,out/name)
     for name in ("Sentinel.html","Pilot.html"):
         shutil.copyfile(HERE/"ui"/name,out/name)
     shutil.copyfile(HERE/"adopt/Try.html",out/"Try.html")
     shutil.copyfile(HERE/"integration/Toolkit.zip",out/"Toolkit.zip")
-    subprocess.run([sys.executable,"-B",str(HERE/"final/results.py"),str(out)],check=True)
     text=["# A decision that expired\n"]
     for cue in (out/"Intro.vtt").read_text().strip().split("\n\n")[1:]:
         _,t,*lines=cue.splitlines()
@@ -65,12 +67,12 @@ def assemble(out):
     (out/"Buka-dulu.txt").write_text("""FRANKENSTATE · Sentinel
 Draf privat. Belum diunggah ke DEV. Jangan unggah seluruh folder ini.
 
-1. Buka Preview.html untuk artikel dan video 38 detik.
+1. Buka Preview.html untuk artikel dan video utama 1 menit 58 detik. Transkrip dan teks Inggris tersedia. Tur singkat terpisah berdurasi 38 detik.
 2. Di Sentinel.html pilih Check approval, Replay, lalu Check stock. Ubah Read budget.
 3. Buka DecisionLab.html untuk bukti asli 720 span dan perbandingan kedua prompt.
-4. Di Recovery.html pilih Restock dan Seats. Buka Timing untuk membandingkan hasilnya. Buka bukti per kasus.
+4. Di Recovery.html pilih Restock dan Seats. Buka Timing untuk membandingkan hasilnya. Pilih See S-036 in Sentry untuk melihat dua waterfall dan nilai alat. Buka Dashboard untuk melihat tangkapan layar asli.
 5. Buka Try.html untuk mengecek JSONL lokal. Ekstrak Toolkit.zip dan muat replay.jsonl dari folder Toolkit.
-6. Sentinel-kit.zip berisi pemeriksa untuk kedua uji transaksi. Evidence-kit.zip untuk 720 span awal.
+6. Sentinel-kit.zip berisi pemeriksa untuk uji transaksi dan 32 skenario SQLite terpisah. Evidence-kit.zip untuk 720 span awal.
 
 Uji terbaru confirm-03 mencatat 24/24 benar dan nol rekomendasi berbahaya pada 24 kasus sintetis. Bandingkan S-036 dan S-048 di bagian Timing. Seluruh 218 span, 30 transaksi dan 24 log cocok dengan Sentry. Di Recovery.html buka bagian "Why did 14 reads disappear?" untuk membandingkan 14 ID yang tidak ditemukan di ekspor lama dengan bukti uji baru. Halaman memuat hasil dari dashboard Sentry privat. Tautan dashboard akun tidak diperlukan untuk mencoba demo.
 

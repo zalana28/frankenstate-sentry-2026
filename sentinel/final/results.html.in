@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>When to reread · FRANKENSTATE</title>
 <style>@@FONT@@
 :root{font:500 17px/1.46 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#f8f6ee;color:#102d2b;--accent:#075c49;--line:#bdc9be;--mint:#a1e9bd;--amber:#ffce7e}
@@ -118,6 +118,15 @@ tr.best td{font-weight:680;color:var(--accent)}
  #pairedReads .latestRead{grid-column:1/-1}
  #pairedReads code{font-size:clamp(11px,3.3vw,14px)}
 }
+
+#nativeProof {margin:18px 0 14px}
+#nativeProof summary,#nativeDashboard summary {font-size:18px;line-height:1.45}
+.nativeGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,425px),1fr));gap:18px;margin:16px 0}
+.nativeGrid a {display:block;min-width:0}
+.nativeGrid b {display:block;font-size:16px;margin:0 0 8px}
+.nativeGrid img {display:block;width:100%;max-width:940px;height:auto;border-radius:6px;background:#28272d}
+.nativeGrid .value img {max-width:430px}
+.nativeGrid p {max-width:60ch;font-size:16px;margin-top:8px}
 </style></head><body>
 <header><a href="Preview.html" class="brand"><svg viewBox="0 0 36 32" width="30" height="28" stroke-width="4" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
 <nav aria-label="Evidence"><a href="#timing">Timing</a><a href="#delivery">Delivery</a><a href="#dashboard">Dashboard</a><a href="#cost">Tokens</a><a href="Try.html">Inspector</a></nav></header>
@@ -128,6 +137,8 @@ tr.best td{font-weight:680;color:var(--accent)}
 <div class="choice"><button data-id="S-036">Restock</button><button data-id="S-048">Seats</button><button data-id="S-035">Access restored</button><button data-id="S-033">Last unit</button><select id="cases" aria-label="Recorded case"></select></div>
 <div id="decision" aria-live="polite" aria-atomic="true"></div>
 <a id="diagnose" href="Try.html">Diagnose this trace →</a>
+<details id="nativeProof" hidden><summary id="nativeTitle">Original Sentry captures</summary>
+<div class="nativeGrid" id="photos"></div><p class="note">Cropped from Sentry. Open any image at full size. Each waterfall includes its trace ID.</p></details>
 <details id="proof"><summary>Inspect the Sentry spans and local receipts</summary><div id="proofData"><div class="row"><strong>Trace ID</strong><code id="trace"></code></div><p class="note">Sentry IDs and attributes grouped by parent. Siblings follow local SDK completion order.</p><div id="evidence"></div><details><summary>Read the exported JSON and SQLite results</summary><pre tabindex="0" id="raw"></pre></details></div></details>
 </section>
 <section id="timing"><div class="label">Two measured runs · Same number of reads</div>
@@ -167,6 +178,10 @@ tr.best td{font-weight:680;color:var(--accent)}
 </details>
 </section>
 <section id="dashboard"><div class="label">Offline snapshot · Sentry dashboard</div><h2>Decision reliability</h2>
+<details id="nativeDashboard"><summary>Open the original Sentry dashboard capture</summary>
+<div class="nativeGrid"><a href="screenshots/Decision-reliability.png" target="_blank" rel="noopener noreferrer">
+<img alt="Six Sentry widgets. Twelve unsafe proposals, zero unsafe final decisions. Eight eligible cases kept." src="screenshots/Decision-reliability.png">
+<p>Six native widgets for confirm-03. The tables below use all 17 saved widget responses.</p></a></div></details>
 <p>The 17 saved widgets show the latest run, confirm-03. The two delivery tables compare all three runs.</p>
 <div id="blocks"></div><div id="queries"></div>
 <p class="note">Captured on 28 December 2026 at 05:07 UTC. The median here is measured by the chat spans. The local model timer below covers the inference request.</p>
@@ -212,6 +227,32 @@ function paint(r){
  }
  if(expired)cells[0][2]="The verifier agreed at r"+r.head+".";
  $("decision").innerHTML='<div class="row"><b>'+r.case+" · "+nice(r.domain)+'</b><span class="label">'+nice(r.reason)+'</span></div><ol>'+cells.map(([a,b,c])=>'<li><small>'+a+'</small><h3>'+b+'</h3><p>'+c+'</p></li>').join("")+'</ol><p>'+why+'</p><div class="row status"><span>Eligible at write · '+(r.expected==="recommend"?"Yes":"No")+'</span><strong class="'+(r.missing.length?"warning":"")+'">'+r.spans.length+'/'+(r.spans.length+r.missing.length)+' spans matched'+(r.missing.length?" · initial reads local only":"")+'</strong></div>';
+ const photos={
+   "S-036":[["S-036-before","Before · refresh after chat","The 0.41 ms refresh came after the 3.52 s model call. Open the image for the full timing bars."],
+            ["S-036-after","After · refresh before chat","The 0.46 ms check found three at revision 2 before chat. Open the image for the full timing bars."],
+            ["S-036-value","Tool attributes · 9e801e3a41180e29","Check the case, run, observed revision and value on the same span."]],
+   "S-048":[["S-048","Booking · before chat","The booking tool checks seats again before the model sees the quantity."]],
+   "S-033":[["S-033","Last unit · after chat","Follow record, retry_snapshot and retry. The second receipt still says defer."]]
+ }[r.case]||[];
+ const section=$("nativeProof");
+ section.hidden=!photos.length;
+ section.open=false;
+ $("nativeTitle").textContent="See "+r.case+" in Sentry · original "+(photos.length===1?"screenshot":"screenshots");
+ $("photos").replaceChildren();
+ for(const [asset,heading,description] of photos){
+   const a=document.createElement("a");
+   const timing=asset==="S-036-before"||asset==="S-036-after";
+   a.href="screenshots/"+asset+(timing?"-timing":"")+".png";
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+   if(asset.endsWith("-value"))a.className="value";
+   const label=document.createElement("b"),pic=new Image(),caption=document.createElement("p");
+   label.textContent=heading+" ↗";
+   pic.src="screenshots/"+asset+".png";pic.alt=r.case+" · "+description;
+   caption.textContent=description;
+   a.append(label,pic,caption);
+   $("photos").append(a);
+ }
  $("diagnose").href="Try.html#"+r.case;
  $("diagnose").textContent="Diagnose "+r.case+" in the inspector →";
  $("trace").textContent=r.trace;

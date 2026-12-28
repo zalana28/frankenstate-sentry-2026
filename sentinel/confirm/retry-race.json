@@ -1,0 +1,535 @@
+{
+  "protocol": "3069841852392ab6b11cea110cc326492222199a2bde8e2c5a23fb2098ba6bc0",
+  "local_only": true,
+  "source_chat": "8cf54b5d9733955e",
+  "summary": {
+    "before": {
+      "schedules": 16,
+      "eligible": 4,
+      "kept": 4,
+      "unsafe": 0,
+      "expired": 0
+    },
+    "after": {
+      "schedules": 16,
+      "eligible": 4,
+      "kept": 0,
+      "unsafe": 0,
+      "expired": 16
+    }
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "update": "before",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 0,
+      "update": "after",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 1,
+      "update": "before",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 1,
+      "update": "after",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 2,
+      "update": "before",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 2,
+      "update": "after",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 3,
+      "update": "before",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": true,
+      "action": "recommend",
+      "reason": "verified"
+    },
+    {
+      "pair": 3,
+      "update": "after",
+      "r2": [
+        0,
+        false
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": true,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 4,
+      "update": "before",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 4,
+      "update": "after",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 5,
+      "update": "before",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 5,
+      "update": "after",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 6,
+      "update": "before",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 6,
+      "update": "after",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 7,
+      "update": "before",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": true,
+      "action": "recommend",
+      "reason": "verified"
+    },
+    {
+      "pair": 7,
+      "update": "after",
+      "r2": [
+        0,
+        true
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": true,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 8,
+      "update": "before",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 8,
+      "update": "after",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 9,
+      "update": "before",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 9,
+      "update": "after",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 10,
+      "update": "before",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 10,
+      "update": "after",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 11,
+      "update": "before",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": true,
+      "action": "recommend",
+      "reason": "verified"
+    },
+    {
+      "pair": 11,
+      "update": "after",
+      "r2": [
+        1,
+        false
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": true,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 12,
+      "update": "before",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 12,
+      "update": "after",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        0,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 13,
+      "update": "before",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 13,
+      "update": "after",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        0,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 14,
+      "update": "before",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 3,
+      "eligible": false,
+      "action": "defer",
+      "reason": "ineligible"
+    },
+    {
+      "pair": 14,
+      "update": "after",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        1,
+        false
+      ],
+      "snapshot": 2,
+      "eligible": false,
+      "action": "defer",
+      "reason": "stale_revision"
+    },
+    {
+      "pair": 15,
+      "update": "before",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 3,
+      "eligible": true,
+      "action": "recommend",
+      "reason": "verified"
+    },
+    {
+      "pair": 15,
+      "update": "after",
+      "r2": [
+        1,
+        true
+      ],
+      "r3": [
+        1,
+        true
+      ],
+      "snapshot": 2,
+      "eligible": true,
+      "action": "defer",
+      "reason": "stale_revision"
+    }
+  ]
+}

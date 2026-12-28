@@ -13,6 +13,7 @@ from timing import compare_timing
 from control import verify as verify_control
 from check import read
 from research import require
+from story import evidence
 
 
 def dashboard():
@@ -75,6 +76,9 @@ def dashboard():
 
 
 def make(out):
+    captures=evidence.build(out/"screenshots")
+    require(captures==json.loads((S/"story/native/manifest.json").read_text()),
+            "Native Sentry source or trace mismatch")
     folder=S/"confirm/current"
     d=analyze(folder)
     d["comparison"]=compare()

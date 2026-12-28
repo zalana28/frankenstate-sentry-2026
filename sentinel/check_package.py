@@ -25,7 +25,7 @@ class Assets(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for key,value in attrs:
-            if key in {"href","src"}:
+            if key in {"href","src","poster"}:
                 assert value and value.strip()==value,tag
                 self.urls.append(value)
 
@@ -66,6 +66,7 @@ def check_archive(path,folder):
     run("sentinel/confirm/evaluate.py","--strict")
     run("sentinel/confirm/evaluate.py","--folder","sentinel/confirm/verified","--strict",expected=2)
     run("sentinel/confirm/timing.py")
+    run("sentinel/confirm/retry_race.py","--check")
     run("sentinel/confirm/control.py")
     run("sentinel/confirm/history.py")
     run("sentinel/confirm/delivery.py")
@@ -102,8 +103,9 @@ def inspect(out,engine,b,shots):
     p.goto((out/"Preview.html").as_uri())
     ready(p)
     assert p.locator("article img").count()==9 and p.locator("video").count()==2
-    for i,(duration,time) in enumerate([(38,32),(118,76)]):
+    for i,(duration,time) in enumerate([(118,76),(38,32)]):
         video=p.locator("video").nth(i)
+        assert video.locator("track").get_attribute("src")==video.get_attribute("src").replace(".mp4",".vtt")
         video.scroll_into_view_if_needed()
         result=video.evaluate("""async (v,t)=>{
             const wait=event=>new Promise((ok,no)=>{let id=setTimeout(()=>no(Error(event)),5500);v.addEventListener(event,()=>{clearTimeout(id);ok()},{once:true})});
@@ -115,6 +117,10 @@ def inspect(out,engine,b,shots):
         }""",time)
         assert abs(result[0]-duration)<0.1 and result[1]>time and result[2]>=1280 and not result[-1],result
     p.click("header a.cta")
+    p.wait_for_selector("#cases")
+    assert p.input_value("#cases")=="S-036" and "Stock 0 → 3" in p.inner_text("#decision")
+    p.goto((out/"Preview.html").as_uri())
+    p.click('article a[href="Sentinel.html"]')
     p.wait_for_selector("#stock")
     p.click("#approved")
     p.click("#reset")

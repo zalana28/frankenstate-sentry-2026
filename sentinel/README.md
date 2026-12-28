@@ -1,10 +1,10 @@
 # FRANKENSTATE · Sentinel
 
-[Download the private review ZIP](Frankenstate-Sentinel-Privat.zip?raw=1) and extract it, then open `Preview.html`. The [38-second introduction](story/Intro.mp4?raw=1) and [draft source](story/DEV.md) are in English. Relative paths in the draft resolve inside the extracted ZIP. No public site or DEV publication is configured.
+[Download the private review ZIP](Frankenstate-Sentinel-Privat.zip?raw=1) and extract it, then open `Preview.html`. The [1:58 investigation](story/Frankenstate.mp4?raw=1), [transcript](story/Walkthrough.md) and [draft source](story/DEV.md) are in English. Relative paths in the draft resolve inside the extracted ZIP. No public site or DEV publication is configured.
 
 ### What to inspect
 
-Start with **Recovery** for the latest measurement. Compare S-036 and S-048 under **Timing**, then follow **Diagnose** into the [local inspector](adopt/README.md). Try **Load 24 decisions** or open an Explore JSONL. Download [Toolkit.zip](integration/Toolkit.zip?raw=1) to run the guard and the optional release check in a new project.
+Select **Inspect S-036** in the preview and expand **See S-036 in Sentry**. Open the before and after images to compare full timing bars. See **Dashboard** for the original six counters and all 17 saved widget results. Compare S-036 and S-048 under **Timing**, then follow **Diagnose** into the [local inspector](adopt/README.md). Try **Load 24 decisions** or open an Explore JSONL. Download [Toolkit.zip](integration/Toolkit.zip?raw=1) to run the guard and the optional release check in a new project.
 
 1. Open **Sentinel**. On D-01-B choose **Check approval** and see why it cannot settle eligibility. Replay and **Check stock**. Lower the read budget to test how many of the 48 orders can be resolved. These values come from archived Sentry exports.
 2. Open **Decision Lab**. Try **Recommend both**, **View Sentry spans**, then **Read at decision time** and **Inspect full prompts**. One byte changes B’s answer. The score comparison shows why a warning alone tops out at 30/48 on this particular set of identical prompt pairs.
@@ -36,7 +36,7 @@ The local monitor (`monitor.py`) can follow a running journal with `--follow pat
 
 ### Verify and rebuild
 
-Use Node.js 20+ for the release check, Python 3.12, `sentry-sdk==3.1.0` for the in-memory integration tests, Markdown for the preview and Playwright with Chromium and WebKit for the browser checks. Run from the repository root.
+Use FFmpeg for the native trace crops, Node.js 20+ for the release check, Python 3.12, `sentry-sdk==3.1.0` for the in-memory integration tests, Markdown for the preview and Playwright with Chromium and WebKit for the browser checks. Run from the repository root.
 
 ```sh
 python3 -B -m unittest discover -s sentinel
@@ -48,14 +48,19 @@ python3 -B sentinel/audit_export.py
 python3 -B sentinel/confirm/evaluate.py --strict
 python3 -B sentinel/confirm/timing.py
 python3 -B sentinel/confirm/delivery.py
+python3 -B sentinel/confirm/retry_race.py --check
 python3 -B sentinel/adopt/verify.py
 python3 -B sentinel/package.py /path/to/fresh-review
+python3 -B sentinel/stage_web.py /path/to/fresh-review
+python3 -B sentinel/final/web_qa.py /path/to/fresh-review/Frankenstate-Sentinel-Web.zip /path/to/shots
 python3 -B sentinel/final/qa.py /path/to/fresh-review/Frankenstate-Sentinel-Privat.zip /path/to/shots
 python3 -B sentinel/check_package.py /path/to/fresh-review/Frankenstate-Sentinel-Privat.zip
 python3 -B sentinel/ui/verify_ui.py /path/to/fresh-review/Frankenstate-Sentinel/Sentinel.html
 python3 -B submission/src/tests/qa720.py /path/to/fresh-review/Frankenstate-Sentinel
 ```
 
-The film is already included. To recapture it use `python3 -B sentinel/film.py` after building the two local pages and installing ffmpeg. Browser executables can be set via `FRANKENSTATE_CHROMIUM` and `FRANKENSTATE_WEBKIT`.
+Both films are included. Rebuild the main film with `python3 -B sentinel/story/cut.py` and the separate short tour with `python3 -B sentinel/film.py` after building the local pages. The main film includes a shortened excerpt of the original local model recording and native Sentry captures. Its nine chapters and 26 cues have an English transcript. Browser executables can be set via `FRANKENSTATE_CHROMIUM` and `FRANKENSTATE_WEBKIT`.
+
+The optional web ZIP is a local staging artifact. It includes the demos, article preview, media, dashboard template and three downloadable kits with code and synthetic trace identifiers. It excludes uncropped captures, the private repo, competitor analyses and the draft source. Nothing is deployed. After permission to host the intended files, run `python3 prepare-dev.py APPROVED_HTTPS_DIRECTORY` from the extracted private review folder. It rewrites 28 local references and keeps publication off. Verify all links anonymously on the actual host before posting. Use `Cover.png` for the article cover.
 
 A fresh inference run is optional and never needed for the checks. With the original local llama-server and Qwen2.5-1.5B-Instruct Q4_K_M file available, use `FRANKENSTATE_MODEL_THREADS=4 FRANKENSTATE_MODEL_MAX_TOKENS=12 python3 -B sentinel/pilot.py --mode memory --out /path/to/new-run`. Set `FRANKENSTATE_LLAMA_SERVER_BIN` and `FRANKENSTATE_MODEL_PATH` to their locations. The measured file's SHA-256 was `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`. A new run can differ. The optional live setting sends synthetic telemetry to the configured Sentry project, so use a separate batch window and keep it off when reviewing.

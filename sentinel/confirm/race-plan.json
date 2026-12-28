@@ -1,0 +1,11 @@
+{
+  "basis": "bb24ea8b385a4261a67f0cc4e9a5c1740f444091",
+  "guard_sha256": "19b5460baede6cdf3d94b1e7c268040a4522ee67d8b54dbc753402fb5972f85e",
+  "archive_sha256": "62a43ced3fa0a986a23aea4948a022c81d07249d057d494045eddb2c31c6ee58",
+  "scope": "Local SQLite schedule test of the existing retry boundary. No new inference or telemetry. This is separate from the 24 recorded decisions.",
+  "source_case": "S-033",
+  "initial": [1, true],
+  "states": [[0, false], [0, true], [1, false], [1, true]],
+  "rule": "Take the recorded recommendation verified at revision 1. Change to r2 before the first write. In matched pairs, write r3 just before or just after the sole retry reads its snapshot. Both writes must be attempted. Enumerate the whole r2 by r3 product, including same-value revision advances.",
+  "oracle": "Use only the final ledger row. Eligible exactly when stock is positive and permission is true. Count unsafe final recommendations and eligible decisions retained separately for each timing. Flag any unsafe recommendation, repeated receipt, stale first write accepted, or receipt mismatch. Keep every outcome."
+}

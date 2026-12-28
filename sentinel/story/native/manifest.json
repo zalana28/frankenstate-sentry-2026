@@ -1,0 +1,106 @@
+{
+  "S-036-before": {
+    "file": "pre.jpg",
+    "sha256": "6e6fa2eeb88a8cb12301cc80932cff1bf8d9255cb091f409fa22cad3c0971c82",
+    "rect": [
+      560,
+      516,
+      1144,
+      496
+    ],
+    "case": "S-036",
+    "trace": "2e8161684b074266972c1814ab4ebe1e",
+    "run": "confirm-02"
+  },
+  "S-036-after": {
+    "file": "post.jpg",
+    "sha256": "2ddbbdd70a79a03a17a6132f5b25d58996da49acef39c2cd4bb7795a30321a4f",
+    "rect": [
+      560,
+      516,
+      1144,
+      496
+    ],
+    "case": "S-036",
+    "trace": "2eb2f316457a42aba176bcbe956d7ce8",
+    "run": "confirm-03"
+  },
+  "S-036-before-timing": {
+    "file": "pre.jpg",
+    "sha256": "6e6fa2eeb88a8cb12301cc80932cff1bf8d9255cb091f409fa22cad3c0971c82",
+    "rect": [
+      560,
+      516,
+      2296,
+      496
+    ],
+    "case": "S-036",
+    "trace": "2e8161684b074266972c1814ab4ebe1e",
+    "run": "confirm-02"
+  },
+  "S-036-after-timing": {
+    "file": "post.jpg",
+    "sha256": "2ddbbdd70a79a03a17a6132f5b25d58996da49acef39c2cd4bb7795a30321a4f",
+    "rect": [
+      560,
+      516,
+      2296,
+      496
+    ],
+    "case": "S-036",
+    "trace": "2eb2f316457a42aba176bcbe956d7ce8",
+    "run": "confirm-03"
+  },
+  "S-036-value": {
+    "file": "filtered.jpg",
+    "sha256": "51e2652efcfd5731fdd7dcc23eb53dd8d506b49357b91777a5ff6e523b48bec7",
+    "rect": [
+      1958,
+      530,
+      886,
+      954
+    ],
+    "case": "S-036",
+    "trace": "2eb2f316457a42aba176bcbe956d7ce8",
+    "run": "confirm-03"
+  },
+  "S-048": {
+    "file": "seat.jpg",
+    "sha256": "e99287c02aa96fc07f6e0dfd05da1415f57cc47b7faa145184339c90498f9482",
+    "rect": [
+      560,
+      516,
+      1144,
+      496
+    ],
+    "case": "S-048",
+    "trace": "2c7d8a8fb923486680ddbec143eecc1e",
+    "run": "confirm-03"
+  },
+  "S-033": {
+    "file": "lost.jpg",
+    "sha256": "945c66f5f294a20152ae0bd70bf6b07859c4dadd6b8360de6a6db4bd919034e0",
+    "rect": [
+      560,
+      516,
+      1144,
+      544
+    ],
+    "case": "S-033",
+    "trace": "4f79f830fa2b464eba62820b09ffd202",
+    "run": "confirm-03"
+  },
+  "Decision-reliability": {
+    "file": "dash.jpg",
+    "sha256": "3698023925293a72b0421e6cb9da9efdc77a12f0b42a2379d2fcd0c74b9b7afe",
+    "rect": [
+      522,
+      434,
+      2208,
+      1036
+    ],
+    "case": null,
+    "trace": null,
+    "run": "confirm-03"
+  }
+}
