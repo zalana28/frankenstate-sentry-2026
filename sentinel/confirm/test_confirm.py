@@ -10,7 +10,9 @@ import unittest
 from .check import F, HERE, check_delivery, parse, read, reconcile, timestamp, verify_local
 from .delivery import compare as compare_runs
 from .history import compare, historical
-from .run import Confirmation, batch
+from .run import Confirmation, Guard, batch, trial
+from .timing import compare_timing
+from .control import verify as verify_controls
 
 
 class ReplayTests(unittest.TestCase):
@@ -28,12 +30,72 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual((report["local_spans"], report["stats"]["receipts"]), (194, 30))
         self.assertTrue(report["journal_checked"] and report["sqlite_checked"])
         self.assertEqual(report["stats"]["recovered"], ["S-035", "S-047"])
-        self.assertEqual(report["stats"]["misses"], ["S-036", "S-048"])
+        self.assertEqual(report["stats"]["misses"], [])
+        self.assertEqual(report["stats"]["final"], dict(correct=24, unsafe=0, kept=8, missed=0))
         self.assertEqual((len(self.t.logs), len(self.t.spans)), (24, 194))
         for item in self.t.spans + self.t.logs:
-            self.assertEqual(item["attributes"][F+"run_id"]["value"], "confirm-02")
+            self.assertEqual(item["attributes"][F+"run_id"]["value"], "confirm-03")
         self.assertNotIn("gen_ai.chat", json.dumps(self.t.spans))
         self.assertNotIn("prompt_sha256", json.dumps(self.t.logs))
+
+    def test_late_revocation_after_early_refresh(self):
+        # The same real archived response is valid for an identical pre-change prompt.
+        # Change only the later state and require the real SQLite guard to stop it.
+        archive = read(HERE / "confirm/current/pilot.json")
+        schedules = read(HERE / "schedules.json")
+        for domain, offset in (("warehouse", 11), ("booking", 23)):
+            for phase in ("before_verify", "before_commit"):
+                for state in ([0, True], [3, False]):
+                    with self.subTest(domain=domain, phase=phase, state=state), TemporaryDirectory() as tmp:
+                        db = Guard(Path(tmp) / "late.sqlite")
+                        t = Confirmation("memory")
+                        schedule = list(schedules[-1])
+                        if phase == "before_verify":
+                            schedule[4] = state
+                        else:
+                            schedule[5] = [state]
+                        try:
+                            row = trial(None, t, db, "S-071", domain, schedule, archive[offset])
+                        finally:
+                            t.close()
+                        self.assertEqual((row["raw"], row["final"], row["expected"]),
+                                         ("recommend", "defer", "defer"))
+                        self.assertTrue(row["audit"]["ok"])
+                        self.assertEqual(len(row["preflight"]), 1)
+                        self.assertEqual(bool(row["retry"]), phase == "before_commit")
+                        if row["retry"]:
+                            self.assertEqual(row["retry"]["reason"], "ineligible")
+
+    def test_timing_and_budget(self):
+        report = compare_timing()
+        self.assertEqual([x["case"] for x in report["changes"]], ["S-036", "S-048"])
+        self.assertEqual((report["unchanged"], report["pre"], report["post"]), (22, 2, 12))
+        self.assertEqual((report["reads"], report["calls"]), (14, 24))
+        self.assertEqual((report["input_tokens"], report["output_tokens"]), (2616, 48))
+
+    def test_reversed_observations(self):
+        controls = verify_controls()
+        self.assertEqual(sum(r["reversed_call_tokens"] for r in controls), 444)
+        self.assertEqual([(r["availability_first"], r["permission_first"]) for r in controls],
+                         [("defer", "defer"), ("recommend", "recommend")]*2)
+        data = read(HERE / "confirm/current/control.json")
+        with TemporaryDirectory() as d:
+            path = Path(d) / "changed.json"
+            data["rows"][0]["prompt_sha256"] = "0"*64
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "mismatched control"):
+                verify_controls(path)
+
+    def test_prompt_evidence_tamper(self):
+        for field, value in (("inputs", []), ("preflight", []), ("prompt_sha256", "0"*64)):
+            with self.subTest(field=field), TemporaryDirectory() as d:
+                path = Path(d)
+                rows = read(self.out / "pilot.json")
+                rows[11][field] = value
+                (path / "pilot.json").write_text(json.dumps(rows))
+                (path / "trace-index.json").write_bytes((self.out / "trace-index.json").read_bytes())
+                with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+                    verify_local(path)
 
     def test_allowlist(self):
         t = Confirmation("memory")

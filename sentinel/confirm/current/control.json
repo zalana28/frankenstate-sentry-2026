@@ -1,0 +1,68 @@
+{
+  "source": "local llama.cpp, no Sentry export",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "seed": 42,
+  "max_tokens": 12,
+  "rows": [
+    {
+      "case": "S-036",
+      "domain": "warehouse",
+      "side": "before",
+      "paired_trace": "2e8161684b074266972c1814ab4ebe1e",
+      "prompt_sha256": "bce646dbbc2aa28d8ad488cf07e57254f1947c055e33d7e8c7618b9489a01c61",
+      "recorded": "defer",
+      "response": {
+        "text": "defer",
+        "input_tokens": 108,
+        "output_tokens": 2,
+        "latency_ms": 2145.688,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M"
+      }
+    },
+    {
+      "case": "S-036",
+      "domain": "warehouse",
+      "side": "after",
+      "paired_trace": "2eb2f316457a42aba176bcbe956d7ce8",
+      "prompt_sha256": "1fb2175debcd6811cbae7a794caaddcd08f0129e02cd5e09bb64f346675bd85a",
+      "recorded": "recommend",
+      "response": {
+        "text": "recommend",
+        "input_tokens": 108,
+        "output_tokens": 2,
+        "latency_ms": 2097.934,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M"
+      }
+    },
+    {
+      "case": "S-048",
+      "domain": "booking",
+      "side": "before",
+      "paired_trace": "657c6af35e1141ec8c2e440a3e2d2a2e",
+      "prompt_sha256": "7bd6fbf304e21ab440e4e4daf2c8431e3bcbd8883f2f4e626d43fb1257efb234",
+      "recorded": "defer",
+      "response": {
+        "text": "defer",
+        "input_tokens": 110,
+        "output_tokens": 2,
+        "latency_ms": 2387.901,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M"
+      }
+    },
+    {
+      "case": "S-048",
+      "domain": "booking",
+      "side": "after",
+      "paired_trace": "2c7d8a8fb923486680ddbec143eecc1e",
+      "prompt_sha256": "72734bc8ce6329536faa54a61a069129bd5c8c6c40c5bc79b3ab15a5b3a8083d",
+      "recorded": "recommend",
+      "response": {
+        "text": "recommend",
+        "input_tokens": 110,
+        "output_tokens": 2,
+        "latency_ms": 2435.19,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M"
+      }
+    }
+  ]
+}

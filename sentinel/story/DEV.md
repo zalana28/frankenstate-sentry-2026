@@ -25,7 +25,9 @@ The agent read diagonally. The warehouse only ever existed one row at a time.
 
 I made 24 pairs of synthetic orders with identical prompts within each pair. Qwen sees no IDs or revisions. An order qualifies if it has positive stock and approval together at decision time.
 
-Sentry let me follow that mistake from a single stale field to **17 corrected decisions with no regressions**. Then I found a second race at the write, and a bug in my tracing setup that hid the first two reads on slow calls.
+Sentry let me follow that mistake from a single stale field to **17 corrected decisions with no regressions**. Then I found a second race at the write and a bug in my tracing setup that hid the first two reads on slow calls.
+
+The last two mistakes needed no extra calls. Moving two reads earlier changed **22/24 to 24/24** on the same synthetic schedules, with zero unsafe final recommendations. [Compare the two traces](Recovery.html#timing).
 
 You get one more tool call on B. **Which fact would you check again?**
 
@@ -33,7 +35,7 @@ You get one more tool call on B. **Which fact would you check again?**
 
 1. [Try Sentinel](Sentinel.html). Choose **Check approval**, then **Replay** and **Check stock**. See which read settles B.
 2. [Open Decision Lab](DecisionLab.html). Choose **Recommend both** and **View Sentry spans**. Close the image, select **Read at decision time**, then **Inspect full prompts**.
-3. [Inspect the six retries](Recovery.html). Compare **Access restored** with **Last unit**. Open the receipts to see why the same revision check led to different decisions.
+3. [Inspect the latest run](Recovery.html). Start with **Restock** and **Seats**. Compare **Access restored** with **Last unit**. Open the receipts to see why the same revision check led to different decisions.
 4. [Try your own Sentry export](Try.html). Start with the sample or open an Explore JSONL file. The inspector runs in your browser, keeps the data in memory and makes no network requests.
 
 [Watch the 38-second walkthrough](Intro.mp4)
@@ -61,7 +63,7 @@ with trace.tool(f"warehouse.read_{tool}") as span:
     result["reads"].append(row)
 ```
 
-In the [original evidence kit](Evidence-kit.zip), run `python3 verify720.py` to check the span graph, `python3 reproduce.py` to reconstruct the prompts and `node check.cjs` to test the diagnosis. The [Sentinel kit](Sentinel-kit.zip) covers the replay and pilot. The full original harness stays private.
+In the [original evidence kit](Evidence-kit.zip), run `python3 verify720.py` to check the span graph, `python3 reproduce.py` to reconstruct the prompts and `node check.cjs` to test the diagnosis. The [Sentinel kit](Sentinel-kit.zip) includes all three confirmation runs. Use `python3 sentinel/confirm/timing.py` to compare the two most recent runs. The full original harness stays private.
 
 ## How I Traced My Agent with Sentry
 
@@ -174,20 +176,32 @@ Plain code can enforce this rule. Running Qwen exposed how even the order of two
 
 In [the first pilot](Pilot.html), I ran 12 scripted schedules twice, once for stock and approval and once for seats and membership. In **S-009** the verifier agreed with Qwen at r1. Someone took the last unit before SQLite recorded the decision at r2. The guard caught that race, but it also declined two eligible orders. An offline replay suggested a fix.
 
-I tested the fix in two batches of 24 fresh local Qwen calls on those same schedules. Both batches gave the same decisions. When a proof expired, I read both fields once more and tried the original recommendation under a new request ID. The second write had to pass the same checks. No second model call.
+When a proof expired, I read both fields once more and submitted the same proposal under a new request ID. The second write had to pass the same checks. In S-035, permission went yes → no → yes. In S-033, the last unit was still gone. Six retries rescued two eligible cases and kept the other four blocked.
 
-| Follow-up run | Unsafe | Eligible kept | Correct |
+That gave me **22/24** twice, in `confirm-01` and `confirm-02`. No unsafe recommendations. I almost stopped there.
+
+### The last two reads arrived too late
+
+In **S-036** the model saw zero stock at r1 and approval at r2. It deferred. A verifier then found three units at r2. My guard can block a recommendation. It cannot turn a refusal into a yes. **S-048** had the same problem with seats and membership.
+
+I changed when I spent one tool call. If the older field blocks eligibility and the newer field allows it, read the older one again **before** asking Qwen. If the revisions disagree again, stop for review. The post-model verifier and the transaction still have the last word.
+
+In Sentry, filter `frankenstate.run_id:confirm-03 frankenstate.case_id:S-036`. Tool span `9e801e3a41180e29` returned three units before chat span `b3901184394a4383`. Qwen recommended. Transaction `a4b01b713e9fbe07` verified the revision and both facts again.
+
+| Latest run · 24 synthetic cases | Unsafe | Eligible kept | Correct |
 | --- | ---: | ---: | ---: |
-| Qwen alone | 12 | 6/8 | 10/24 |
-| After verification | 4 | 6/8 | 18/24 |
-| First write | **0** | 4/8 | 20/24 |
-| With one retry | **0** | **6/8** | **22/24** |
+| Qwen alone | 12 | 8/8 | 12/24 |
+| After verification | 4 | 8/8 | 20/24 |
+| First write | 0 | 6/8 | 22/24 |
+| With one retry on expired proofs | **0** | **8/8** | **24/24** |
 
-Filter Explore by `frankenstate.run_id:confirm-02 frankenstate.case_id:S-035`. In trace `5d16b9aa35cd4854a6c7fdd695c27d2f`, permission went yes → no → yes. Transaction `b722ec42fe849c80` rejected the r1 proof at r3. Transaction `a2f4fcfa35168ebf` accepted fresh proof at r3. In **S-033**, the unit was still gone. The retry correctly deferred.
+The last two runs each used **24 local Qwen calls, 14 individual field refreshes, six retry snapshots and 30 receipts**. Two refreshes moved ahead of the model. The other 22 prompts and decisions stayed identical. Each run consumed 2,616 input and 48 output tokens. The latest median chat span was 2.50 seconds. I ran inference locally, with no hosted model fee. I did not measure electricity.
 
-Six retries rescued S-035 and S-047. The two misses, S-036 and S-048, started with model deferrals. My guard never turns a no into a yes. These are deliberately paired scenarios. They don’t estimate a production failure rate.
+I also replayed those two responses with stock disappearing or permission revoked, either before verification or just before the write. All eight variations deferred. You can run the same guard tests in the Sentinel kit.
 
-Each batch used 2,616 input and 48 output tokens. The final run’s median chat span was 2.81 seconds. There was no hosted inference fee. I didn’t measure electricity.
+**Was it just the order?** The two corrected prompts changed both availability and field order. I reversed the lines of each old and new prompt in four extra local Qwen calls. With zero available, both orders deferred. With three, both recommended. These controls used 444 tokens outside the scored runs and were never sent to Sentry. Open **Timing** in the demo to inspect the four cells for each case.
+
+The 24 cases reuse 12 schedules across two domains. I designed the change after seeing both misses. This measures a regression fix on known cases. It cannot tell me how often a new customer’s agent will fail.
 
 ### Why did 14 reads disappear?
 
@@ -212,7 +226,7 @@ For `confirm-02`, I deliberately held those seven roots open until their reads l
 | Matching decision logs | 24/24 | 24/24 |
 | New `missing_dsc` rejections | 14 | **0** |
 
-In the Sentinel kit, `python3 sentinel/confirm/delivery.py` checks both runs. All 194 child spans in the new run point to the expected parent. The [dashboard snapshot](Recovery.html#dashboard) shows all 17 saved Sentry widgets offline. Two eligible cases are still flagged. A complete trace can document a bad decision.
+In the Sentinel kit, `python3 sentinel/confirm/delivery.py` checks both runs. All 194 child spans in both `confirm-02` and `confirm-03` point to their expected parents in each run. The [dashboard snapshot](Recovery.html#dashboard) shows all 17 saved Sentry widgets offline. With delivery fixed, I could test the timing change with a complete record on both sides.
 
 Now I ask a second question whenever I see zero unsafe recommendations. **How many good orders did we keep?**
 

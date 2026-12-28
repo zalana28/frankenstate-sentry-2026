@@ -11,10 +11,11 @@ from time import perf_counter
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from guard import Guard
-from pilot import agent, attributes, investigate, model, prompt_for, read
+from pilot import agent, attributes, investigate, model, prompt_for, read, select
+from preflight import prepare_prompt
 from telemetry import Telemetry, _Span, _check
 
-RUN_ID = "confirm-02"
+RUN_ID = "confirm-03"
 
 
 def cases_for_split():
@@ -33,7 +34,7 @@ class DecisionSpan(_Span):
             "frankenstate.expected": "verification", "frankenstate.retry_reason": "guard_reason",
             "frankenstate.retry_revision": "verified_revision",
             **{"frankenstate." + k: "changed" for k in
-               ("unsafe_proposal", "unsafe_first", "unsafe_final", "eligible_kept", "retried")},
+               ("unsafe_proposal", "unsafe_first", "unsafe_final", "eligible_kept", "retried", "preflight")},
         }
         if key not in alias:
             return super().set_attribute(key, value)
@@ -89,7 +90,19 @@ def trial(m, t, g, cid, domain, schedule, archived=None, *, waits=None):
             if not t.wait_for_early_reads(r.trace_id):
                 raise RuntimeError("Timed read envelope did not arrive before inference")
             waits[cid] = round((perf_counter() - began) * 1000, 3)
-        prompt = prompt_for(obs, domain)
+        # An outdated blocker could cause an irreversible model deferral.
+        # Reuse the verifier's field read before the prompt, at most once.
+        early = []
+        def reread(field):
+            with r.step("gen_ai.execute_tool", domain + ".preflight_" + field,
+                        attributes(read_field=field)) as tool:
+                fresh = select(g, cid, field)
+                annotate(tool, attributes(observed_revision=fresh["revision"], tool_value=fresh["value"]))
+                early.append(fresh)
+                return fresh
+
+        inputs = prepare_prompt(obs, reread)
+        prompt = prompt_for(inputs, domain)
         digest = sha256(prompt.encode()).hexdigest()
         if m is None:
             if t.mode != "memory" or digest != archived["prompt_sha256"]:
@@ -106,7 +119,7 @@ def trial(m, t, g, cid, domain, schedule, archived=None, *, waits=None):
                 s.set_attribute("frankenstate.proposal", raw)
         change(before)
         with r.step("frankenstate.verify", "investigate", attributes(phase="verify", proposal=raw)) as s:
-            result = investigate(r, g, cid, domain, obs, raw)
+            result = investigate(r, g, cid, domain, inputs, raw)
             facts = attributes(verification=result["proof"], risk=result["risk"],
                                reads=len(result["refreshed"]), verified_revision=result["head"])
             annotate(s, facts)
@@ -138,9 +151,10 @@ def trial(m, t, g, cid, domain, schedule, archived=None, *, waits=None):
         if retry:
             outcome.update(attributes(retry_action=final, retry_reason=retry["reason"],
                                       retry_revision=retry["verified_revision"]))
-        r.finish({**facts, **outcome})
+        r.finish({**facts, **outcome, **attributes(preflight=bool(early),
+                                                     reads=len(early) + len(result["refreshed"]))})
     return dict(run_id=RUN_ID, case=cid, scenario=scenario, domain=domain, trace=r.trace_id,
-                source=source, observations=obs, prompt_sha256=digest, raw=raw, first_action=first_action,
+                source=source, observations=obs, preflight=early, inputs=inputs, prompt_sha256=digest, raw=raw, first_action=first_action,
                 final=final, expected=expected, receipt=receipt, retry=retry, snapshot=snapshot,
                 audit=audit, elapsed_ms=round((perf_counter() - start) * 1000, 3),
                 model=ans, **result)
@@ -162,7 +176,7 @@ def batch(out, mode, *, exercise_split=False):
         model.LOCAL.mkdir(exist_ok=True)
         archive = None
     else:
-        archive = json.loads((HERE / "data/pilot.json").read_text())
+        archive = json.loads((HERE / "confirm/current/pilot.json").read_text())
     rows = []
     g = Guard(out / "pilot.sqlite")
     t = Confirmation(mode)

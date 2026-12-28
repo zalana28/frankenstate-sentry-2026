@@ -10,11 +10,13 @@ Extract the ZIP and open **`Preview.html`**. Use **`Recovery.html`** to follow a
 
 [Get the Python toolkit](sentinel/integration/Toolkit.zip?raw=1) · [How to add a guard](sentinel/integration/README.md) · [Inspect a trace locally](sentinel/adopt/README.md)
 
-**Latest measurement.** Sentry returned **218/218 spans and 24/24 decision logs** on a fresh run of the same 24 synthetic cases. The guard stopped all 12 unsafe proposals. One recheck on each of six expired proofs recovered two eligible cases. Six of eight eligible cases went through. S-036 and S-048 were still missed.
+**24/24 correct, zero unsafe final recommendations.** Moving two existing refreshes before inference let Qwen see three available units instead of a stale zero. The guard retained all eight eligible cases and stopped all 12 unsafe proposals. Sentry returned **218/218 spans and 24/24 logs**. Both runs used 24 calls and 14 field refreshes. This is a regression check on the same 12 synthetic schedules in two domains.
+
+Start with **Recovery → Timing**. Switch between S-036 and S-048 to compare the actual prompts’ observations, tool IDs and decisions. Run `python3 sentinel/confirm/timing.py` from the evidence kit for an independent comparison.
 
 [Open the private Sentry dashboard](https://zalana.sentry.io/dashboards/11264836/) · [Verify delivery offline](sentinel/confirm/README.md)
 
-Open **Recovery → Delivery** to compare the 14 reads missing from the earlier export with their fresh IDs. The dashboard snapshot contains 12 measurements and five tables. The recorded test uses controlled waits to exercise the SDK timer. Its timings do not estimate production throughput.
+Open **Recovery → Delivery** to compare the 14 reads missing from the earlier export with their fresh IDs. The dashboard snapshot contains 12 measurements and five tables. The earlier delivery test deliberately exercised the SDK timer. The latest trial has no deliberate waits. These timings do not estimate production throughput.
 
 ## Follow one order in Decision Lab
 

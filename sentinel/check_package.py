@@ -63,17 +63,20 @@ def check_archive(path,folder):
     run("sentinel/research.py","--check")
     run("sentinel/monitor.py")
     run("sentinel/confirm/evaluate.py")
-    run("sentinel/confirm/evaluate.py","--strict",expected=2)
+    run("sentinel/confirm/evaluate.py","--strict")
+    run("sentinel/confirm/evaluate.py","--folder","sentinel/confirm/verified","--strict",expected=2)
+    run("sentinel/confirm/timing.py")
+    run("sentinel/confirm/control.py")
     run("sentinel/confirm/history.py")
     run("sentinel/confirm/delivery.py")
-    for run_dir, expected in (("verified",0),("measured",2)):
+    for run_dir, expected in (("current",0),("verified",0),("measured",2)):
         data = "sentinel/confirm/" + run_dir
         run("sentinel/confirm/check.py","--out",data,"--spans",data+"/spans.jsonl",
             "--logs",data+"/logs.jsonl","--project","frankenstate","--require-complete",expected=expected)
     run("-m","unittest","sentinel.test_guard","sentinel.test_pilot","sentinel.test_research")
     run("prepare-dev.py","https://example.invalid/offline/",cwd=out)
     draft=(out/"DEV-linked-draft.md").read_text()
-    assert draft.count("https://example.invalid/offline/")==27 and draft.count("published: false")==1
+    assert draft.count("https://example.invalid/offline/")==28 and draft.count("published: false")==1
     assert "<!--PILOT-->" not in draft
     for file in ("DEV.md","Preview.html","Sentinel.html","Pilot.html","Recovery.html","Try.html"):
         src=(out/file).read_text()

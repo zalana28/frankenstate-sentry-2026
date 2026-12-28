@@ -21,7 +21,7 @@ def add(z,filename,content):
 def kit(out):
     paths=["experiment/agent.py","experiment/model.py","submission/evidence/sentry-720.jsonl",
            "submission/evidence/decisions.csv"]
-    paths+=["sentinel/"+k for k in ("pilot.py","guard.py","research.py","telemetry.py","monitor.py","audit_export.py",
+    paths+=["sentinel/"+k for k in ("pilot.py","guard.py","preflight.py","test_preflight.py","research.py","telemetry.py","monitor.py","audit_export.py",
                     "verify_pilot.py","schedules.json","pilot.sha256","test_guard.py","test_research.py",
                     "test_pilot.py","PLANS.md","GUARD.md","RESEARCH.md","TELEMETRY.md","test_telemetry.py")]
     paths+=["sentinel/data/"+k for k in ["pilot.json","research.json","logs.jsonl","trace-index.json",
@@ -29,7 +29,9 @@ def kit(out):
     paths+=["sentinel/confirm/"+k for k in ("__init__.py","run.py","evaluate.py","history.py","check.py",
                                           "README.md","test_confirm.py","measured/pilot.json","measured/logs.jsonl",
                                           "measured/trace-index.json","measured/spans.jsonl")]
-    paths+=["sentinel/confirm/delivery.py"]
+    paths+=["sentinel/confirm/delivery.py","sentinel/confirm/timing.py","sentinel/confirm/control.py"]
+    paths+=["sentinel/confirm/current/"+k for k in ("control.json","pilot.json","trace-index.json","logs.jsonl","spans.jsonl",
+                                                    "dashboard.json")]
     paths+=["sentinel/confirm/verified/"+k for k in ("pilot.json","trace-index.json","logs.jsonl","spans.jsonl",
                                                       "outcomes.json","dashboard.json")]
     with zipfile.ZipFile(out/"Sentinel-kit.zip","w") as z:
@@ -56,7 +58,7 @@ def assemble(out):
         _,t,*lines=cue.splitlines()
         text.append("**"+t[3:10]+"** "+" ".join(lines)+"\n")
     (out/"Intro.md").write_text("\n".join(text))
-    helper=(OLD/"prepare-dev.py").read_text().replace("!=18","!=27")
+    helper=(OLD/"prepare-dev.py").read_text().replace("!=18","!=28")
     (out/"prepare-dev.py").write_text(helper)
     kit(out)
     subprocess.run([sys.executable,"-B",str(HERE/"preview.py"),str(out)],check=True)
@@ -66,11 +68,11 @@ Draf privat. Belum diunggah ke DEV. Jangan unggah seluruh folder ini.
 1. Buka Preview.html untuk artikel dan video 38 detik.
 2. Di Sentinel.html pilih Check approval, Replay, lalu Check stock. Ubah Read budget.
 3. Buka DecisionLab.html untuk bukti asli 720 span dan perbandingan kedua prompt.
-4. Di Recovery.html bandingkan Access restored, Last unit dan Missed sale. Buka bukti per kasus.
+4. Di Recovery.html pilih Restock dan Seats. Buka Timing untuk membandingkan hasilnya. Buka bukti per kasus.
 5. Buka Try.html untuk mengecek JSONL lokal. Ekstrak Toolkit.zip dan muat replay.jsonl dari folder Toolkit.
 6. Sentinel-kit.zip berisi pemeriksa untuk kedua uji transaksi. Evidence-kit.zip untuk 720 span awal.
 
-Uji terbaru confirm-02 mencatat 22/24 benar. Seluruh 218 span, 30 transaksi dan 24 log cocok dengan Sentry. Di Recovery.html buka bagian "Why did 14 reads disappear?" untuk membandingkan 14 ID yang tidak ditemukan di ekspor lama dengan bukti uji baru. Halaman memuat hasil dari dashboard Sentry privat. Tautan dashboard akun tidak diperlukan untuk mencoba demo.
+Uji terbaru confirm-03 mencatat 24/24 benar dan nol rekomendasi berbahaya pada 24 kasus sintetis. Bandingkan S-036 dan S-048 di bagian Timing. Seluruh 218 span, 30 transaksi dan 24 log cocok dengan Sentry. Di Recovery.html buka bagian "Why did 14 reads disappear?" untuk membandingkan 14 ID yang tidak ditemukan di ekspor lama dengan bukti uji baru. Halaman memuat hasil dari dashboard Sentry privat. Tautan dashboard akun tidak diperlukan untuk mencoba demo.
 
 Publikasi menunggu persetujuan. DEV.md masih menggunakan tautan lokal. Tentukan aset dan ID trace sintetis yang boleh dibagikan. Setelah ada alamat HTTPS untuk aset tersebut, prepare-dev.py dapat membuat salinan draf bertautan lengkap secara lokal. Skrip tidak mengunggah atau menerbitkan apa pun.
 """)

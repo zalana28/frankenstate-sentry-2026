@@ -49,5 +49,5 @@ dest=out
 dest.mkdir(exist_ok=True)
 (dest/'Preview.html').write_text(src)
 refs=[s for s in re.findall(r'\]\((.*?)\)',raw)if not s.startswith('https://')]
-if len(set(refs))!=27 or not all((out/link.split("#")[0]).is_file() for link in refs):
+if len(set(refs))!=28 or not all((out/link.split("#")[0]).is_file() for link in refs):
     raise ValueError("Broken article link inventory")

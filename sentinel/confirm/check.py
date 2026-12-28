@@ -18,7 +18,7 @@ from pilot import prompt_for
 from research import require
 
 F = "frankenstate."
-RUNS = {"confirm-01", "confirm-02"}
+RUNS = {"confirm-01", "confirm-02", "confirm-03"}
 MODEL = "qwen2.5-1.5b-instruct"
 
 
@@ -86,7 +86,14 @@ def replay(row, i, schedule, archived, ledger, receipts, run_id):
     observations = [read_field(first)]
     move(between)
     observations.append(read_field("approved" if first == "stock" else "stock"))
-    digest = sha256(prompt_for(observations, domain).encode()).hexdigest()
+    # Recompute the policy from the scheduled data without importing preflight.
+    inputs, early = observations, []
+    if run_id == "confirm-03":
+        older, newer = observations
+        if older["revision"] < newer["revision"] and not older["value"] and newer["value"]:
+            early = [read_field(first)]
+            inputs = [newer, early[0]]
+    digest = sha256(prompt_for(inputs, domain).encode()).hexdigest()
     elapsed = row["elapsed_ms"]
     require(type(elapsed) in (float, int) and isfinite(elapsed) and elapsed > 0, "invalid wall time")
     if archived is None:
@@ -102,7 +109,7 @@ def replay(row, i, schedule, archived, ledger, receipts, run_id):
         raw = action(archived["model"]["text"])
     move(before)
     head = rev
-    known = {o["tool"]: o["value"] for o in observations if o["revision"] == head}
+    known = {o["tool"]: o["value"] for o in inputs if o["revision"] == head}
 
     def decision():
         if known.get("stock") == 0 or known.get("approved") is False:
@@ -133,6 +140,8 @@ def replay(row, i, schedule, archived, ledger, receipts, run_id):
                     retry=retry, first_action=receipt["action"], final=(retry or receipt)["action"],
                     expected="recommend" if state[0] and state[1] else "defer",
                     audit=dict(receipts=len(receipts), events=len(ledger), errors=[], ok=True))
+    if run_id == "confirm-03":
+        expected.update(preflight=early, inputs=inputs)
     same({k: row[k] for k in expected}, expected, "schedule or receipt mismatch " + cid)
 
 
@@ -163,6 +172,8 @@ def tree(row, nodes):
                    expected=row["expected"], scenario=row["scenario"], retried=retry is not None,
                    changed=row["raw"] != row["final"], receipt_ok=True, guard_reason=first["reason"],
                    commit_revision=first["commit_revision"])
+    if row["run_id"] == "confirm-03":
+        outcome.update(preflight=bool(row["preflight"]), reads=len(row["preflight"])+len(row["refreshed"]))
     if retry:
         outcome.update(retry_action=retry["action"], retry_revision=retry["verified_revision"],
                        retry_reason=retry["reason"])
@@ -188,6 +199,9 @@ def tree(row, nodes):
         for obs in row[key]:
             tool(prefix + obs["tool"], parent, read_field=obs["tool"],
                  observed_revision=obs["revision"], tool_value=obs["value"])
+    for obs in row.get("preflight", []):
+        tool("preflight_" + obs["tool"], root, read_field=obs["tool"],
+             observed_revision=obs["revision"], tool_value=obs["value"])
     if retry:
         tool("retry_snapshot", root, observed_revision=row["snapshot"]["revision"])
     for name, receipt in [("record", first), ("retry", retry)]:
@@ -221,9 +235,14 @@ def check_delivery(index, local):
         is_root = any(local[sid]["parent_span"] is None for sid in ids)
         require(e["contains_root"] is is_root, "envelope root mismatch")
         if not is_root:
-            require(len(ids) == 2 and all(local[sid]["op"] == "gen_ai.execute_tool" and
-                    ".read_" in local[sid]["name"] for sid in ids), "unexpected early batch")
-            split.add(local[ids[0]]["case"])
+            steps = [local[sid] for sid in ids]
+            reads = [s for s in steps if ".read_" in s["name"]]
+            pre = [s for s in steps if ".preflight_" in s["name"]]
+            limit = int(index["run_id"] == "confirm-03")
+            require(len(reads) in (0, 2) and len(pre) <= limit and len(reads)+len(pre) == len(steps)
+                    and all(s["op"] == "gen_ai.execute_tool" for s in steps), "unexpected early batch")
+            if reads:
+                split.add(reads[0]["case"])
     require(sent == set(local), "envelope coverage")
     for cid, ms in index["split_wait_ms"].items():
         require(cid in split and type(ms) in (int,float) and isfinite(ms) and ms >= 0, "invalid timer observation")
@@ -244,7 +263,8 @@ def verify_local(out):
         require(summary["status"] == "memory_serialized" and not index["http"], "memory mode mismatch")
     else:
         require(summary["status"] in {"sdk_flush_unconfirmed", "sdk_flush_failed"}, "bad SDK status")
-    archive = read(HERE / "data/pilot.json") if memory else None
+    source = "confirm/current/pilot.json" if index["run_id"] == "confirm-03" else "data/pilot.json"
+    archive = read(HERE / source) if memory else None
     traces = [r["trace"] for r in rows]
     require(len(schedules) == 12 and len(set(traces)) == len(rows) == summary["traces"] == summary["logs"] == 24,
             "incomplete batch")
@@ -279,7 +299,7 @@ def verify_local(out):
     report = dict(run_id=index["run_id"], mode=summary["mode"], stats=stats, sdk_status=summary["status"],
                   journal_checked=journal.exists(), sqlite_checked=db.exists(), local_spans=len(local),
                   started_at=index["started_at"], ended_at=index["ended_at"], remote=None)
-    if index["run_id"] == "confirm-02":
+    if index["run_id"] in {"confirm-02", "confirm-03"}:
         report["delivery"] = check_delivery(index, local)
     return report, local, roots
 
@@ -311,7 +331,7 @@ def reconcile(report, local, roots, spans, logs, project=None):
         require(type(slug) is str and slug and (not project or slug == project), "wrong project")
         project_names.add(slug)
         attrs = ref["attributes"]
-        if report.get("run_id") == "confirm-02":
+        if report.get("run_id") in {"confirm-02", "confirm-03"}:
             required = {k for k in attrs if k.startswith((F, "gen_ai.usage."))}
             require(required <= s.keys(), "incomplete measured attributes " + sid)
         for key in (F+"case_id", F+"proposal", F+"final", F+"guard_reason",

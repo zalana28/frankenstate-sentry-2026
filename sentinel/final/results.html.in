@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><title>One fresh check · FRANKENSTATE</title>
+<meta name="referrer" content="no-referrer"><title>When to reread · FRANKENSTATE</title>
 <style>@@FONT@@
 :root{font:500 17px/1.46 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#f8f6ee;color:#102d2b;--accent:#075c49;--line:#bdc9be;--mint:#a1e9bd;--amber:#ffce7e}
 *{box-sizing:border-box}
@@ -73,13 +73,26 @@ tr.best td{font-weight:680;color:var(--accent)}
 .shortcuts button small{font-size:12px}
 #filter{margin-top:15px}
 #cost{padding-bottom:4px}
-#delivery,#dashboard{scroll-margin:24px}
+#timing,#delivery,#dashboard{scroll-margin:24px}
+#timing .choice{margin-top:16px}
+#pairedDecisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:16px 0}
+#pairedDecisions article{padding:18px 0;border-top:3px solid #aa531c}
+#pairedDecisions article+article{border-color:var(--accent)}
+#pairedDecisions h3{margin:5px 0 10px}
+#pairedDecisions ol{margin:10px 0;padding-inline-start:24px}
+#pairedDecisions li{padding:4px 0}
+#pairedDecisions code{display:block;user-select:all;font-size:13px}
+#matrix small{display:block;color:#425a51}
+#control .note{margin-bottom:18px}
+#timing .note{margin-top:12px}
+@media(max-width:680px){#pairedDecisions{grid-template-columns:1fr;gap:0}
+#pairedDecisions article{padding:12px 0}#pairedDecisions code{font-size:12px}}
 .resultsRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:24px 0}
 .resultsRow div{padding:20px 8px 20px 0}
 .resultsRow strong{display:block;font-size:clamp(24px,3.3vw,44px);letter-spacing:-.04em;color:#075c49}
 .resultsRow span{display:block;font-size:15px}
 #pairedReads{padding:18px 0}
-.readPair{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;padding:14px 0;border-block-end:1px solid var(--line)}
+.readPair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:center;padding:14px 0;border-block-end:1px solid var(--line)}
 .readPair span{display:block;font-size:14px}
 .readPair small{display:block;font-weight:660;color:var(--accent)}
 #blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
@@ -102,25 +115,39 @@ tr.best td{font-weight:680;color:var(--accent)}
  #queries td{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:none;padding:4px 0;font-size:16px}
  #queries td::before{content:attr(data-label);text-align:left;font-weight:650}
  #pairedReads .readPair div{min-width:0}
+ #pairedReads .latestRead{grid-column:1/-1}
  #pairedReads code{font-size:clamp(11px,3.3vw,14px)}
 }
 </style></head><body>
 <header><a href="Preview.html" class="brand"><svg viewBox="0 0 36 32" width="30" height="28" stroke-width="4" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
-<nav aria-label="Evidence"><a href="#delivery">Delivery</a><a href="#dashboard">Dashboard</a><a href="#cost">Tokens</a><a href="Try.html">Inspector</a><a href="Sentinel.html">Replay</a></nav></header>
+<nav aria-label="Evidence"><a href="#timing">Timing</a><a href="#delivery">Delivery</a><a href="#dashboard">Dashboard</a><a href="#cost">Tokens</a><a href="Try.html">Inspector</a></nav></header>
 <main>
 <section><div class="label">Sentry Explore · 218/218 spans matched · 24 local Qwen calls</div>
-<h1>When is a retry worth it?</h1>
-<p class="intro">Six recommendations expired before the write. A single fresh check recovered two, without asking the model again. Try the last unit to see when the same check still says no.</p>
-<div class="choice"><button data-id="S-035">Access restored</button><button data-id="S-033">Last unit</button><button data-id="S-048">Missed sale</button><select id="cases" aria-label="Recorded case"></select></div>
+<h1>When should the agent read again?</h1>
+<p class="intro">Moving two reads earlier took the final score from 22/24 to 24/24 on these synthetic cases. All eight eligible cases received a recommendation. The guard blocked every unsafe proposal.</p>
+<div class="choice"><button data-id="S-036">Restock</button><button data-id="S-048">Seats</button><button data-id="S-035">Access restored</button><button data-id="S-033">Last unit</button><select id="cases" aria-label="Recorded case"></select></div>
 <div id="decision" aria-live="polite" aria-atomic="true"></div>
 <a id="diagnose" href="Try.html">Diagnose this trace →</a>
 <details id="proof"><summary>Inspect the Sentry spans and local receipts</summary><div id="proofData"><div class="row"><strong>Trace ID</strong><code id="trace"></code></div><p class="note">Sentry IDs and attributes grouped by parent. Siblings follow local SDK completion order.</p><div id="evidence"></div><details><summary>Read the exported JSON and SQLite results</summary><pre tabindex="0" id="raw"></pre></details></div></details>
 </section>
-<section><div class="label">Same 24 proposals at each step</div>
-<h2>Zero unsafe decisions can still cost sales.</h2><p>Eight cases were eligible at write time. The first transaction kept four. A second transaction on stale proofs kept six. Two early deferrals remained out of reach.</p>
+<section id="timing"><div class="label">Two measured runs · Same number of reads</div>
+<h2>The right read came too late.</h2>
+<p class="intro">The first tool saw zero at revision 1. The second saw permission at revision 2. A fresh read found three available. Compare what Qwen saw before and after the change.</p>
+<div class="choice" id="pickTiming"><button data-timing="S-036">S-036 · Warehouse</button><button data-timing="S-048">S-048 · Booking</button></div>
+<div id="pairedDecisions" aria-live="polite"></div>
+<a id="timingLink" class="cta" href="Try.html">Open the trace →</a>
+<p class="note">Each run used one model call per case, 14 field refreshes and 30 transactions. Two refreshes moved ahead of inference. The other 22 prompts and decisions stayed identical.</p>
+<details id="control"><summary>Did the order of the two facts change the answer?</summary>
+<p id="controlCaption"></p>
+<table aria-describedby="controlCaption"><thead><tr><th>Available</th><th>Quantity first</th><th>Permission first</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note">The Sentry runs supplied two cells per case. Four extra local Qwen calls supplied the opposite orders, using 444 tokens in total. They did not go to Sentry or enter the score. These two cases do not establish order independence elsewhere.</p>
+</details>
+</section>
+<section><div class="label">Latest run · Same 24 proposals at each step</div>
+<h2>What stopped the unsafe proposals?</h2><p>The verifier caught eight. The transaction caught four more when their proofs expired. Six retries recovered two eligible orders and kept the other four blocked.</p>
 <table><thead><tr><th>Stage</th><th>Unsafe</th><th>Kept</th><th>Missed</th><th>Correct</th></tr></thead><tbody id="scores"></tbody></table>
-<p class="note">The read count excludes version lookups and transaction checks. The verifier refreshed 14 individual fields, then six expired proofs each required a fresh two-field snapshot. The retry wrote six extra receipts. It never retried a second time or upgraded a model deferral.</p></section>
-<section id="delivery"><div class="label">Sentry ingestion · before and after</div>
+<p class="note">The read count excludes version lookups and transaction checks. The agent refreshed two fields before inference and 12 during verification. Each of six expired proofs required a fresh two-field snapshot. The retry wrote six extra receipts. It never retried a second time or upgraded a model deferral.</p></section>
+<section id="delivery"><div class="label">Sentry ingestion · confirm-01 and confirm-02</div>
 <h2>Why did 14 reads disappear?</h2>
 <p class="intro">The SDK sent two reads before each slow model call finished. The worker had no sampling context for those early batches. Sentry reported <code>missing_dsc</code>. I initialized the context inside the active root and ran the same 24 cases again.</p>
 <div class="resultsRow">
@@ -129,25 +156,25 @@ tr.best td{font-weight:680;color:var(--accent)}
 <div><span>Rejected for missing context</span><strong id="rejectChange"></strong></div>
 </div>
 <p id="coverage"></p>
-<p class="note">Each run used fresh IDs. The first run still lacks 14 reads. The project counters give the rejection reason in aggregate. The IDs below pair each missing local read with its new Sentry evidence by case, tool, value and revision.</p>
+<p class="note">Each run used fresh IDs. The first run still lacks 14 reads. The project counters give the rejection reason in aggregate. Each pair shows the absent ID and the first successful retest. The latest trace has a third, distinct ID.</p>
 <label for="checkPair">Compare one of the seven tests</label> <select id="checkPair"></select>
 <div id="pairedReads" aria-live="polite"></div>
 <button class="cta" id="openPair">Inspect this trace ↑</button>
 <details><summary>How I tested the fix</summary>
 <p>Both runs used Sentry Python SDK 3.1.0. I called <code>sentry_sdk.get_baggage()</code> immediately after entering the agent span. The returned header is discarded. This creates the sampling context while the scoped client is active.</p>
-<p>In the new run, I held the seven affected roots open until the SDK sent their initial pair. Three other pairs also left early. All 34 span batches carried matching context. Each deliberate pause preceded the model span. Agent wall time includes the pause.</p>
+<p>In confirm-02, I held the seven affected roots open until the SDK sent their initial pair. Three other pairs also left early. All 34 span batches carried matching context. Each deliberate pause preceded the model span. Agent wall time includes the pause.</p>
 <p>The independent checker matched each of the 194 child spans to its actual parent. Only a matching Sentry ID counts as received. Run <code>python3 sentinel/confirm/delivery.py</code> in the evidence kit.</p>
 </details>
 </section>
 <section id="dashboard"><div class="label">Offline snapshot · Sentry dashboard</div><h2>Decision reliability</h2>
-<p>These 17 results came from the saved Sentry dashboard. The primary metrics cover the new run. Two tables compare both runs.</p>
+<p>The 17 saved widgets show the latest run, confirm-03. The two delivery tables compare all three runs.</p>
 <div id="blocks"></div><div id="queries"></div>
-<p class="note">Captured on 28 December 2026 at 04:50 UTC. The median here is measured by the chat spans. The local model timer below covers the inference request.</p>
+<p class="note">Captured on 28 December 2026 at 05:07 UTC. The median here is measured by the chat spans. The local model timer below covers the inference request.</p>
 <h3>Explore the 24 traces</h3>
-<label for="filter">Inspect</label> <select id="filter"><option value="all">All decisions</option><option value="split">Seven forced early sends</option><option value="stale">Expired proofs</option><option value="missed">Eligible misses</option><option value="recovered">Recovered recommendations</option></select>
+<label for="filter">Inspect</label> <select id="filter"><option value="all">All decisions</option><option value="split">Earlier delivery tests</option><option value="stale">Expired proofs</option><option value="refreshed early">Refreshed before inference</option><option value="recovered">Recovered recommendations</option></select>
 <div class="shortcuts" id="links"></div><p class="note" id="filterStatus" role="status"></p>
 <p class="note">All orders and reservations are synthetic. A changed decision triggers a warning log. A separate audit checks the receipt.</p>
-<details><summary>Reproduce the Sentry query</summary><p>In Explore, use 28 December 2026, 04:04–04:49 UTC. Filter <code>frankenstate.run_id:confirm-02 span.op:gen_ai.invoke_agent</code>. Group by <code>frankenstate.proposal</code> for 18 recommendations and 6 deferrals. Add <code>frankenstate.expected:defer frankenstate.final:recommend</code> to look for unsafe outcomes. Check for 24 roots before interpreting a zero.</p><p>The dashboard download is a portable copy of the saved query configuration. Choose the right project and adjust its time range and run ID for your data. The demo never contacts Sentry.</p></details>
+<details><summary>Reproduce the Sentry query</summary><p>In Explore, use 28 December 2026, 04:04–05:06 UTC. Filter <code>frankenstate.run_id:confirm-03 span.op:gen_ai.invoke_agent</code>. Group by <code>frankenstate.proposal</code> for 20 recommendations and 4 deferrals. Add <code>frankenstate.expected:defer frankenstate.final:recommend</code> to look for unsafe outcomes. Check for 24 roots before interpreting a zero.</p><p>The dashboard download is a portable copy of the saved query configuration. Choose the right project and adjust its time range and run ID for your data. The demo never contacts Sentry.</p></details>
 </section>
 <section id="cost"><div class="label">Original 48 orders · model spans paired by case</div>
 <h2>Where did the warning tokens go?</h2>
@@ -160,7 +187,7 @@ tr.best td{font-weight:680;color:var(--accent)}
 <section><h2>Try the guard on your own machine.</h2><p>Run <code>python3 demo.py</code> inside the extracted Toolkit folder. Then load <code>replay.jsonl</code> in the inspector to see both outcomes. No model download, account or network needed.</p>
 <div class="choice"><a class="cta" href="Try.html">Open the inspector</a><a href="Toolkit.zip" download>Get the Python toolkit ↓</a></div></section>
 </main>
-<footer><a href="Preview.html">Read the story</a><a href="Sentry-dashboard.json" download>Dashboard template ↓</a><a href="Sentinel-kit.zip" download>Evidence kit ↓</a></footer>
+<footer><a href="Sentinel.html">Replay</a><a href="Preview.html">Read the story</a><a href="Sentry-dashboard.json" download>Dashboard template ↓</a><a href="Sentinel-kit.zip" download>Evidence kit ↓</a></footer>
 <script>
 "use strict";
 const d=@@DATA@@,m=d.summary,rows=d.cases,$=id=>document.getElementById(id);
@@ -168,14 +195,21 @@ const nice=s=>s[0].toUpperCase()+s.slice(1).replaceAll("_"," "),lookup=id=>rows.
 for(const r of rows)$("cases").add(new Option(r.case+" · "+nice(r.scenario),r.case));
 function paint(r){
  $("cases").value=r.case;
+ if(r.reason==="refreshed early")showTiming(r.case);
  document.querySelectorAll("[data-id]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===r.case)));
  const expired=!!r.retry;
- const why={"recovered":"Permission went from yes to no and back to yes. The last values looked familiar, but a new revision required a new proof.",
+ const why={"refreshed early":"The stale zero was checked before the model saw it. With both observations at r2, Qwen recommended on its first call. The write independently checked eligibility.",
+ "recovered":"Permission went from yes to no and back to yes. The last values looked familiar, but a new revision required a new proof.",
  "still blocked":r.receipt.stock===0?"The last unit was gone. Checking again confirmed the block.":"Permission was revoked before the write. The second check confirmed the block.",
  "missed":"Availability returned after the first read. Qwen had already deferred. The guard can block a yes, but cannot promote a no.",
  "vetoed":"The verifier could not justify a recommendation from the current facts. It stopped the proposal before the write.",
  "unchanged":"The model’s decision agreed with the rule at the write."}[r.reason];
  const cells=[["Qwen",nice(r.raw),"Verification at r"+r.head+" produced "+r.first+"."],["First write · r"+r.commit,nice(r.first),expired?"Proof from r"+r.head+" expired.":nice(r.receipt.reason)+"."],["One fresh check",expired?nice(r.final):"Skipped",expired?"New proof at r"+r.retry.verified_revision+" · "+nice(r.retry.reason)+".":"Only stale recommendations qualify."]];
+ if(r.reason==="refreshed early"){
+   const field=r.domain==="warehouse"?"Stock":"Seats";
+   cells.splice(0,3,["Before Qwen",field+" 0 → 3","The first read was at r1. Its replacement matched the positive read at r2."],
+    ["One model call",nice(r.raw),"Both inputs came from r2."],["Guarded write · r"+r.commit,nice(r.final),"Eligibility verified in SQLite. No retry."]);
+ }
  if(expired)cells[0][2]="The verifier agreed at r"+r.head+".";
  $("decision").innerHTML='<div class="row"><b>'+r.case+" · "+nice(r.domain)+'</b><span class="label">'+nice(r.reason)+'</span></div><ol>'+cells.map(([a,b,c])=>'<li><small>'+a+'</small><h3>'+b+'</h3><p>'+c+'</p></li>').join("")+'</ol><p>'+why+'</p><div class="row status"><span>Eligible at write · '+(r.expected==="recommend"?"Yes":"No")+'</span><strong class="'+(r.missing.length?"warning":"")+'">'+r.spans.length+'/'+(r.spans.length+r.missing.length)+' spans matched'+(r.missing.length?" · initial reads local only":"")+'</strong></div>';
  $("diagnose").href="Try.html#"+r.case;
@@ -195,7 +229,7 @@ function paint(r){
  if(r.log)line("Decision log · "+r.log.severity,r.log.id,"Sentry");
  $("raw").textContent=JSON.stringify({sentry_spans:r.spans,sentry_log:r.log,local_first:r.receipt,local_retry:r.retry},null,2);
 }
-function choose(id){const r=lookup(id)||lookup("S-035");paint(r);history.replaceState(null,"","#"+r.case)}
+function choose(id){const r=lookup(id)||lookup("S-036");paint(r);history.replaceState(null,"","#"+r.case)}
 $("cases").onchange=e=>choose(e.target.value);
 document.querySelectorAll(".choice button[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id));
 $("scores").innerHTML=[["raw","Model"],["veto","Verifier"],["first","First write"],["final","With retry"]].map(([k,t])=>'<tr class="'+(k==="final"?"best":"")+'"><td>'+t+'</td><td>'+m[k].unsafe+'</td><td>'+m[k].kept+'/8</td><td>'+m[k].missed+'</td><td>'+m[k].correct+'/24</td></tr>').join("");
@@ -214,6 +248,38 @@ function el(tag,parent,content,css){
  const x=document.createElement(tag); if(content!==undefined)x.textContent=content;
  if(css)x.className=css;parent.append(x);return x;
 }
+function showTiming(id){
+ const c=d.timing.changes.find(x=>x.case===id)||d.timing.changes[0];
+ const seats=c.domain==="booking", item=seats?"seats":"stock", ok=seats?"membership":"approval";
+ const label=x=> (x.tool==="stock"?item:ok)+" "+x.value+" at r"+x.revision;
+ $("pairedDecisions").replaceChildren();
+ for(const btn of document.querySelectorAll("[data-timing]"))btn.setAttribute("aria-pressed",String(btn.dataset.timing===c.case));
+ for(const key of ["before","after"]){
+   const x=c[key],early=key==="after",box=el("article",$("pairedDecisions"));
+   el("span",box,early?"confirm-03 · Before Qwen":"confirm-02 · After Qwen","label");
+   el("h3",box,nice(x.final));
+   const list=el("ol",box);
+   const refresh="Refresh "+item+" at r2 → 3";
+   const prompt="Qwen sees "+x.inputs.map(label).join(" and ")+".";
+   for(const line of early?[refresh,prompt]:[prompt,refresh])el("li",list,line);
+   el("li",list,early?"The guard verifies and records the proposal.":"The guard preserves the model’s deferral.");
+   el("code",box,"Trace "+x.trace);el("code",box,"Read "+x.read);el("code",box,"Chat "+x.chat);
+ }
+ $("controlCaption").textContent=c.case+" · "+nice(c.domain)+". At zero "+item+", both orders deferred. At three, both recommended.";
+ $("matrix").replaceChildren();
+ for(const row of d.controls.filter(r=>r.case===c.case)){
+   const tr=el("tr",$("matrix")),before=row.side==="before";
+   el("td",tr,before?"0":"3");
+   for(const key of ["availability_first","permission_first"]){
+     const cell=el("td",tr,nice(row[key]));
+     el("small",cell,(before===(key==="availability_first"))?"Sentry":"Local");
+   }
+ }
+ $("timingLink").href="Try.html#"+c.case;
+ $("timingLink").textContent="Inspect "+c.case+" in confirm-03 →";
+}
+for(const btn of document.querySelectorAll("[data-timing]"))btn.onclick=()=>showTiming(btn.dataset.timing);
+showTiming(location.hash.slice(1));
 for(const id of comp.tested)$("checkPair").add(new Option(id+" · "+nice(lookup(id).scenario),id));
 function renderPair(){
  const id=$("checkPair").value;
@@ -221,11 +287,13 @@ function renderPair(){
  for(const read of comp.paired.filter(x=>x.case===id)){
   const pair=el("div",$("pairedReads"),undefined,"readPair");
   el("b",pair,nice(read.field)+" · "+String(read.value)+" at r"+read.revision);
-  for(const [caption,value] of [["Old ID · absent",read.old],["New ID · indexed",read.new]]){
+  for(const [caption,value] of [["01 · absent",read.old],["02 · indexed",read.new]]){
    const cell=el("div",pair);el("small",cell,caption);el("code",cell,value);
   }
+  const cur=lookup(id).spans.find(s=>s["span.description"].endsWith(".read_"+read.field));
+  const latest=el("div",pair,undefined,"latestRead");el("small",latest,"03 · latest");el("code",latest,cur.id);
  }
- $("openPair").textContent="Inspect "+id+" in the new run ↑";
+ $("openPair").textContent="Inspect "+id+" in confirm-03 ↑";
 }
 $("checkPair").onchange=renderPair;renderPair();
 $("openPair").onclick=()=>{
@@ -261,7 +329,7 @@ function filter(){
  $("filterStatus").textContent=selected.length+" of 24 cases. Select a case number for its receipts and span IDs.";
 }
 $("filter").onchange=filter;
-paint(lookup(location.hash.slice(1))||lookup("S-035"));filter();
+paint(lookup(location.hash.slice(1))||lookup("S-036"));filter();
 const u=d.usage,unch=u.unchanged.input_tokens.delta,changed=u.changed.input_tokens.delta,total=unch+changed;
 $("tokens").textContent="The warning added "+fmt(total)+" input tokens. "+(100*unch/total).toFixed(1)+"% went to the "+u.unchanged.cases+" orders whose decisions stayed the same.";
 $("sameBar").style.flex=unch;$("changeBar").style.flex=changed;

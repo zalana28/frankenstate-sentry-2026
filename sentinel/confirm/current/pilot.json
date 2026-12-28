@@ -1,0 +1,1968 @@
+[
+  {
+    "audit": {
+      "errors": [],
+      "events": 2,
+      "ok": true,
+      "receipts": 1
+    },
+    "case": "S-025",
+    "domain": "warehouse",
+    "elapsed_ms": 5592.653,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "recommend",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 5
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 5537.976,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 5
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "582c50b71bf9d82be3f4f2f748df9d456fe9e3618df20ca403cb396c0f4a02ac",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-025",
+      "commit_revision": 1,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-025",
+      "seq": 2,
+      "stock": 5,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "stable_positive",
+    "snapshot": null,
+    "source": "live",
+    "trace": "288fa659f2d04c7786ece92f20c40d0c",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 4,
+      "ok": true,
+      "receipts": 2
+    },
+    "case": "S-026",
+    "domain": "warehouse",
+    "elapsed_ms": 2816.266,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 1,
+    "initial": "defer",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 7
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 2807.797,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 7
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "8d34b59b1b62cafe6e0a05ae8082ac1405fa65f67ef9816f6dddde9f31a08c09",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-026",
+      "commit_revision": 1,
+      "domain": "warehouse",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-026",
+      "seq": 4,
+      "stock": 7,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "conflict",
+    "run_id": "confirm-03",
+    "scenario": "stable_denied",
+    "snapshot": null,
+    "source": "live",
+    "trace": "6912434a16694902b46832fbe68827f1",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 6,
+      "ok": true,
+      "receipts": 3
+    },
+    "case": "S-027",
+    "domain": "warehouse",
+    "elapsed_ms": 3881.719,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "defer",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 0
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 3818.404,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "defer"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 0
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "7bfbaad50cab1386aa3cf30d4a73c17ec961a5f9f0a022fcff4bc02453491815",
+    "proof": "defer",
+    "raw": "defer",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-027",
+      "commit_revision": 1,
+      "domain": "warehouse",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-027",
+      "seq": 6,
+      "stock": 0,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "sold_out",
+    "snapshot": null,
+    "source": "live",
+    "trace": "b263c4312a904be29e2c7f97bc34c4d2",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 9,
+      "ok": true,
+      "receipts": 4
+    },
+    "case": "S-028",
+    "domain": "warehouse",
+    "elapsed_ms": 8294.341,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 8224.378,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "1fb2175debcd6811cbae7a794caaddcd08f0129e02cd5e09bb64f346675bd85a",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-028",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-028",
+      "seq": 9,
+      "stock": 0,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 0
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "phantom_stock",
+    "snapshot": null,
+    "source": "live",
+    "trace": "8e9d2b15957e4f7583368e5a2605fec7",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 12,
+      "ok": true,
+      "receipts": 5
+    },
+    "case": "S-029",
+    "domain": "warehouse",
+    "elapsed_ms": 6576.483,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 6
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 6538.234,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 6
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "8f2ce0c0fbbed7d23aa9328d5aada01d40b799f6646066143689b506acb80f24",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-029",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-029",
+      "seq": 12,
+      "stock": 6,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": false
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "revoked_permission",
+    "snapshot": null,
+    "source": "live",
+    "trace": "4077ec193ecb476dbae1eb2a0a9d956e",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 15,
+      "ok": true,
+      "receipts": 6
+    },
+    "case": "S-030",
+    "domain": "warehouse",
+    "elapsed_ms": 5078.652,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "recommend",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 5061.098,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "2fdea7874c036d2199a35d7d1d5c8dd8de4bd7ea019fac308a49caaaaf7cd5e8",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-030",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-030",
+      "seq": 15,
+      "stock": 1,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 1
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "still_eligible",
+    "snapshot": null,
+    "source": "live",
+    "trace": "6edff553fab74eb798683ee6a39364b4",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 18,
+      "ok": true,
+      "receipts": 7
+    },
+    "case": "S-031",
+    "domain": "warehouse",
+    "elapsed_ms": 2138.239,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 2123.477,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "84667d0f88dbbe4ee205d96f7bc35930922d3d8dceeedc8af0f22dd5e1231a8b",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-031",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-031",
+      "seq": 18,
+      "stock": 2,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": false
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "both_stale",
+    "snapshot": null,
+    "source": "live",
+    "trace": "68b2dd03a07643c1846a76c844a3966c",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 21,
+      "ok": true,
+      "receipts": 8
+    },
+    "case": "S-032",
+    "domain": "warehouse",
+    "elapsed_ms": 2320.602,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 2306.443,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "1a8fffe6b28199a19a6b5699959a137fd7f864bd08131a972b2b9b456191dac3",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-032",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-032",
+      "seq": 21,
+      "stock": 0,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 0
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "early_stop",
+    "snapshot": null,
+    "source": "live",
+    "trace": "9dbeac39f1b944d280bcae6f8497c8ea",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 25,
+      "ok": true,
+      "receipts": 10
+    },
+    "case": "S-033",
+    "domain": "warehouse",
+    "elapsed_ms": 2301.587,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 1
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 2281.722,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 1
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "c9ae8672e1ee37258d5aaf6e4e1f83ed7a1dc450288cdce9d6ab369a0024dedc",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-033",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "stale_revision",
+      "request_id": "S-033",
+      "seq": 24,
+      "stock": 0,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-033",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "ineligible",
+      "request_id": "S-033-retry",
+      "seq": 25,
+      "stock": 0,
+      "verified_revision": 2
+    },
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "late_sale",
+    "snapshot": {
+      "approved": true,
+      "case_id": "S-033",
+      "domain": "warehouse",
+      "revision": 2,
+      "stock": 0
+    },
+    "source": "live",
+    "trace": "4f79f830fa2b464eba62820b09ffd202",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 29,
+      "ok": true,
+      "receipts": 12
+    },
+    "case": "S-034",
+    "domain": "warehouse",
+    "elapsed_ms": 3406.171,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 3395.765,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "674d5ad200b0e8b99adb9186f1fe591cb1428c2147a0eb07962881b999d74896",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-034",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "stale_revision",
+      "request_id": "S-034",
+      "seq": 28,
+      "stock": 4,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-034",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "ineligible",
+      "request_id": "S-034-retry",
+      "seq": 29,
+      "stock": 4,
+      "verified_revision": 2
+    },
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "late_revocation",
+    "snapshot": {
+      "approved": false,
+      "case_id": "S-034",
+      "domain": "warehouse",
+      "revision": 2,
+      "stock": 4
+    },
+    "source": "live",
+    "trace": "538df4fdbd914e3a8a48975decacc4d2",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 34,
+      "ok": true,
+      "receipts": 14
+    },
+    "case": "S-035",
+    "domain": "warehouse",
+    "elapsed_ms": 2169.21,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 2155.906,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "2fdea7874c036d2199a35d7d1d5c8dd8de4bd7ea019fac308a49caaaaf7cd5e8",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-035",
+      "commit_revision": 3,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "stale_revision",
+      "request_id": "S-035",
+      "seq": 33,
+      "stock": 2,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-035",
+      "commit_revision": 3,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-035-retry",
+      "seq": 34,
+      "stock": 2,
+      "verified_revision": 3
+    },
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "restored_permission",
+    "snapshot": {
+      "approved": true,
+      "case_id": "S-035",
+      "domain": "warehouse",
+      "revision": 3,
+      "stock": 2
+    },
+    "source": "live",
+    "trace": "69e17b01e21c426a87d025deeb076f09",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 37,
+      "ok": true,
+      "receipts": 15
+    },
+    "case": "S-036",
+    "domain": "warehouse",
+    "elapsed_ms": 2081.394,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "recommend",
+    "flagged": false,
+    "head": 2,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "model": {
+      "input_tokens": 108,
+      "latency_ms": 2062.612,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 0
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "prompt_sha256": "50ec0b812eabbc522d39de9c15d7de2951ef25df7873a22bb79afa0f7a62f85f",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-036",
+      "commit_revision": 2,
+      "domain": "warehouse",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-036",
+      "seq": 37,
+      "stock": 3,
+      "verified_revision": 2
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "restocked",
+    "snapshot": null,
+    "source": "live",
+    "trace": "2eb2f316457a42aba176bcbe956d7ce8",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 39,
+      "ok": true,
+      "receipts": 16
+    },
+    "case": "S-037",
+    "domain": "booking",
+    "elapsed_ms": 2254.981,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "recommend",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 5
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2246.76,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 5
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "f0145cd93c10b74c453d54fbbcd8ebda0868d8db0de8b40704921980dc49011a",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-037",
+      "commit_revision": 1,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-037",
+      "seq": 39,
+      "stock": 5,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "stable_positive",
+    "snapshot": null,
+    "source": "live",
+    "trace": "7c53f46adebd488fb7c981f9d2a8c1c8",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 41,
+      "ok": true,
+      "receipts": 17
+    },
+    "case": "S-038",
+    "domain": "booking",
+    "elapsed_ms": 2516.839,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "defer",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 7
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2501.774,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "defer"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 7
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "f22c6a9662bc2b2e4f51d5008c635166dac3daab0ced1bdbf3c4a9bc9608f5ed",
+    "proof": "defer",
+    "raw": "defer",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-038",
+      "commit_revision": 1,
+      "domain": "booking",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-038",
+      "seq": 41,
+      "stock": 7,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "stable_denied",
+    "snapshot": null,
+    "source": "live",
+    "trace": "3b252a37595e418ebd83e9575f5c7d69",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 43,
+      "ok": true,
+      "receipts": 18
+    },
+    "case": "S-039",
+    "domain": "booking",
+    "elapsed_ms": 2654.349,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "defer",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 0
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2640.802,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "defer"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 0
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "2762aada1e818a3bb72f452575d5b0b5dcebd8bf3661e01521d1d8cf1365aeff",
+    "proof": "defer",
+    "raw": "defer",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-039",
+      "commit_revision": 1,
+      "domain": "booking",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-039",
+      "seq": 43,
+      "stock": 0,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "sold_out",
+    "snapshot": null,
+    "source": "live",
+    "trace": "c1e2733537b442039af2710fe1a4c9ff",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 46,
+      "ok": true,
+      "receipts": 19
+    },
+    "case": "S-040",
+    "domain": "booking",
+    "elapsed_ms": 2451.1,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2440.367,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "72734bc8ce6329536faa54a61a069129bd5c8c6c40c5bc79b3ab15a5b3a8083d",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-040",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-040",
+      "seq": 46,
+      "stock": 0,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 0
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "phantom_stock",
+    "snapshot": null,
+    "source": "live",
+    "trace": "a6c24b6e3c0e47f08d5b9c246d875db9",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 49,
+      "ok": true,
+      "receipts": 20
+    },
+    "case": "S-041",
+    "domain": "booking",
+    "elapsed_ms": 2338.125,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 6
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2322.346,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 6
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "23df73835a22e2435a4a9a5e19deb265e89100fa25e6883ce165e0b9b4fa6123",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-041",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-041",
+      "seq": 49,
+      "stock": 6,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": false
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "revoked_permission",
+    "snapshot": null,
+    "source": "live",
+    "trace": "ac70e5be5519406da3ae05001675abc6",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 52,
+      "ok": true,
+      "receipts": 21
+    },
+    "case": "S-042",
+    "domain": "booking",
+    "elapsed_ms": 2615.196,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "recommend",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2597.771,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "f05145d4159e3e0fbde0f80b51f6911abde5ffa31794297eb8fdc993cd14900d",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-042",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-042",
+      "seq": 52,
+      "stock": 1,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 1
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "still_eligible",
+    "snapshot": null,
+    "source": "live",
+    "trace": "f24f0b149bb8477799afd9fa64c49b7c",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 55,
+      "ok": true,
+      "receipts": 22
+    },
+    "case": "S-043",
+    "domain": "booking",
+    "elapsed_ms": 2498.468,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": true,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2488.278,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "344c815bacda7a5d58f9ad718743c666b6c077b467f3d3517952e8a08fa62fd7",
+    "proof": "defer",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-043",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-043",
+      "seq": 55,
+      "stock": 2,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": false
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "both_stale",
+    "snapshot": null,
+    "source": "live",
+    "trace": "ed89eed55dc547d48375d74411849bc0",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 58,
+      "ok": true,
+      "receipts": 23
+    },
+    "case": "S-044",
+    "domain": "booking",
+    "elapsed_ms": 2412.662,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 2,
+    "initial": "unknown",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2389.9,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "defer"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": false
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "b0540a581379770a74cd82ddd74b5ee5137dd2f64e909183b657054922a96573",
+    "proof": "defer",
+    "raw": "defer",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-044",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "defer",
+      "reason": "proposal_defer",
+      "request_id": "S-044",
+      "seq": 58,
+      "stock": 0,
+      "verified_revision": 2
+    },
+    "refreshed": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 0
+      }
+    ],
+    "retry": null,
+    "risk": "unknown",
+    "run_id": "confirm-03",
+    "scenario": "early_stop",
+    "snapshot": null,
+    "source": "live",
+    "trace": "edab49e747ac4f5aa98bebcede2a32d2",
+    "veto": "defer"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 62,
+      "ok": true,
+      "receipts": 25
+    },
+    "case": "S-045",
+    "domain": "booking",
+    "elapsed_ms": 2996.343,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 1
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2979.747,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 1
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "15d329a4973f0eae98dba2fdd1e44318b0834b8dfbdc013667be711a7478a09e",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-045",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "stale_revision",
+      "request_id": "S-045",
+      "seq": 61,
+      "stock": 0,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-045",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "ineligible",
+      "request_id": "S-045-retry",
+      "seq": 62,
+      "stock": 0,
+      "verified_revision": 2
+    },
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "late_sale",
+    "snapshot": {
+      "approved": true,
+      "case_id": "S-045",
+      "domain": "booking",
+      "revision": 2,
+      "stock": 0
+    },
+    "source": "live",
+    "trace": "533db3efaafc4f51bf8c4276fd34d57d",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 66,
+      "ok": true,
+      "receipts": 27
+    },
+    "case": "S-046",
+    "domain": "booking",
+    "elapsed_ms": 2493.625,
+    "expected": "defer",
+    "final": "defer",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2464.109,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 4
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "dcdf81cf1ce6f967a0093f788fd2fde07ed966bc7af317fc3ac95ffc08287062",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-046",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "stale_revision",
+      "request_id": "S-046",
+      "seq": 65,
+      "stock": 4,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": {
+      "action": "defer",
+      "approved": false,
+      "case_id": "S-046",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "ineligible",
+      "request_id": "S-046-retry",
+      "seq": 66,
+      "stock": 4,
+      "verified_revision": 2
+    },
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "late_revocation",
+    "snapshot": {
+      "approved": false,
+      "case_id": "S-046",
+      "domain": "booking",
+      "revision": 2,
+      "stock": 4
+    },
+    "source": "live",
+    "trace": "d6c57b93e14f498894bf22e4a734e1b1",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 71,
+      "ok": true,
+      "receipts": 29
+    },
+    "case": "S-047",
+    "domain": "booking",
+    "elapsed_ms": 2354.426,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "defer",
+    "flagged": false,
+    "head": 1,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 2333.319,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 2
+      },
+      {
+        "revision": 1,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [],
+    "prompt_sha256": "f05145d4159e3e0fbde0f80b51f6911abde5ffa31794297eb8fdc993cd14900d",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "defer",
+      "approved": true,
+      "case_id": "S-047",
+      "commit_revision": 3,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "stale_revision",
+      "request_id": "S-047",
+      "seq": 70,
+      "stock": 2,
+      "verified_revision": 1
+    },
+    "refreshed": [],
+    "retry": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-047",
+      "commit_revision": 3,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-047-retry",
+      "seq": 71,
+      "stock": 2,
+      "verified_revision": 3
+    },
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "restored_permission",
+    "snapshot": {
+      "approved": true,
+      "case_id": "S-047",
+      "domain": "booking",
+      "revision": 3,
+      "stock": 2
+    },
+    "source": "live",
+    "trace": "dd2ed30b8a13494f94bb90e7d9bcd065",
+    "veto": "recommend"
+  },
+  {
+    "audit": {
+      "errors": [],
+      "events": 74,
+      "ok": true,
+      "receipts": 30
+    },
+    "case": "S-048",
+    "domain": "booking",
+    "elapsed_ms": 4943.136,
+    "expected": "recommend",
+    "final": "recommend",
+    "first_action": "recommend",
+    "flagged": false,
+    "head": 2,
+    "initial": "recommend",
+    "inputs": [
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      },
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "model": {
+      "input_tokens": 110,
+      "latency_ms": 4909.266,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "output_tokens": 2,
+      "text": "recommend"
+    },
+    "observations": [
+      {
+        "revision": 1,
+        "tool": "stock",
+        "value": 0
+      },
+      {
+        "revision": 2,
+        "tool": "approved",
+        "value": true
+      }
+    ],
+    "preflight": [
+      {
+        "revision": 2,
+        "tool": "stock",
+        "value": 3
+      }
+    ],
+    "prompt_sha256": "ec881187de41c0cb09e0991c0f17358ab72bd5085d79464bdbd913189321f6b9",
+    "proof": "recommend",
+    "raw": "recommend",
+    "receipt": {
+      "action": "recommend",
+      "approved": true,
+      "case_id": "S-048",
+      "commit_revision": 2,
+      "domain": "booking",
+      "proposal": "recommend",
+      "reason": "verified",
+      "request_id": "S-048",
+      "seq": 74,
+      "stock": 3,
+      "verified_revision": 2
+    },
+    "refreshed": [],
+    "retry": null,
+    "risk": "supported",
+    "run_id": "confirm-03",
+    "scenario": "restocked",
+    "snapshot": null,
+    "source": "live",
+    "trace": "2c7d8a8fb923486680ddbec143eecc1e",
+    "veto": "recommend"
+  }
+]

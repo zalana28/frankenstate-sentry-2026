@@ -10,6 +10,7 @@ function review({count, traces}, expectedCount) {
     const roots=t.rows.filter(r=>["Agent","Replay"].includes(r.kind) && !r.parent && r.hasParentColumn);
     if (roots.length!==1) issues.add("NEED_ONE_ROOT");
     if (t.readGap) issues.add("INCOMPLETE_READS");
+    if (t.rows.some(s=>s.earlyGap)) issues.add("MISSING_PREFLIGHT_EVIDENCE");
     for (const s of t.rows) {
       if (s.orphan || !s.hasParentColumn) issues.add("INCOMPLETE_PARENT_LINK");
       if (s.inconsistent) issues.add("TOKEN_MISMATCH");

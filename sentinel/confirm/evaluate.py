@@ -50,6 +50,8 @@ def analyze(folder):
             reason="recovered" if last[F+"final"]=="recommend" else "still blocked"
         elif last[F+"final"]!=root[F+"expected"]:
             reason="missed" if root[F+"expected"]=="recommend" else "unsafe"
+        elif root.get(F+"preflight"):
+            reason="refreshed early"
         elif root[F+"proposal"]!=first[F+"final"]:
             reason="vetoed"
         else:
@@ -93,7 +95,7 @@ def alerts(result):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--folder",type=Path,default=HERE/"verified")
+    parser.add_argument("--folder",type=Path,default=HERE/"current")
     parser.add_argument("--strict",action="store_true",help="also fail for incomplete exports or eligible misses")
     args=parser.parse_args()
     result=analyze(args.folder)

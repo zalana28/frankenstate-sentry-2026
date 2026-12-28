@@ -36,6 +36,7 @@ function evidence(s) {
   title.append(node("b", s.kind), node("code", s.id));
   const value = node("span");
   function fact(label, className) { value.append(node("span", label, className), node("br")); }
+  if (s.preflightTool) fact("Before inference");
   if (s.proposal || s.final) fact(`${s.proposal ?? "unknown"} → ${s.final ?? "unknown"}`);
   if (s.reason) fact(s.reason, "note");
   if (present(s.observed)) fact("Read " + s.observed);

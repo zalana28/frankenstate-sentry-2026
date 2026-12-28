@@ -14,12 +14,12 @@ def render():
 
     sample = json.dumps(read("sample.jsonl"), ensure_ascii=True).replace("<", r"\u003c")
     cases = []
-    for raw in read("../confirm/verified/spans.jsonl").splitlines():
+    for raw in read("../confirm/current/spans.jsonl").splitlines():
         span = json.loads(raw)
         keep = {"trace","id","parent_span","span.op","span.description","gen_ai.usage.input_tokens",
                 "gen_ai.usage.output_tokens","frankenstate.proposal","frankenstate.final","frankenstate.guard_reason",
                 "frankenstate.first_action","frankenstate.case_id","frankenstate.run_id","frankenstate.retry_reason",
-                "frankenstate.expected","frankenstate.receipt_ok","frankenstate.observed_revision",
+                "frankenstate.preflight","frankenstate.expected","frankenstate.receipt_ok","frankenstate.observed_revision",
                 "frankenstate.verified_revision","frankenstate.commit_revision","gen_ai.usage.total_tokens"}
         cases.append(json.dumps({k:v for k,v in span.items() if k in keep and v is not None},separators=(",",":")))
     measured = json.dumps("\n".join(cases)).replace("<", r"\u003c")

@@ -4,7 +4,7 @@
 
 ### What to inspect
 
-Start with **Recovery** for the latest measurement. Compare S-035 and S-033, then follow **Diagnose** into the [local inspector](adopt/README.md). Try **Load 24 decisions** or open an Explore JSONL. Download [Toolkit.zip](integration/Toolkit.zip?raw=1) to run the guard and the optional release check in a new project.
+Start with **Recovery** for the latest measurement. Compare S-036 and S-048 under **Timing**, then follow **Diagnose** into the [local inspector](adopt/README.md). Try **Load 24 decisions** or open an Explore JSONL. Download [Toolkit.zip](integration/Toolkit.zip?raw=1) to run the guard and the optional release check in a new project.
 
 1. Open **Sentinel**. On D-01-B choose **Check approval** and see why it cannot settle eligibility. Replay and **Check stock**. Lower the read budget to test how many of the 48 orders can be resolved. These values come from archived Sentry exports.
 2. Open **Decision Lab**. Try **Recommend both**, **View Sentry spans**, then **Read at decision time** and **Inspect full prompts**. One byte changes B’s answer. The score comparison shows why a warning alone tops out at 30/48 on this particular set of identical prompt pairs.
@@ -19,7 +19,8 @@ Start with **Recovery** for the latest measurement. Compare S-035 and S-033, the
 | First paired pilot | 24 genuine local Qwen calls. 198 of 206 local span IDs in Sentry plus 24 matching logs. | Unsafe proposals 12 → 4 → 0. The final guard kept 4 of 8 eligible cases. |
 | Hypothesis | Replayed the six stale receipts in a new SQLite file | 22/24 correct with six eligible retained in simulation. |
 | Before the delivery fix | 24 further Qwen calls on the same schedules. 204/218 spans, 30/30 writes and 24/24 logs matched in Sentry. | 10 → 18 → 20 → 22 correct. Six retries recovered S-035 and S-047. S-036 and S-048 stayed deferred. |
-| Latest confirmation | 24 fresh Qwen calls, 218/218 Sentry spans, 194/194 child links and 24/24 logs. | All 14 targeted reads arrived with fresh IDs. Same decisions, same tokens and same two misses. |
+| Delivery test | 24 fresh Qwen calls, 218/218 Sentry spans, 194/194 child links and 24/24 logs. | All 14 targeted reads arrived with fresh IDs. Same decisions, same tokens and same two misses. |
+| Latest confirmation | 24 fresh Qwen calls, 218 spans, 24 logs, 30 receipts. 2 refreshes before inference, 12 during verification. | 12 → 20 → 22 → 24 correct. All eight eligible cases retained. No unsafe final action. |
 
 The [frozen plan](PLANS.md) and [schedules](schedules.json) are in commit `d193af3`. The fixes to restrict unrelated SDK spans, check initial state writes and check replays of existing receipts were completed after the pilot began. The original batch was manually instrumented and sequential. The additional checks were exercised locally. See the [independent review](AUDIT.md) and [replay guide](KIT.md).
 
@@ -29,7 +30,7 @@ Sentry Explore export 331635 had 198 distinct span IDs. The unfiltered project v
 
 The [delivery check](confirm/README.md) compares the original confirmation (Explore exports 331814 and 331839) against a new run. The 14 initial reads missing from the original seven traces remain absent. On the new run, Sentry returned both reads from every affected case. The local manifest verifies coverage. An ordinary user export alone cannot establish whether any span was lost.
 
-The [private Sentry dashboard](https://zalana.sentry.io/dashboards/11264836/) covers the experiment window on 28 December 2026, 04:04–04:49 UTC. We checked all 17 saved widget results against Explore. **Recovery** includes an offline snapshot. `Sentry-dashboard.json` is a separate portable template for the dashboard API. Select your own project, environment and time interval before using it.
+The [private Sentry dashboard](https://zalana.sentry.io/dashboards/11264836/) covers the experiment window on 28 December 2026, 04:04–05:06 UTC. We checked all 17 saved widget results against Explore. **Recovery** includes an offline snapshot. `Sentry-dashboard.json` is a separate portable template for the dashboard API. Select your own project, environment and time interval before using it.
 
 The local monitor (`monitor.py`) can follow a running journal with `--follow path/to/journal.jsonl`. It prints interventions and failed checks. Sentry logs record a warning for a changed decision. No notification or external alert rule is created.
 
@@ -44,7 +45,8 @@ python3 -B sentinel/independent.py
 python3 -B sentinel/research.py --check
 python3 -B sentinel/verify_pilot.py
 python3 -B sentinel/audit_export.py
-python3 -B sentinel/confirm/evaluate.py
+python3 -B sentinel/confirm/evaluate.py --strict
+python3 -B sentinel/confirm/timing.py
 python3 -B sentinel/confirm/delivery.py
 python3 -B sentinel/adopt/verify.py
 python3 -B sentinel/package.py /path/to/fresh-review

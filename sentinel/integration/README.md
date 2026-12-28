@@ -61,3 +61,25 @@ Each trace must have one top-level `gen_ai.invoke_agent` or `frankenstate.run` w
 * Exit 0 means these checks found no issue in the supplied rows. It cannot establish that an entire tool or trace was never omitted. Compare IDs against a separate manifest when coverage matters.
 
 Only the bundled confirmation has a known initial tool pair. The general checker reports visible inconsistencies and relies on your evaluator for truth. It never sends a notification or triggers a retry.
+
+## Refresh a stale blocker before the agent call
+
+Pass the two tool results in arrival order. If an older zero stock count or denied approval is followed by a positive result at a newer revision, `prepare_prompt` rereads the older field once. Here the stock count changed before approval arrived.
+
+```python
+from sentinel.preflight import prepare_prompt
+
+observations = [
+    {"tool": "stock", "value": 0, "revision": 1},
+    {"tool": "approved", "value": True, "revision": 2},
+]
+
+def reread(tool):
+    current = {"stock": 3, "approved": True, "revision": 2}
+    return {"tool": tool, "value": current[tool], "revision": current["revision"]}
+
+inputs = prepare_prompt(observations, reread)
+print([(row["tool"], row["value"]) for row in inputs])  # [('approved', True), ('stock', 3)]
+```
+
+Replace `reread` with a fresh tool read for the same order. Invalid evidence or a refresh at a different revision raises `ValueError`. On any error, stop without a recommendation. Always verify the agent’s proposal and guard the final write.

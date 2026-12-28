@@ -11,7 +11,7 @@ def build():
     files["review.cjs"] = (b'"use strict";\n' + (HERE.parent/"adopt/inspect.js").read_bytes()
                            + b"\n" + (HERE/"review.cjs.in").read_bytes())
     files["sentinel/__init__.py"] = b""
-    for name in ("guard.py", "test_guard.py", "telemetry.py"):
+    for name in ("guard.py", "test_guard.py", "telemetry.py", "preflight.py", "test_preflight.py"):
         files["sentinel/" + name] = (HERE.parent / name).read_bytes()
     with ZipFile(HERE / "Toolkit.zip", "w") as archive:
         for name, payload in sorted(files.items()):

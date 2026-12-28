@@ -42,8 +42,11 @@ function span(raw, line) {
   const reason = field("frankenstate.guard_reason", "string", v => reasons.includes(v));
   const first = decision("first_action"), expected = decision("expected");
   const retry = field("frankenstate.retry_reason", "string", v => reasons.includes(v));
-  const confirmed = ["confirm-01","confirm-02"].includes(row["frankenstate.run_id"]) && op === "gen_ai.invoke_agent" &&
+  const confirmed = ["confirm-01","confirm-02","confirm-03"].includes(row["frankenstate.run_id"]) && op === "gen_ai.invoke_agent" &&
     row["span.description"] === "invoke_agent Sentinel" && /^S-0(2[5-9]|3\d|4[0-8])$/.test(row["frankenstate.case_id"]);
+  const early = confirmed && bool("preflight") === true;
+  const preflightTool = op === "gen_ai.execute_tool" && typeof row["span.description"] === "string" &&
+    /^execute_tool (warehouse|booking)\.preflight_(stock|approved)$/.test(row["span.description"]);
   const caseId = confirmed ? row["frankenstate.case_id"] : undefined;
   const read = op === "gen_ai.execute_tool" && typeof row["span.description"] === "string" &&
     /^execute_tool (warehouse|booking)\.read_(stock|approved)$/.exec(row["span.description"])?.[2];
@@ -62,7 +65,7 @@ function span(raw, line) {
     [receipt, unsafe, proposal, final, reason, observed, verified, commit].some(present);
   return {trace:trace.toLowerCase(), id:id.toLowerCase(), parent:parent?.toLowerCase(),
     hasParentColumn:Object.hasOwn(row, "parent_span"), kind, ai, model:ai && modelOps.has(name),
-    caseId, read, first, expected, recovered, observed, verified, commit, comparisons, reason, proposal, final, receipt, unsafe, input,
+    caseId, read, early, preflightTool, first, expected, recovered, observed, verified, commit, comparisons, reason, proposal, final, receipt, unsafe, input,
     output, total, tokens, inconsistent, stale, blocked, custom, line};
 }
 
@@ -105,7 +108,11 @@ function parse(text) {
       if (!reads.has(s.parent)) reads.set(s.parent,new Set());
       reads.get(s.parent).add(s.read);
     }
-    for (const root of roots) root.readGap = (reads.get(root.id)?.size || 0) !== 2;
+    for (const root of roots) {
+      root.readGap = (reads.get(root.id)?.size || 0) !== 2;
+      root.earlyGap = root.early && rows.filter(s=>s.parent === root.id && s.preflightTool &&
+        present(s.observed) && s.observed === root.verified).length !== 1;
+    }
     const diagnosis = diagnose(rows);
     traces.push({id, rows, diagnosis, caseId:roots.length === 1 ? roots[0].caseId : undefined,
       readGap:roots.some(s=>s.readGap), recovered:rows.some(s=>s.recovered), blocked:rows.some(s => s.blocked), stale:rows.some(s => s.stale)});
@@ -141,6 +148,12 @@ function diagnose(rows) {
   check(s => s.readGap, "Initial read evidence incomplete",
     "This Sentinel run expects stock and approval under the agent. The export cannot establish both.",
     "Include parent_span and span.description for all tools. Treat unavailable reads as unknown.");
+  check(s => s.earlyGap, "Early refresh evidence incomplete",
+    "The root reports a refresh before inference but its tool span or verified revision is missing or inconsistent.",
+    "Check the tool parent and compare its observed revision with the verification span.");
+  check(s => s.early && !s.earlyGap && !s.readGap, "Refreshed before inference",
+    "A stale blocking read was checked again before Qwen answered. The tool and verifier agree on the revision.",
+    "Follow the refreshed field into the proposal, then check the transaction and audit receipt.");
   check(s => s.blocked && s.reason === "stale_revision", "Recommendation blocked",
     hits => changed(hits) + " The guard reported a stale revision.",
     "Read current values again. Check the revision in the same transaction that records the decision.");

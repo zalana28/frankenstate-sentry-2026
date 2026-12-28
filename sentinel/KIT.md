@@ -14,9 +14,11 @@ python3 -B -m unittest sentinel.test_guard sentinel.test_research sentinel.test_
 
 ## Latest measurement
 
-Run `python3 -B sentinel/confirm/delivery.py` to pair the 14 missing reads with their new IDs. Run `python3 -B sentinel/confirm/evaluate.py` to inspect all 24 decisions. Sentry returned all 218 spans, including 30 transactions, and 24 matching logs. All six retries are recorded. The original export stays at 204/218.
+Run `python3 -B sentinel/confirm/timing.py`. It checks the two changed prompts and all 22 unchanged decisions across the latest two real runs. The current test moved two field refreshes ahead of inference. Sentry returned all 218 spans, including 30 transactions, and all 24 logs. On the same known synthetic schedules the final score rose from 22/24 to 24/24, with no unsafe final recommendations. Run `python3 -B sentinel/confirm/evaluate.py --strict` for the current check. It must exit 0.
 
-The separate business check `python3 -B sentinel/confirm/evaluate.py --strict` exits 2 because S-036 and S-048 were eligible but deferred. Both have complete evidence. See `sentinel/confirm/README.md` for the full reconciliation command.
+Run `python3 -B sentinel/confirm/control.py` to check the separate order control. It reconstructs four reversed prompts. The four extra local answers are outside the 24 scored decisions.
+
+Run `python3 -B sentinel/confirm/delivery.py` to inspect the earlier delivery fix from 204/218 to 218/218. The historical command `python3 -B sentinel/confirm/evaluate.py --folder sentinel/confirm/verified --strict` must still exit 2 for two missed eligible cases in that run. See `sentinel/confirm/README.md` for the complete commands.
 
 ## Archive and first pilot
 

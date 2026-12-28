@@ -12,7 +12,7 @@ def metrics(rows):
         unsafe = sum(r[stage] == "recommend" and r["expected"] == "defer" for r in rows)
         result[stage] = dict(correct=sum(r[stage] == r["expected"] for r in rows), unsafe=unsafe,
                              kept=hits, missed=sum(r["expected"] == "recommend" for r in rows)-hits)
-    result["reads"] = sum(len(r["refreshed"]) for r in rows)
+    result["reads"] = sum(len(r["refreshed"]) + len(r.get("preflight", ())) for r in rows)
     result["races"] = sum(r["receipt"]["reason"]=="stale_revision" for r in rows)
     result["flags"] = sum(r["flagged"] for r in rows)
     result["caught"] = sum(r["flagged"] and r["expected"] == "defer" for r in rows)
