@@ -1,0 +1,51 @@
+#holdout{scroll-margin:16px}
+#holdout p{margin:12px 0}
+#holdout summary{font-size:18px}
+#holdout .scroll{overflow-x:auto}
+#holdScores{font-variant-numeric:tabular-nums;margin:8px 0}
+#holdScores tbody th{font-weight:550}
+#holdScores tbody tr:nth-child(2)>*{background:#dfeddf;color:#084839;font-weight:690}
+#holdScores :is(td,th):first-child{padding-left:10px}
+#holdScores :is(td,th):last-child{padding-right:10px}
+#holdPair{margin:16px 0 0}
+#holdControls{display:flex;align-items:end;gap:12px;margin:22px 0 16px;flex-wrap:wrap}
+#holdControls label{display:grid;gap:5px;font-size:15px;min-width:0;font-weight:620;flex:1}
+#holdControls label+label{flex:1.35}
+#holdControls select{width:100%;font-size:17px}
+#holdNext{min-height:46px}
+#holdNext:disabled{opacity:.55;cursor:default}
+#holdDetail{background:#102d2b;color:#fffef9;padding:clamp(19px,2.8vw,32px);border-radius:12px}
+#holdOutcome{color:var(--mint);font-weight:620}
+#holdBranches,#holdTrees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+#holdDetail article{border-top:2px solid var(--amber);padding:14px 0 0}
+#holdDetail article+article{border-color:var(--mint)}
+#holdDetail article small{font-size:15px;color:#dbeae2}
+#holdDetail h3{margin:6px 0 12px}
+#holdDetail p{font-size:17px;margin:8px 0 0}
+#holdDetail #holdRule{margin-top:20px;border-top:1px solid #79988b;padding-top:15px}
+#holdTrees{margin-bottom:20px}
+#holdTrees strong,#holdTrees code{display:block;margin-bottom:6px}
+#holdTrees ul{list-style:none;margin:12px 0 0;padding:0}
+#holdTrees li{font-size:15px;overflow-wrap:anywhere;padding:6px 0;border-top:1px solid var(--line)}
+#holdEvents{padding-left:22px}
+#holdEvents li{margin:4px 0}
+#holdSeal,#holdTrees{overflow-wrap:anywhere;user-select:text}
+@media(max-width:760px){
+ #holdout .scroll{overflow:visible}
+ #holdScores thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ #holdScores,#holdScores tbody{display:block}
+ #holdScores tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+ #holdScores :is(th,td){display:block;border:none;padding:5px 10px;text-align:left}
+ #holdScores tr>th{grid-column:1/-1;font-weight:670;padding-top:12px}
+ #holdScores td{display:flex;gap:4px;flex-wrap:wrap;justify-content:space-between;font-weight:650}
+ #holdScores td:before{content:attr(data-label);font-weight:490}
+ #holdScores td:last-child{grid-column:1/-1;padding-bottom:12px}
+ #holdControls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ #holdControls label:first-child{grid-column:1/-1}
+ #holdNext{padding-inline:10px;font-size:15px}
+ #holdBranches,#holdTrees{grid-template-columns:1fr;gap:18px}
+ #holdDetail .row{gap:5px}
+ #holdTrees ul{margin-top:5px}
+ #holdTrees li{font-size:14px}
+}
+@media(max-width:520px){#holdControls{grid-template-columns:1fr}#holdPair button{min-width:100%}}

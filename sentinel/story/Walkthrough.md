@@ -46,10 +46,10 @@ This silent walkthrough combines native Sentry captures, a recorded local Qwen r
 
 **01:36** I joined each exported span and decision log back to its local record.
 
-**01:41** I replayed one proposal across 32 local schedules without calling Qwen.
+**01:41** I froze the policy, drew 48 new histories and ran both versions.
 
-**01:45** Change the row after the retry reads it and all four good orders are lost.
+**01:45** The rule matched all 48 earlier-read decisions without calling Qwen.
 
-**01:50** Open S-036 in the inspector. Follow the tool span to the decision.
+**01:50** Stock returned after the last check. The guard deferred again.
 
 **01:54** Load the sample or drop in a compatible Sentry export. It stays in your tab.

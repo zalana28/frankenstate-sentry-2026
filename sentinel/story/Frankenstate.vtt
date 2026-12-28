@@ -113,18 +113,18 @@ log back to its local record.
 
 23
 00:01:41.000 --> 00:01:45.000
-I replayed one proposal across 32 local
-schedules without calling Qwen.
+I froze the policy, drew 48 new histories
+and ran both versions.
 
 24
 00:01:45.000 --> 00:01:50.000
-Change the row after the retry reads it and
-all four good orders are lost.
+The rule matched all 48 earlier-read
+decisions without calling Qwen.
 
 25
 00:01:50.000 --> 00:01:54.000
-Open S-036 in the inspector. Follow the
-tool span to the decision.
+Stock returned after the last check. The
+guard deferred again.
 
 26
 00:01:54.000 --> 00:01:58.000

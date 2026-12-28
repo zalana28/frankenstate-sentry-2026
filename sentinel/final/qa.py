@@ -11,11 +11,66 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[1]/"submission/src/tests"))
 from local_qa import browser, sync_playwright, page, ready, visible
 
+def check_holdout(p,folder,shots,engine):
+    root=folder/"sentinel/holdout"
+    rows=[json.loads(x) for x in (root/"data/records.jsonl").read_text().splitlines()]
+    cases=json.loads((root/"manifest.json").read_text())
+    bykey={(r["case"],r["arm"]):r for r in rows}
+    p.click('article a[href="Recovery.html#holdout"]')
+    ready(p)
+    assert p.url.endswith("#holdout")
+    assert p.locator("#holdCase option").count()==len(cases)==48
+    assert p.locator("#holdScores tbody tr").count()==3
+    p.click("#holdLedger summary")
+    for c in cases:
+        cid=c["case"]
+        p.select_option("#holdCase",cid)
+        both=[bykey[cid,a] for a in "AB"]
+        assert cid in p.inner_text("#holdCaseLabel")
+        assert p.locator("#holdBranches h3").all_text_contents()==[r["final"].capitalize() for r in both]
+        assert all(r["trace"] in p.inner_text("#holdTrees") for r in both)
+        assert p.locator("#holdEvents li").count()==len(both[0]["ledger"]["windows"])
+        assert "recorded "+bykey[cid,"D"]["final"] in p.inner_text("#holdRule")
+    p.click("#holdLedger summary")
+    for w in (1366,768,390,320):
+        p.set_viewport_size(dict(width=w,height=865))
+        for k in ("restock","permission","split","verification","late","retry","all"):
+            p.select_option("#holdFilter",k)
+            assert p.locator("#holdCase option").count()==(48 if k=="all" else 8)
+            prev=p.input_value("#holdCase")
+            p.focus("#holdNext")
+            p.keyboard.press("Enter")
+            assert p.input_value("#holdCase")!=prev
+        if w in (1366,390):
+            p.evaluate("document.getElementById('holdout').scrollIntoView()")
+            p.screenshot(path=shots/f"{engine}-blind-{w}.png")
+        for kind in ("gains","missed","losses","rule"):
+            if p.locator(f'#holdFilter option[value="{kind}"]').is_disabled():
+                continue
+            p.select_option("#holdFilter",kind)
+            cid=p.input_value("#holdCase")
+            a,b,d=(bykey[cid,k] for k in "ABD")
+            if kind=="gains":assert a["final"]!="recommend" and b["final"]=="recommend"
+            if kind=="missed":assert b["final"]!="recommend" and "Eligible" in p.inner_text("#holdOutcome")
+            if kind=="rule":assert d["final"]!=b["final"]
+        for section in ("holdLedger","holdMethod"):
+            p.click("#"+section+" > summary")
+            visible(p,w)
+            p.click("#"+section+" > summary")
+        if w in (1366,390):
+            p.evaluate("document.getElementById('holdControls').scrollIntoView()")
+            p.screenshot(path=shots/f"{engine}-blind-case-{w}.png")
+    p.set_viewport_size(dict(width=1366,height=850))
+    print(engine,"48 comparisons, trace IDs, history filters, keyboard and 4 widths passed",flush=True)
+
+
 def check(out, folder, shots, engine, b):
     errors=[]
     cases=json.loads((folder/"sentinel/confirm/current/pilot.json").read_text())
     p=page(b,1366,850,errors)
     p.set_default_timeout(5500)
+    p.goto((out/"Preview.html").as_uri())
+    check_holdout(p,folder,shots,engine)
     p.goto((out/"Preview.html").as_uri())
     p.click('article a[href="Recovery.html"]')
     ready(p)

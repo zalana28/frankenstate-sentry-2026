@@ -1,6 +1,6 @@
 # FRANKENSTATE · Sentinel reproducibility kit
 
-Use Python 3.10 or newer in the extracted directory. The checks below do not contact Sentry, start a model, or need a login. All orders and bookings are fictional.
+Use Python 3.12 in the extracted directory. The checks below do not contact Sentry, start a model, or need a login. All orders and bookings are fictional.
 
 ```sh
 python3 -B sentinel/research.py --check
@@ -12,9 +12,17 @@ python3 -B -m unittest sentinel.test_guard sentinel.test_research sentinel.test_
 
 **Check the first pilot for missing spans.** Run `python3 -B sentinel/audit_export.py --require-complete`. It must exit 2 and flag S-014, S-020, S-021 and S-022. Each lacks two initial tool spans. A gap is never filled from the SDK index in that command. The trace ID on each line identifies a specific regression case. The other checks verify the recorded counts, including those gaps.
 
-## Latest measurement
+## Prospective holdout
 
-Run `python3 -B sentinel/confirm/timing.py`. It checks the two changed prompts and all 22 unchanged decisions across the latest two real runs. The current test moved two field refreshes ahead of inference. Sentry returned all 218 spans, including 30 transactions, and all 24 logs. On the same known synthetic schedules the final score rose from 22/24 to 24/24, with no unsafe final recommendations. Run `python3 -B sentinel/confirm/evaluate.py --strict` for the current check. It must exit 0.
+Run `python3 sentinel/holdout/judge.py` to score the 144 SQLite histories (48 matched triplets) against the committed draw. Run `python3 sentinel/holdout/verify.py` for Explore spans, log fields, model usage, receipt joins and parent links. Run `python3 sentinel/holdout/test_evidence.py` for three deliberate failures on temporary copies.
+
+The policy at 2c618ec and protocol at 1c72acf preceded the sealed draw a4a96f5. Inspect `sentinel/holdout/PROTOCOL.md`, `manifest.json` and `lock.json`. Local records, SDK metadata and the two independent Explore downloads are in `sentinel/holdout/data`. The SDK output alone never counts as a remote receipt. The check requires the committed files and no external service. The optional inference harness requires the original private checkout, model and executable. Running these tests does not start it.
+
+The score changed from 35 to 41 correct out of 48. The rule on B's refreshed observations matched all 48 B proposals and outcomes. A and B have distinct Sentry IDs. D has no trace or model call.
+
+## Known-case confirmation
+
+Run `python3 -B sentinel/confirm/timing.py`. It checks the two changed prompts and all 22 unchanged decisions across the paired confirmation runs. The current test moved two field refreshes ahead of inference. Sentry returned all 218 spans, including 30 transactions, and all 24 logs. On the same known synthetic schedules the final score rose from 22/24 to 24/24, with no unsafe final recommendations. Run `python3 -B sentinel/confirm/evaluate.py --strict` for the current check. It must exit 0.
 
 Run `python3 -B sentinel/confirm/control.py` to check the separate order control. It reconstructs four reversed prompts. The four extra local answers are outside the 24 scored decisions.
 

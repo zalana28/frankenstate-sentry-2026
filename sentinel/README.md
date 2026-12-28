@@ -2,6 +2,10 @@
 
 [Download the private review ZIP](Frankenstate-Sentinel-Privat.zip?raw=1) and extract it, then open `Preview.html`. The [1:58 investigation](story/Frankenstate.mp4?raw=1), [transcript](story/Walkthrough.md) and [draft source](story/DEV.md) are in English. Relative paths in the draft resolve inside the extracted ZIP. No public site or DEV publication is configured.
 
+### New schedules
+
+Open **Recovery → Holdout** to compare the 48 matched histories in [blind-01](holdout/PROTOCOL.md). The [draw](holdout/lock.json) was committed before the 96 local model calls. Sentry returned 981 spans, 885 child links and 96 logs. Compare S-086 (recovered) and S-093 (expired twice), or filter the seven missed orders.
+
 ### What to inspect
 
 Select **Inspect S-036** in the preview and expand **See S-036 in Sentry**. Open the before and after images to compare full timing bars. See **Dashboard** for the original six counters and all 17 saved widget results. Compare S-036 and S-048 under **Timing**, then follow **Diagnose** into the [local inspector](adopt/README.md). Try **Load 24 decisions** or open an Explore JSONL. Download [Toolkit.zip](integration/Toolkit.zip?raw=1) to run the guard and the optional release check in a new project.
@@ -20,7 +24,8 @@ Select **Inspect S-036** in the preview and expand **See S-036 in Sentry**. Open
 | Hypothesis | Replayed the six stale receipts in a new SQLite file | 22/24 correct with six eligible retained in simulation. |
 | Before the delivery fix | 24 further Qwen calls on the same schedules. 204/218 spans, 30/30 writes and 24/24 logs matched in Sentry. | 10 → 18 → 20 → 22 correct. Six retries recovered S-035 and S-047. S-036 and S-048 stayed deferred. |
 | Delivery test | 24 fresh Qwen calls, 218/218 Sentry spans, 194/194 child links and 24/24 logs. | All 14 targeted reads arrived with fresh IDs. Same decisions, same tokens and same two misses. |
-| Latest confirmation | 24 fresh Qwen calls, 218 spans, 24 logs, 30 receipts. 2 refreshes before inference, 12 during verification. | 12 → 20 → 22 → 24 correct. All eight eligible cases retained. No unsafe final action. |
+| Regression confirmation | 24 fresh Qwen calls, 218 spans, 24 logs, 30 receipts. 2 refreshes before inference, 12 during verification. | 12 → 20 → 22 → 24 correct. All eight eligible cases retained. No unsafe final action. |
+| Prospective holdout | 48 distinct histories, 96 Qwen calls, 48 rule controls | Correct 35 → 41, eligible kept 11 → 17, unsafe final 0 → 0. Nine extra tokens, seven more field refreshes and seven additional retries. The rule matched B. |
 
 The [frozen plan](PLANS.md) and [schedules](schedules.json) are in commit `d193af3`. The fixes to restrict unrelated SDK spans, check initial state writes and check replays of existing receipts were completed after the pilot began. The original batch was manually instrumented and sequential. The additional checks were exercised locally. See the [independent review](AUDIT.md) and [replay guide](KIT.md).
 
@@ -49,6 +54,9 @@ python3 -B sentinel/confirm/evaluate.py --strict
 python3 -B sentinel/confirm/timing.py
 python3 -B sentinel/confirm/delivery.py
 python3 -B sentinel/confirm/retry_race.py --check
+python3 -B sentinel/holdout/judge.py
+python3 -B sentinel/holdout/verify.py
+python3 -B sentinel/holdout/test_evidence.py
 python3 -B sentinel/adopt/verify.py
 python3 -B sentinel/package.py /path/to/fresh-review
 python3 -B sentinel/stage_web.py /path/to/fresh-review
@@ -61,6 +69,6 @@ python3 -B submission/src/tests/qa720.py /path/to/fresh-review/Frankenstate-Sent
 
 Both films are included. Rebuild the main film with `python3 -B sentinel/story/cut.py` and the separate short tour with `python3 -B sentinel/film.py` after building the local pages. The main film includes a shortened excerpt of the original local model recording and native Sentry captures. Its nine chapters and 26 cues have an English transcript. Browser executables can be set via `FRANKENSTATE_CHROMIUM` and `FRANKENSTATE_WEBKIT`.
 
-The optional web ZIP is a local staging artifact. It includes the demos, article preview, media, dashboard template and three downloadable kits with code and synthetic trace identifiers. It excludes uncropped captures, the private repo, competitor analyses and the draft source. Nothing is deployed. After permission to host the intended files, run `python3 prepare-dev.py APPROVED_HTTPS_DIRECTORY` from the extracted private review folder. It rewrites 28 local references and keeps publication off. Verify all links anonymously on the actual host before posting. Use `Cover.png` for the article cover.
+The optional web ZIP is a local staging artifact. It includes the demos, article preview, media, dashboard template and three downloadable kits with code and synthetic trace identifiers. It excludes uncropped captures, the private repo, competitor analyses and the draft source. Nothing is deployed. After permission to host the intended files, run `python3 prepare-dev.py APPROVED_HTTPS_DIRECTORY` from the extracted private review folder. It rewrites 29 local references and keeps publication off. Verify all links anonymously on the actual host before posting. Use `Cover.png` for the article cover.
 
 A fresh inference run is optional and never needed for the checks. With the original local llama-server and Qwen2.5-1.5B-Instruct Q4_K_M file available, use `FRANKENSTATE_MODEL_THREADS=4 FRANKENSTATE_MODEL_MAX_TOKENS=12 python3 -B sentinel/pilot.py --mode memory --out /path/to/new-run`. Set `FRANKENSTATE_LLAMA_SERVER_BIN` and `FRANKENSTATE_MODEL_PATH` to their locations. The measured file's SHA-256 was `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`. A new run can differ. The optional live setting sends synthetic telemetry to the configured Sentry project, so use a separate batch window and keep it off when reviewing.

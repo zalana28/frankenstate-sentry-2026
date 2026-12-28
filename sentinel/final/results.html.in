@@ -127,13 +127,14 @@ tr.best td{font-weight:680;color:var(--accent)}
 .nativeGrid img {display:block;width:100%;max-width:940px;height:auto;border-radius:6px;background:#28272d}
 .nativeGrid .value img {max-width:430px}
 .nativeGrid p {max-width:60ch;font-size:16px;margin-top:8px}
+@@THEME@@
 </style></head><body>
 <header><a href="Preview.html" class="brand"><svg viewBox="0 0 36 32" width="30" height="28" stroke-width="4" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
-<nav aria-label="Evidence"><a href="#timing">Timing</a><a href="#delivery">Delivery</a><a href="#dashboard">Dashboard</a><a href="#cost">Tokens</a><a href="Try.html">Inspector</a></nav></header>
+<nav aria-label="Evidence"><a href="#holdout">Holdout</a><a href="#timing">Timing</a><a href="#delivery">Delivery</a><a href="#dashboard">Dashboard</a><a href="#cost">Tokens</a><a href="Try.html">Inspector</a></nav></header>
 <main>
-<section><div class="label">Sentry Explore · 218/218 spans matched · 24 local Qwen calls</div>
+<section><div class="label">Known cases · 218/218 Sentry spans matched · 24 Qwen calls</div>
 <h1>When should the agent read again?</h1>
-<p class="intro">Moving two reads earlier took the final score from 22/24 to 24/24 on these synthetic cases. All eight eligible cases received a recommendation. The guard blocked every unsafe proposal.</p>
+<p class="intro">Moving two reads earlier took the final score from 22/24 to 24/24 on these synthetic cases. All eight eligible cases received a recommendation. The guard blocked every unsafe proposal. <a href="#holdout">Compare 48 unseen schedules ↓</a></p>
 <div class="choice"><button data-id="S-036">Restock</button><button data-id="S-048">Seats</button><button data-id="S-035">Access restored</button><button data-id="S-033">Last unit</button><select id="cases" aria-label="Recorded case"></select></div>
 <div id="decision" aria-live="polite" aria-atomic="true"></div>
 <a id="diagnose" href="Try.html">Diagnose this trace →</a>
@@ -141,6 +142,7 @@ tr.best td{font-weight:680;color:var(--accent)}
 <div class="nativeGrid" id="photos"></div><p class="note">Cropped from Sentry. Open any image at full size. Each waterfall includes its trace ID.</p></details>
 <details id="proof"><summary>Inspect the Sentry spans and local receipts</summary><div id="proofData"><div class="row"><strong>Trace ID</strong><code id="trace"></code></div><p class="note">Sentry IDs and attributes grouped by parent. Siblings follow local SDK completion order.</p><div id="evidence"></div><details><summary>Read the exported JSON and SQLite results</summary><pre tabindex="0" id="raw"></pre></details></div></details>
 </section>
+@@PANEL@@
 <section id="timing"><div class="label">Two measured runs · Same number of reads</div>
 <h2>The right read came too late.</h2>
 <p class="intro">The first tool saw zero at revision 1. The second saw permission at revision 2. A fresh read found three available. Compare what Qwen saw before and after the change.</p>
@@ -154,7 +156,7 @@ tr.best td{font-weight:680;color:var(--accent)}
 <p class="note">The Sentry runs supplied two cells per case. Four extra local Qwen calls supplied the opposite orders, using 444 tokens in total. They did not go to Sentry or enter the score. These two cases do not establish order independence elsewhere.</p>
 </details>
 </section>
-<section><div class="label">Latest run · Same 24 proposals at each step</div>
+<section><div class="label">Regression run · Same 24 proposals at each step</div>
 <h2>What stopped the unsafe proposals?</h2><p>The verifier caught eight. The transaction caught four more when their proofs expired. Six retries recovered two eligible orders and kept the other four blocked.</p>
 <table><thead><tr><th>Stage</th><th>Unsafe</th><th>Kept</th><th>Missed</th><th>Correct</th></tr></thead><tbody id="scores"></tbody></table>
 <p class="note">The read count excludes version lookups and transaction checks. The agent refreshed two fields before inference and 12 during verification. Each of six expired proofs required a fresh two-field snapshot. The retry wrote six extra receipts. It never retried a second time or upgraded a model deferral.</p></section>
@@ -182,7 +184,7 @@ tr.best td{font-weight:680;color:var(--accent)}
 <div class="nativeGrid"><a href="screenshots/Decision-reliability.png" target="_blank" rel="noopener noreferrer">
 <img alt="Six Sentry widgets. Twelve unsafe proposals, zero unsafe final decisions. Eight eligible cases kept." src="screenshots/Decision-reliability.png">
 <p>Six native widgets for confirm-03. The tables below use all 17 saved widget responses.</p></a></div></details>
-<p>The 17 saved widgets show the latest run, confirm-03. The two delivery tables compare all three runs.</p>
+<p>The 17 saved widgets show the regression run, confirm-03. The two delivery tables compare all three runs.</p>
 <div id="blocks"></div><div id="queries"></div>
 <p class="note">Captured on 28 December 2026 at 05:07 UTC. The median here is measured by the chat spans. The local model timer below covers the inference request.</p>
 <h3>Explore the 24 traces</h3>
@@ -376,4 +378,5 @@ $("tokens").textContent="The warning added "+fmt(total)+" input tokens. "+(100*u
 $("sameBar").style.flex=unch;$("changeBar").style.flex=changed;
 $("same").textContent=fmt(unch)+" tokens · same action";$("change").textContent=fmt(changed)+" tokens · changed action";
 $("measured").textContent="Verified run · "+fmt(m.input_tokens)+" input and "+fmt(m.output_tokens)+" output tokens. Median local inference took "+(m.median_ms/1000).toFixed(2)+" s. No hosted inference fee. Electricity was not measured.";
+@@COMPARISON@@
 </script></body></html>

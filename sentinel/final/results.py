@@ -14,6 +14,8 @@ from control import verify as verify_control
 from check import read
 from research import require
 from story import evidence
+sys.path.insert(0,str(S/"holdout"))
+from verify import demo as holdout_demo
 
 
 def dashboard():
@@ -93,7 +95,10 @@ def make(out):
             ==[24,24,30,6,218,2616,48],"review counts before publishing")
     require((m["final"]["correct"],m["final"]["unsafe"],m["final"]["kept"])==(24,0,8) and not d["alerts"],"review outcomes")
     require((m["recovered"],m["misses"])==(["S-035","S-047"],[]),"review IDs")
+    d["holdout"]=holdout_demo()
     src=(HERE/"results.html.in").read_text()
+    for key,name in [("PANEL","holdout.html.in"),("COMPARISON","holdout.js"),("THEME","holdout.css")]:
+        src=src.replace("@@"+key+"@@",(HERE/name).read_text())
     src=src.replace("@@FONT@@",(FONT/"font.css").read_text()+"\n/*"+(FONT/"OFL.txt").read_text()+"*/")
     src=src.replace("@@DATA@@",json.dumps(d,separators=(",",":")).replace("<",r"\u003c"))
     (out/"Recovery.html").write_text(src)

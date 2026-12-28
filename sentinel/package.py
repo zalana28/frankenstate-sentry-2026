@@ -35,6 +35,8 @@ def kit(out):
                                                     "dashboard.json")]
     paths+=["sentinel/confirm/verified/"+k for k in ("pilot.json","trace-index.json","logs.jsonl","spans.jsonl",
                                                       "outcomes.json","dashboard.json")]
+    paths+=["sentinel/holdout/"+k for k in ("design.py","run.py","judge.py","verify.py","test_evidence.py","PROTOCOL.md",
+                "manifest.json","lock.json","data/records.jsonl","data/sdk.json","data/spans.jsonl","data/logs.jsonl")]
     with zipfile.ZipFile(out/"Sentinel-kit.zip","w") as z:
         add(z,"README.md",(HERE/"KIT.md").read_bytes())
         for f in sorted(paths):
@@ -60,7 +62,7 @@ def assemble(out):
         _,t,*lines=cue.splitlines()
         text.append("**"+t[3:10]+"** "+" ".join(lines)+"\n")
     (out/"Intro.md").write_text("\n".join(text))
-    helper=(OLD/"prepare-dev.py").read_text().replace("!=18","!=28")
+    helper=(OLD/"prepare-dev.py").read_text().replace("!=18","!=29")
     (out/"prepare-dev.py").write_text(helper)
     kit(out)
     subprocess.run([sys.executable,"-B",str(HERE/"preview.py"),str(out)],check=True)
@@ -68,13 +70,13 @@ def assemble(out):
 Draf privat. Belum diunggah ke DEV. Jangan unggah seluruh folder ini.
 
 1. Buka Preview.html untuk artikel dan video utama 1 menit 58 detik. Transkrip dan teks Inggris tersedia. Tur singkat terpisah berdurasi 38 detik.
-2. Di Sentinel.html pilih Check approval, Replay, lalu Check stock. Ubah Read budget.
+2. Di Recovery.html pilih Holdout untuk 48 riwayat baru. Bandingkan ketiga pendekatan dan pilih kasus yang masih gagal. Di Sentinel.html pilih Check approval, Replay, lalu Check stock. Ubah Read budget.
 3. Buka DecisionLab.html untuk bukti asli 720 span dan perbandingan kedua prompt.
 4. Di Recovery.html pilih Restock dan Seats. Buka Timing untuk membandingkan hasilnya. Pilih See S-036 in Sentry untuk melihat dua waterfall dan nilai alat. Buka Dashboard untuk melihat tangkapan layar asli.
 5. Buka Try.html untuk mengecek JSONL lokal. Ekstrak Toolkit.zip dan muat replay.jsonl dari folder Toolkit.
 6. Sentinel-kit.zip berisi pemeriksa untuk uji transaksi dan 32 skenario SQLite terpisah. Evidence-kit.zip untuk 720 span awal.
 
-Uji terbaru confirm-03 mencatat 24/24 benar dan nol rekomendasi berbahaya pada 24 kasus sintetis. Bandingkan S-036 dan S-048 di bagian Timing. Seluruh 218 span, 30 transaksi dan 24 log cocok dengan Sentry. Di Recovery.html buka bagian "Why did 14 reads disappear?" untuk membandingkan 14 ID yang tidak ditemukan di ekspor lama dengan bukti uji baru. Halaman memuat hasil dari dashboard Sentry privat. Tautan dashboard akun tidak diperlukan untuk mencoba demo.
+Uji regresi confirm-03 mencatat 24/24 benar dan nol rekomendasi berbahaya pada 24 kasus sintetis. Bandingkan S-036 dan S-048 di bagian Timing. Seluruh 218 span, 30 transaksi dan 24 log cocok dengan Sentry. Di Recovery.html buka bagian "Why did 14 reads disappear?" untuk membandingkan 14 ID yang tidak ditemukan di ekspor lama dengan bukti uji baru. Halaman memuat hasil dari dashboard Sentry privat. Tautan dashboard akun tidak diperlukan untuk mencoba demo.
 
 Publikasi menunggu persetujuan. DEV.md masih menggunakan tautan lokal. Tentukan aset dan ID trace sintetis yang boleh dibagikan. Setelah ada alamat HTTPS untuk aset tersebut, prepare-dev.py dapat membuat salinan draf bertautan lengkap secara lokal. Skrip tidak mengunggah atau menerbitkan apa pun.
 """)

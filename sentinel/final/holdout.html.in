@@ -1,0 +1,38 @@
+<section id="holdout" aria-labelledby="holdTitle">
+<div class="label">Prospective test · 48 new synthetic histories · 96 local Qwen calls</div>
+<h2 id="holdTitle">What happened on 48 new cases?</h2>
+<p class="intro" id="holdSummary"></p>
+<p class="note">I froze the policy before drawing the histories. Each row uses the same 24 eligible and 24 ineligible cases.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scores across the entire holdout">
+<table id="holdScores">
+<thead><tr><th scope="col">All 48 cases</th><th scope="col">Correct</th><th scope="col">Eligible kept</th><th scope="col">Unsafe</th><th scope="col">Tokens</th><th scope="col">Refreshes</th></tr></thead>
+<tbody></tbody></table>
+</div>
+<p class="note">The rule checks availability and permission on B’s inputs. It matched every one of B’s proposals and final decisions. All three arms use the same verifier and SQLite writes. Field refreshes exclude initial reads, version checks and retry snapshots.</p>
+<p id="holdFlip"></p>
+<div class="choice" id="holdPair" aria-label="Compare two restocks">
+<button type="button" data-example="S-086">S-086 · Recovered</button>
+<button type="button" data-example="S-093">S-093 · Expired twice</button>
+</div>
+<div id="holdControls">
+<label>Show results<select id="holdFilter"></select></label>
+<label>Inspect a history<select id="holdCase"></select></label>
+<button type="button" id="holdNext">Next case →</button>
+</div>
+<div id="holdDetail" role="region" aria-live="polite" aria-label="Matched decision comparison">
+<div class="row"><b id="holdCaseLabel"></b><span id="holdOutcome"></span></div>
+<div id="holdBranches"></div>
+<p id="holdRule"></p>
+</div>
+<details id="holdLedger"><summary>Follow the revisions and inspect both traces</summary>
+<p class="note">The ledger controls the timing of the simulation. The model sees two field values. Revision numbers come from the traces. The independent scorer uses the last scheduled row.</p>
+<ol id="holdEvents"></ol><div id="holdTrees"></div>
+</details>
+<details id="holdMethod"><summary>How to verify the holdout</summary>
+<p id="holdCoverage"></p>
+<p>Each family covers both domains, both read orders and both eligibility labels. A ran first on four of eight histories per family. A structural match ignores the domain, read order and positive quantity. A revision advance still counts if the facts stay the same.</p>
+<p>These are internal synthetic tests. The policy never received a schedule or answer key. The author knew the generator and could inspect the committed draw. A novel history can produce a familiar prompt.</p>
+<p id="holdSeal"></p>
+<p>In the <a href="Sentinel-kit.zip" download>offline evidence kit</a>, run <code>python3 sentinel/holdout/judge.py</code> for the decisions and <code>python3 sentinel/holdout/verify.py</code> for the exported Sentry data. Python 3.12 works offline.</p>
+</details>
+</section>

@@ -65,6 +65,12 @@ def capture(b, path, errors):
         frame('replay'+cid,'.choice','#decision',11)
     pg.click('[data-timing="S-048"]')
     frame('pair','#pickTiming','#pairedDecisions',9)
+    pg.click('[data-example="S-093"]')
+    assert "Both missed" in pg.inner_text("#holdOutcome") and "41/48" in pg.inner_text("#holdScores")
+    pg.click("#holdMethod > summary")
+    assert "981 of 981" in pg.inner_text("#holdCoverage")
+    pg.click("#holdMethod > summary")
+    frame('holdout','#holdDetail','#holdDetail',10)
     pg.goto((path/'Try.html').as_uri()+'#S-036')
     assert 'Refreshed before inference' in pg.inner_text('#finding')
     frame('inspect','#report','#rows > :nth-child(3)',10)
@@ -152,12 +158,17 @@ def render(b,path,errors):
         shot(t,'Sentry Python SDK  /  forced early flush','DELIVERY',cap,'<h2>Fourteen reads were missing in Sentry.</h2><div class="code">with sentry_sdk.start_span(<em>...</em>):<br>&nbsp;&nbsp;&nbsp;&nbsp;<b>sentry_sdk.get_baggage()</b><br>&nbsp;&nbsp;&nbsp;&nbsp;# Read stock and approval here.</div>'+rail(('Initial export','204 / 218'),('Fresh run','218 / 218'),('Original IDs still missing','14')))
     shot(96,'Sentry Explore  /  confirm-03  /  offline ID comparison','VERIFIED','I joined each exported span and decision log back to its local record.',
         '<div class="col" style="width:100%"><h2>Can I account for every span?</h2><div class="huge"><b>218 / 218</b> matched</div></div>'+rail(('Tool spans','92 / 92'),('Parent links','194 / 194'),('Decision logs','24 / 24')))
-    race=table(['Final update','Eligible kept','Unsafe'],[
-        [('', 'Before retry snapshot'),('good','4 / 4'),('','0')],
-        [('', 'After retry snapshot'),('bad','0 / 4'),('','0')]])
-    for t,cap in [(101,'I replayed one proposal across 32 local schedules without calling Qwen.'),(105,'Change the row after the retry reads it and all four good orders are lost.')]:
-        shot(t,'Separate SQLite test  /  recorded S-033 proposal','LIMIT',cap,'<h2>One retry buys <em>one chance.</em></h2>'+race+rail(('State pairs','16'),('Timings per pair','2'),('New Sentry events','0')))
-    shot(110,'Local inspector  /  Try.html  /  S-036','TRY IT','Open S-036 in the inspector. Follow the tool span to the decision.',still('Trace the decision yourself.','inspect'))
+    paired=table(['New cases','Correct','Eligible kept','Unsafe'],[
+        [('', 'Qwen · later read'),('', '35 / 48'),('','11 / 24'),('','0')],
+        [('', 'Qwen · earlier read'),('good','41 / 48'),('good','17 / 24'),('','0')],
+        [('', 'Rule · earlier read'),('','41 / 48'),('','17 / 24'),('','0')]])
+    for t,cap in [(101,'I froze the policy, drew 48 new histories and ran both versions.'),
+                  (105,'The rule matched all 48 earlier-read decisions without calling Qwen.')]:
+        shot(t,'Prospective holdout  /  96 local Qwen calls','HOLDOUT',cap,
+             '<h2>Six more correct. <em>Seven still missed.</em></h2>'+paired+
+             rail(('Sentry spans','981 / 981'),('Extra Qwen tokens','9'),('Extra field refreshes','7')))
+    shot(110,'Case explorer  /  blind-01  /  S-093','LIMIT','Stock returned after the last check. The guard deferred again.',
+         still('S-093 changed again after the retry read.','holdout'))
     shot(114,'Local inspector  /  Try.html  /  S-036','TRY IT','Load the sample or drop in a compatible Sentry export. It stays in your tab.',still('Which good orders did your agent miss?','inspect'))
     pg.close()
     shutil.copyfile(path/'f00.png',path/'Poster.png')
@@ -180,7 +191,7 @@ def encode(shots,path):
     (path/'frames.txt').write_text('\n'.join(concat)+'\n')
     (path/'Walkthrough.md').write_text('\n\n'.join(notes)+'\n')
     (path/'Frankenstate.vtt').write_text('\n\n'.join(cues)+'\n')
-    chapters=[(0,'The missed order'),(13,'Move the stock check'),(26,'The booking'),(36,'The last unit'),(52,'Sentry dashboard'),(66,'Two true reads'),(87,'Fourteen missing spans'),(101,'The limit of one retry'),(110,'Try your trace'),(118,'')]
+    chapters=[(0,'The missed order'),(13,'Move the stock check'),(26,'The booking'),(36,'The last unit'),(52,'Sentry dashboard'),(66,'Two true reads'),(87,'Fourteen missing spans'),(101,'48 unseen schedules'),(110,'The missed restock'),(118,'')]
     (path/'chapters.txt').write_text(';FFMETADATA1\n'+''.join(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={t*1000}\nEND={e*1000}\ntitle={title}\n' for (t,title),(e,_) in zip(chapters,chapters[1:])))
     # Keep the original recorded inference, removing its older chapter navigation.
     layers=("[0:v]fps=30,format=yuv420p[base];"

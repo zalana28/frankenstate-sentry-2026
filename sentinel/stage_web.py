@@ -21,7 +21,7 @@ def build(folder, dest):
     page=(folder/"DEV.md").read_text()
     assert page.count("published: false")==1
     refs=[v for v in re.findall(r"\]\(([^)]+)\)",page) if not v.startswith("https://")]
-    assert len(refs)==len(set(refs))==28
+    assert len(refs)==len(set(refs))==29
     for name in PAGES:
         links=Assets((folder/name).read_text()).urls
         refs.extend(v for v in links if not v.startswith(("#","https://","data:")))

@@ -67,6 +67,9 @@ def check_archive(path,folder):
     run("sentinel/confirm/evaluate.py","--folder","sentinel/confirm/verified","--strict",expected=2)
     run("sentinel/confirm/timing.py")
     run("sentinel/confirm/retry_race.py","--check")
+    run("sentinel/holdout/judge.py")
+    run("sentinel/holdout/verify.py")
+    run("sentinel/holdout/test_evidence.py")
     run("sentinel/confirm/control.py")
     run("sentinel/confirm/history.py")
     run("sentinel/confirm/delivery.py")
@@ -77,7 +80,7 @@ def check_archive(path,folder):
     run("-m","unittest","sentinel.test_guard","sentinel.test_pilot","sentinel.test_research")
     run("prepare-dev.py","https://example.invalid/offline/",cwd=out)
     draft=(out/"DEV-linked-draft.md").read_text()
-    assert draft.count("https://example.invalid/offline/")==28 and draft.count("published: false")==1
+    assert draft.count("https://example.invalid/offline/")==29 and draft.count("published: false")==1
     assert "<!--PILOT-->" not in draft
     for file in ("DEV.md","Preview.html","Sentinel.html","Pilot.html","Recovery.html","Try.html"):
         src=(out/file).read_text()
