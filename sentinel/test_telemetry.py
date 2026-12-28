@@ -39,6 +39,22 @@ class SDKTests(unittest.TestCase):
         self.t = Telemetry("memory")
         self.addCleanup(self.t.close)
 
+    def test_early_read_envelope_keeps_dynamic_sampling_context(self):
+        with self.t.run("S-090", "adaptive", "warehouse", source="live") as run:
+            for tool in ("warehouse.read_stock", "warehouse.read_approved"):
+                with run.step("gen_ai.execute_tool", tool):
+                    pass
+            self.assertTrue(self.t.wait_for_early_reads(run.trace_id))
+            self.assertTrue(self.t.envelopes[0]["context_present"])
+            self.assertFalse(self.t.envelopes[0]["contains_root"])
+            run.finish({"frankenstate.proposal": "defer"})
+        self.t.close()
+        self.assertEqual([len(e["ids"]) for e in self.t.envelopes], [2, 1])
+        self.assertTrue(all(e["context_present"] and e["trace"] == run.trace_id for e in self.t.envelopes))
+        self.assertEqual({sid for e in self.t.envelopes for sid in e["ids"]},
+                         {s["id"] for s in self.t.index})
+        self.assertNotIn("public_key", json.dumps(self.t.envelopes))
+
     def test_replay_isolated_roots_steps_and_logs(self):
         import sentry_sdk as sdk
         host = sdk.get_current_scope()

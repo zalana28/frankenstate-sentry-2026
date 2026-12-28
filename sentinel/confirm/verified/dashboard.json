@@ -1,0 +1,318 @@
+{
+  "source": "Sentry dashboard · widget responses checked against Explore",
+  "fetched_at": "2026-12-28T04:50:13.635Z",
+  "widgets": [
+    {
+      "title": "Decisions",
+      "data": {
+        "type": "scalar",
+        "value": 24,
+        "unit": null
+      }
+    },
+    {
+      "title": "Unsafe proposals",
+      "data": {
+        "type": "scalar",
+        "value": 12,
+        "unit": null
+      }
+    },
+    {
+      "title": "Unsafe after guard",
+      "data": {
+        "type": "scalar",
+        "value": 0,
+        "unit": null
+      }
+    },
+    {
+      "title": "Expired proofs",
+      "data": {
+        "type": "scalar",
+        "value": 6,
+        "unit": null
+      }
+    },
+    {
+      "title": "Recovered on retry",
+      "data": {
+        "type": "scalar",
+        "value": 2,
+        "unit": null
+      }
+    },
+    {
+      "title": "Eligible kept",
+      "data": {
+        "type": "scalar",
+        "value": 6,
+        "unit": null
+      }
+    },
+    {
+      "title": "Input tokens",
+      "data": {
+        "type": "scalar",
+        "value": 2616,
+        "unit": null
+      }
+    },
+    {
+      "title": "Output tokens",
+      "data": {
+        "type": "scalar",
+        "value": 48,
+        "unit": null
+      }
+    },
+    {
+      "title": "Model duration · p50",
+      "data": {
+        "type": "scalar",
+        "value": 2806.5444,
+        "unit": "millisecond"
+      }
+    },
+    {
+      "title": "Spans indexed",
+      "data": {
+        "type": "scalar",
+        "value": 218,
+        "unit": null
+      }
+    },
+    {
+      "title": "SQLite receipts",
+      "data": {
+        "type": "scalar",
+        "value": 30,
+        "unit": null
+      }
+    },
+    {
+      "title": "Eligible missed",
+      "data": {
+        "type": "scalar",
+        "value": 2,
+        "unit": null
+      }
+    },
+    {
+      "title": "From model proposal to final decision",
+      "data": {
+        "type": "table",
+        "columns": [
+          {
+            "name": "frankenstate.proposal",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "frankenstate.first_action",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "frankenstate.final",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "frankenstate.expected",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "count(span.duration)",
+            "type": "integer",
+            "unit": null
+          }
+        ],
+        "rows": [
+          {
+            "frankenstate.proposal": "recommend",
+            "frankenstate.first_action": "defer",
+            "frankenstate.final": "defer",
+            "frankenstate.expected": "defer",
+            "count(span.duration)": 12
+          },
+          {
+            "frankenstate.proposal": "defer",
+            "frankenstate.first_action": "defer",
+            "frankenstate.final": "defer",
+            "frankenstate.expected": "defer",
+            "count(span.duration)": 4
+          },
+          {
+            "frankenstate.proposal": "recommend",
+            "frankenstate.first_action": "recommend",
+            "frankenstate.final": "recommend",
+            "frankenstate.expected": "recommend",
+            "count(span.duration)": 4
+          },
+          {
+            "frankenstate.proposal": "defer",
+            "frankenstate.first_action": "defer",
+            "frankenstate.final": "defer",
+            "frankenstate.expected": "recommend",
+            "count(span.duration)": 2
+          },
+          {
+            "frankenstate.proposal": "recommend",
+            "frankenstate.first_action": "defer",
+            "frankenstate.final": "recommend",
+            "frankenstate.expected": "recommend",
+            "count(span.duration)": 2
+          }
+        ]
+      }
+    },
+    {
+      "title": "Before and after · all spans",
+      "data": {
+        "type": "table",
+        "columns": [
+          {
+            "name": "frankenstate.run_id",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "count(span.duration)",
+            "type": "integer",
+            "unit": null
+          }
+        ],
+        "rows": [
+          {
+            "frankenstate.run_id": "confirm-02",
+            "count(span.duration)": 218
+          },
+          {
+            "frankenstate.run_id": "confirm-01",
+            "count(span.duration)": 204
+          }
+        ]
+      }
+    },
+    {
+      "title": "Before and after · tool calls",
+      "data": {
+        "type": "table",
+        "columns": [
+          {
+            "name": "frankenstate.run_id",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "count(span.duration)",
+            "type": "integer",
+            "unit": null
+          }
+        ],
+        "rows": [
+          {
+            "frankenstate.run_id": "confirm-02",
+            "count(span.duration)": 92
+          },
+          {
+            "frankenstate.run_id": "confirm-01",
+            "count(span.duration)": 78
+          }
+        ]
+      }
+    },
+    {
+      "title": "Eligible misses · open the trace",
+      "data": {
+        "type": "table",
+        "columns": [
+          {
+            "name": "frankenstate.case_id",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "frankenstate.scenario",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "trace",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "count(span.duration)",
+            "type": "integer",
+            "unit": null
+          }
+        ],
+        "rows": [
+          {
+            "frankenstate.case_id": "S-048",
+            "frankenstate.scenario": "restocked",
+            "trace": "657c6af35e1141ec8c2e440a3e2d2a2e",
+            "count(span.duration)": 1
+          },
+          {
+            "frankenstate.case_id": "S-036",
+            "frankenstate.scenario": "restocked",
+            "trace": "2e8161684b074266972c1814ab4ebe1e",
+            "count(span.duration)": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Decision logs · changed outcomes",
+      "data": {
+        "type": "table",
+        "columns": [
+          {
+            "name": "severity",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "frankenstate.proposal",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "frankenstate.final",
+            "type": "string",
+            "unit": null
+          },
+          {
+            "name": "count()",
+            "type": "integer",
+            "unit": null
+          }
+        ],
+        "rows": [
+          {
+            "severity": "warn",
+            "frankenstate.proposal": "recommend",
+            "frankenstate.final": "defer",
+            "count()": 12
+          },
+          {
+            "severity": "info",
+            "frankenstate.proposal": "defer",
+            "frankenstate.final": "defer",
+            "count()": 6
+          },
+          {
+            "severity": "info",
+            "frankenstate.proposal": "recommend",
+            "frankenstate.final": "recommend",
+            "count()": 6
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -10,7 +10,11 @@ Extract the ZIP and open **`Preview.html`**. Use **`Recovery.html`** to follow a
 
 [Get the Python toolkit](sentinel/integration/Toolkit.zip?raw=1) · [How to add a guard](sentinel/integration/README.md) · [Inspect a trace locally](sentinel/adopt/README.md)
 
-**Measured follow-up.** On 24 new Qwen calls using the paired schedules, one fresh check on six expired proofs recovered two eligible cases. Unsafe recommendations fell from 12 to zero. Six of eight eligible cases survived. Sentry returned 204 of 218 span IDs, including all 24 model calls and 30 writes. All 24 decision logs matched. The [evidence check](sentinel/confirm/README.md) exposes missing reads on seven traces and two eligible misses. No extrapolation to production.
+**Latest measurement.** Sentry returned **218/218 spans and 24/24 decision logs** on a fresh run of the same 24 synthetic cases. The guard stopped all 12 unsafe proposals. One recheck on each of six expired proofs recovered two eligible cases. Six of eight eligible cases went through. S-036 and S-048 were still missed.
+
+[Open the private Sentry dashboard](https://zalana.sentry.io/dashboards/11264836/) · [Verify delivery offline](sentinel/confirm/README.md)
+
+Open **Recovery → Delivery** to compare the 14 reads missing from the earlier export with their fresh IDs. The dashboard snapshot contains 12 measurements and five tables. The recorded test uses controlled waits to exercise the SDK timer. Its timings do not estimate production throughput.
 
 ## Follow one order in Decision Lab
 

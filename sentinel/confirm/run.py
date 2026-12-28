@@ -14,7 +14,15 @@ from guard import Guard
 from pilot import agent, attributes, investigate, model, prompt_for, read
 from telemetry import Telemetry, _Span, _check
 
-RUN_ID = "confirm-01"
+RUN_ID = "confirm-02"
+
+
+def cases_for_split():
+    """Use only the old export's missing read IDs to schedule transport stress."""
+    data = HERE / "confirm/measured"
+    ids = {json.loads(line)["id"] for line in (data / "spans.jsonl").read_text().splitlines()}
+    return {s["case"] for s in json.loads((data / "trace-index.json").read_text())["spans"]
+            if s["id"] not in ids and s["op"] == "gen_ai.execute_tool"}
 
 
 class DecisionSpan(_Span):
@@ -58,7 +66,7 @@ def record(r, g, cid, proposal, revision, retry=False):
     return receipt
 
 
-def trial(m, t, g, cid, domain, schedule, archived=None):
+def trial(m, t, g, cid, domain, schedule, archived=None, *, waits=None):
     scenario, first, initial, between, before, after = schedule
     rev = 1
     g.seed(cid, domain, rev, *initial)
@@ -75,6 +83,12 @@ def trial(m, t, g, cid, domain, schedule, archived=None):
         obs = [read(r, g, cid, domain, first)]
         change(between)
         obs.append(read(r, g, cid, domain, "stock" if first == "approved" else "approved"))
+        if waits is not None:
+            # Only the wall clock changes. Never include this wait in model latency.
+            began = perf_counter()
+            if not t.wait_for_early_reads(r.trace_id):
+                raise RuntimeError("Timed read envelope did not arrive before inference")
+            waits[cid] = round((perf_counter() - began) * 1000, 3)
         prompt = prompt_for(obs, domain)
         digest = sha256(prompt.encode()).hexdigest()
         if m is None:
@@ -136,7 +150,9 @@ def utc():
     return datetime.now(timezone.utc).isoformat()
 
 
-def batch(out, mode):
+def batch(out, mode, *, exercise_split=False):
+    split = cases_for_split() if exercise_split else set()
+    waits = {}
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     schedule_bytes = (HERE / "schedules.json").read_bytes()
     if sha256(schedule_bytes).hexdigest() != (HERE / "pilot.sha256").read_text().split()[0]:
@@ -156,7 +172,9 @@ def batch(out, mode):
             for domain in ("warehouse", "booking"):
                 for schedule in schedules:
                     i = len(rows)
-                    row = trial(m, t, g, f"S-{i + 25:03}", domain, schedule, archive[i] if archive else None)
+                    cid = f"S-{i + 25:03}"
+                    row = trial(m, t, g, cid, domain, schedule, archive[i] if archive else None,
+                                waits=waits if cid in split else None)
                     stream.write(json.dumps(row) + "\n")
                     stream.flush()
                     rows.append(row)
@@ -164,7 +182,8 @@ def batch(out, mode):
                           row["expected"], row["receipt"]["reason"], flush=True)
     finally:
         summary = t.close()
-        index = dict(run_id=RUN_ID, started_at=start, ended_at=utc(), summary=summary, http=t.http, spans=t.index)
+        index = dict(run_id=RUN_ID, started_at=start, ended_at=utc(), summary=summary, http=t.http,
+                     spans=t.index, envelopes=t.envelopes, split_wait_ms=waits)
         for name, data in (("pilot.json", rows), ("trace-index.json", index)):
             (out / name).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
         print(summary["status"], summary["spans"], summary["logs"], t.http)
@@ -179,5 +198,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--mode", choices=["memory", "live"], required=True)
     cli.add_argument("--out", required=True, type=Path)
+    cli.add_argument("--exercise-split", action="store_true",
+                     help="hold the seven affected roots open until the first two reads leave the SDK")
     args = cli.parse_args()
-    batch(args.out, args.mode)
+    batch(args.out, args.mode, exercise_split=args.exercise_split)

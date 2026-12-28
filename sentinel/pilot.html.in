@@ -173,7 +173,7 @@ function paint(){
  }).join("");
 }
 const sum=fn=>data.reduce((a,r)=>a+fn(r),0);
-el("coverage").textContent=sum(r=>r.remote)+" of "+sum(r=>r.tree.length)+" local span IDs matched the Sentry export. All 24 trace roots, model calls, transactions and logs matched. Four booking traces lack two initial reads each. Their cause is unknown. No real orders were placed.";
+el("coverage").textContent=sum(r=>r.remote)+" of "+sum(r=>r.tree.length)+" local span IDs matched the Sentry export. All 24 trace roots, model calls, transactions and logs matched. Four booking traces lack two initial reads each. Sentry counted eight rejections for missing sampling context in that window. Its counters do not identify individual reads. No real orders were placed.";
 const chats=data.map(r=>r.tree.find(s=>s.exported?.["span.op"]==="gen_ai.chat").exported);
 const times=data.map(r=>r.model.latency_ms).sort((a,b)=>a-b);
 const tokens=key=>chats.reduce((sum,s)=>sum+s["gen_ai.usage."+key+"_tokens"],0).toLocaleString("en-US");

@@ -73,29 +73,81 @@ tr.best td{font-weight:680;color:var(--accent)}
 .shortcuts button small{font-size:12px}
 #filter{margin-top:15px}
 #cost{padding-bottom:4px}
+#delivery,#dashboard{scroll-margin:24px}
+.resultsRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:24px 0}
+.resultsRow div{padding:20px 8px 20px 0}
+.resultsRow strong{display:block;font-size:clamp(24px,3.3vw,44px);letter-spacing:-.04em;color:#075c49}
+.resultsRow span{display:block;font-size:15px}
+#pairedReads{padding:18px 0}
+.readPair{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;padding:14px 0;border-block-end:1px solid var(--line)}
+.readPair span{display:block;font-size:14px}
+.readPair small{display:block;font-weight:660;color:var(--accent)}
+#blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+#blocks div{background:#fffdf6;padding:16px}
+#blocks strong{display:block;font-size:27px;color:var(--accent)}
+#queries table{min-width:460px}
+#queries td{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+@media(max-width:680px){.resultsRow,.readPair{grid-template-columns:1fr 1fr;gap:8px}.resultsRow div{padding:8px 0}.readPair b{grid-column:1/-1}#blocks{grid-template-columns:repeat(2,minmax(0,1fr))}#blocks div{padding:11px}#blocks strong{font-size:23px}}
 @media(max-width:850px){#cases{width:100%;margin:3px 0 0;max-width:none}.choice button{flex:auto}nav{gap:15px}header,footer{gap:4px 18px}.row{gap:8px 16px}}
 @media(max-width:680px){body{font-size:16px}section{padding-top:26px}.choice{margin-top:18px}.choice button{font-size:15px;padding:6px 8px}#decision ol{display:block;margin:16px 0}#decision li{margin-top:16px;padding-top:10px}#decision h3{margin:4px 0}#decision p{font-size:17px}#decision li small{font-size:14px}th,td{font-size:14px;padding:12px 3px}.legend{font-size:15px}#evidence div{grid-template-columns:1fr auto;gap:2px}#evidence div>span{grid-column:1 / -1}#evidence div>small{grid-column:2;grid-row:2}nav{gap:6px 14px}}
+#dashboard .note,#dashboard h3{margin-top:20px}
+#checkPair{margin-top:14px}
+#delivery .note{margin-top:12px}
+@media(max-width:680px){
+ nav{width:100%;justify-content:space-between;gap:0 8px;font-size:clamp(14px,3.65vw,16px)}
+ #queries table{min-width:0;margin:0}
+ #queries thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ #queries tr{display:block;padding:10px 0;border-top:1px solid var(--line)}
+ #queries td{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:none;padding:4px 0;font-size:16px}
+ #queries td::before{content:attr(data-label);text-align:left;font-weight:650}
+ #pairedReads .readPair div{min-width:0}
+ #pairedReads code{font-size:clamp(11px,3.3vw,14px)}
+}
 </style></head><body>
 <header><a href="Preview.html" class="brand"><svg viewBox="0 0 36 32" width="30" height="28" stroke-width="4" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
-<nav aria-label="Evidence"><a href="Try.html">Trace inspector</a><a href="Sentinel.html">Replay</a><a href="#cost">Token cost</a></nav></header>
+<nav aria-label="Evidence"><a href="#delivery">Delivery</a><a href="#dashboard">Dashboard</a><a href="#cost">Tokens</a><a href="Try.html">Inspector</a><a href="Sentinel.html">Replay</a></nav></header>
 <main>
-<section><div class="label">Measured follow-up · 24 local Qwen calls · Sentry Explore export</div>
+<section><div class="label">Sentry Explore · 218/218 spans matched · 24 local Qwen calls</div>
 <h1>When is a retry worth it?</h1>
 <p class="intro">Six recommendations expired before the write. A single fresh check recovered two, without asking the model again. Try the last unit to see when the same check still says no.</p>
 <div class="choice"><button data-id="S-035">Access restored</button><button data-id="S-033">Last unit</button><button data-id="S-048">Missed sale</button><select id="cases" aria-label="Recorded case"></select></div>
 <div id="decision" aria-live="polite" aria-atomic="true"></div>
 <a id="diagnose" href="Try.html">Diagnose this trace →</a>
-<details id="proof"><summary>Inspect the Sentry spans and local receipts</summary><div id="proofData"><div class="row"><strong>Trace ID</strong><code id="trace"></code></div><div id="evidence"></div><details><summary>Read the exported JSON and SQLite results</summary><pre tabindex="0" id="raw"></pre></details></div></details>
+<details id="proof"><summary>Inspect the Sentry spans and local receipts</summary><div id="proofData"><div class="row"><strong>Trace ID</strong><code id="trace"></code></div><p class="note">Sentry IDs and attributes grouped by parent. Siblings follow local SDK completion order.</p><div id="evidence"></div><details><summary>Read the exported JSON and SQLite results</summary><pre tabindex="0" id="raw"></pre></details></div></details>
 </section>
 <section><div class="label">Same 24 proposals at each step</div>
 <h2>Zero unsafe decisions can still cost sales.</h2><p>Eight cases were eligible at write time. The first transaction kept four. A second transaction on stale proofs kept six. Two early deferrals remained out of reach.</p>
 <table><thead><tr><th>Stage</th><th>Unsafe</th><th>Kept</th><th>Missed</th><th>Correct</th></tr></thead><tbody id="scores"></tbody></table>
 <p class="note">The read count excludes version lookups and transaction checks. The verifier refreshed 14 individual fields, then six expired proofs each required a fresh two-field snapshot. The retry wrote six extra receipts. It never retried a second time or upgraded a model deferral.</p></section>
-<section><h2>Can you audit every read?</h2><p id="coverage"></p>
-<label for="filter">Inspect</label> <select id="filter"><option value="all">All decisions</option><option value="missing">Incomplete read evidence</option><option value="stale">Expired proofs</option><option value="missed">Eligible misses</option><option value="recovered">Recovered recommendations</option></select>
+<section id="delivery"><div class="label">Sentry ingestion · before and after</div>
+<h2>Why did 14 reads disappear?</h2>
+<p class="intro">The SDK sent two reads before each slow model call finished. The worker had no sampling context for those early batches. Sentry reported <code>missing_dsc</code>. I initialized the context inside the active root and ran the same 24 cases again.</p>
+<div class="resultsRow">
+<div><span>Spans indexed</span><strong id="spanChange"></strong></div>
+<div><span>Tool calls indexed</span><strong id="toolChange"></strong></div>
+<div><span>Rejected for missing context</span><strong id="rejectChange"></strong></div>
+</div>
+<p id="coverage"></p>
+<p class="note">Each run used fresh IDs. The first run still lacks 14 reads. The project counters give the rejection reason in aggregate. The IDs below pair each missing local read with its new Sentry evidence by case, tool, value and revision.</p>
+<label for="checkPair">Compare one of the seven tests</label> <select id="checkPair"></select>
+<div id="pairedReads" aria-live="polite"></div>
+<button class="cta" id="openPair">Inspect this trace ↑</button>
+<details><summary>How I tested the fix</summary>
+<p>Both runs used Sentry Python SDK 3.1.0. I called <code>sentry_sdk.get_baggage()</code> immediately after entering the agent span. The returned header is discarded. This creates the sampling context while the scoped client is active.</p>
+<p>In the new run, I held the seven affected roots open until the SDK sent their initial pair. Three other pairs also left early. All 34 span batches carried matching context. Each deliberate pause preceded the model span. Agent wall time includes the pause.</p>
+<p>The independent checker matched each of the 194 child spans to its actual parent. Only a matching Sentry ID counts as received. Run <code>python3 sentinel/confirm/delivery.py</code> in the evidence kit.</p>
+</details>
+</section>
+<section id="dashboard"><div class="label">Offline snapshot · Sentry dashboard</div><h2>Decision reliability</h2>
+<p>These 17 results came from the saved Sentry dashboard. The primary metrics cover the new run. Two tables compare both runs.</p>
+<div id="blocks"></div><div id="queries"></div>
+<p class="note">Captured on 28 December 2026 at 04:50 UTC. The median here is measured by the chat spans. The local model timer below covers the inference request.</p>
+<h3>Explore the 24 traces</h3>
+<label for="filter">Inspect</label> <select id="filter"><option value="all">All decisions</option><option value="split">Seven forced early sends</option><option value="stale">Expired proofs</option><option value="missed">Eligible misses</option><option value="recovered">Recovered recommendations</option></select>
 <div class="shortcuts" id="links"></div><p class="note" id="filterStatus" role="status"></p>
-<p class="note">The project recorded synthetic recommendations only. A missing initial read limits the diagnosis of what the model saw. The transaction and final action can still be checked independently.</p>
-<details><summary>Reproduce the Sentry query</summary><p>In Explore, use 28 December 2026, 04:05–04:08 UTC. Filter <code>frankenstate.run_id:confirm-01 span.op:gen_ai.invoke_agent</code>. Group by <code>frankenstate.proposal</code> for 18 recommendations and 6 deferrals. Add <code>frankenstate.expected:defer frankenstate.final:recommend</code> to look for unsafe outcomes. Check for 24 roots before interpreting a zero.</p><p>The dashboard download is an API template. Choose the right project and adjust its time range and run ID for your data. The demo never contacts Sentry.</p></details>
+<p class="note">All orders and reservations are synthetic. A changed decision triggers a warning log. A separate audit checks the receipt.</p>
+<details><summary>Reproduce the Sentry query</summary><p>In Explore, use 28 December 2026, 04:04–04:49 UTC. Filter <code>frankenstate.run_id:confirm-02 span.op:gen_ai.invoke_agent</code>. Group by <code>frankenstate.proposal</code> for 18 recommendations and 6 deferrals. Add <code>frankenstate.expected:defer frankenstate.final:recommend</code> to look for unsafe outcomes. Check for 24 roots before interpreting a zero.</p><p>The dashboard download is a portable copy of the saved query configuration. Choose the right project and adjust its time range and run ID for your data. The demo never contacts Sentry.</p></details>
 </section>
 <section id="cost"><div class="label">Original 48 orders · model spans paired by case</div>
 <h2>Where did the warning tokens go?</h2>
@@ -136,7 +188,7 @@ function paint(r){
   $("evidence").append(row);
  };
  const walk=(parent,depth)=>{for(const s of r.spans.filter(s=>s.parent_span===parent)){
-  line((depth?"↳ ".repeat(depth):"")+s["span.description"]+(s["frankenstate.final"]?" · "+s["frankenstate.final"]:""),s.id,"Sentry");walk(s.id,depth+1);
+  line((depth?"↳ ".repeat(depth):"")+s["span.description"]+(s["frankenstate.read_field"]?" · "+s["frankenstate.tool_value"]+" at r"+s["frankenstate.observed_revision"]:"")+(s["frankenstate.final"]?" · "+s["frankenstate.final"]:""),s.id,"Sentry");walk(s.id,depth+1);
  }};
  walk(null,0);
  r.missing.forEach(k=>line(k,"Absent from export","Local only"));
@@ -147,9 +199,61 @@ function choose(id){const r=lookup(id)||lookup("S-035");paint(r);history.replace
 $("cases").onchange=e=>choose(e.target.value);
 document.querySelectorAll(".choice button[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id));
 $("scores").innerHTML=[["raw","Model"],["veto","Verifier"],["first","First write"],["final","With retry"]].map(([k,t])=>'<tr class="'+(k==="final"?"best":"")+'"><td>'+t+'</td><td>'+m[k].unsafe+'</td><td>'+m[k].kept+'/8</td><td>'+m[k].missed+'</td><td>'+m[k].correct+'/24</td></tr>').join("");
-$("coverage").textContent=m.exported+" of "+m.local+" span IDs matched. "+m.partial+" traces lack early reads. All 24 agent roots, 24 model calls and 30 database transactions matched."+ (m.logs===24?" All 24 Sentry logs also matched.":" Logs have not been independently reconciled for this run.");
+const comp=d.comparison,widgets=d.dashboard.widgets;
+const counts=comp.counts;
+const difference=(before,after)=>fmt(before)+" → "+fmt(after);
+function metricByRun(i,run){
+ return widgets[i].data.rows.find(x=>x["frankenstate.run_id"]===run)["count(span.duration)"];
+}
+$("spanChange").textContent=difference(metricByRun(13,"confirm-01"),metricByRun(13,"confirm-02"));
+$("toolChange").textContent=difference(metricByRun(14,"confirm-01"),metricByRun(14,"confirm-02"));
+const rejected="span.invalid.missing_dsc";
+$("rejectChange").textContent=difference(counts.before[rejected],counts.after[rejected]-counts.before[rejected]);
+$("coverage").textContent=m.exported+" of "+m.local+" span IDs matched. All 24 roots, 24 model calls, 30 transactions and 24 Sentry logs matched the local record.";
+function el(tag,parent,content,css){
+ const x=document.createElement(tag); if(content!==undefined)x.textContent=content;
+ if(css)x.className=css;parent.append(x);return x;
+}
+for(const id of comp.tested)$("checkPair").add(new Option(id+" · "+nice(lookup(id).scenario),id));
+function renderPair(){
+ const id=$("checkPair").value;
+ $("pairedReads").replaceChildren();
+ for(const read of comp.paired.filter(x=>x.case===id)){
+  const pair=el("div",$("pairedReads"),undefined,"readPair");
+  el("b",pair,nice(read.field)+" · "+String(read.value)+" at r"+read.revision);
+  for(const [caption,value] of [["Old ID · absent",read.old],["New ID · indexed",read.new]]){
+   const cell=el("div",pair);el("small",cell,caption);el("code",cell,value);
+  }
+ }
+ $("openPair").textContent="Inspect "+id+" in the new run ↑";
+}
+$("checkPair").onchange=renderPair;renderPair();
+$("openPair").onclick=()=>{
+ choose($("checkPair").value);$("proof").open=true;$("cases").focus();$("decision").scrollIntoView({block:"start"});
+};
+for(const w of widgets){
+ const x=w.data;
+ if(x.type==="scalar"){
+  const cell=el("div",$("blocks"));el("span",cell,w.title);
+  el("strong",cell,x.unit==="millisecond"?(x.value/1000).toFixed(2)+" s":fmt(x.value));
+ }else{
+  const det=el("details",$("queries"));el("summary",det,w.title);
+  const area=el("div",det,undefined,"scroll");area.tabIndex=0;
+  const tbl=el("table",area),head=el("tr",el("thead",tbl)),body=el("tbody",tbl);
+  for(const c of x.columns)el("th",head,c.name.startsWith("count(")?"Count":nice(c.name.replace("frankenstate.","")));
+  for(const row of x.rows){
+   const tr=el("tr",body);
+   for(const c of x.columns){
+    const val=row[c.name],td=el("td",tr);td.dataset.label=head.children[tr.children.length-1].textContent;
+    if(c.name==="trace"){
+     const link=el("a",td,val.slice(0,8)+" ↗");link.href="Try.html#"+row["frankenstate.case_id"];
+    }else td.textContent=val;
+   }
+  }
+ }
+}
 function filter(){
- const f=$("filter").value, selected=rows.filter(r=>f==="all"||f==="stale"&&r.retry||f==="missing"&&r.missing.length||f===r.reason);
+ const f=$("filter").value, selected=rows.filter(r=>f==="all"||f==="stale"&&r.retry||f==="split"&&d.comparison.tested.includes(r.case)||f===r.reason);
  $("links").replaceChildren();
  for(const r of selected){const b=document.createElement("button");b.textContent=r.case.slice(2);b.dataset.id=r.case;
  b.setAttribute("aria-label",r.case+" · "+r.reason+(r.missing.length?" · partial reads":""));
@@ -162,5 +266,5 @@ const u=d.usage,unch=u.unchanged.input_tokens.delta,changed=u.changed.input_toke
 $("tokens").textContent="The warning added "+fmt(total)+" input tokens. "+(100*unch/total).toFixed(1)+"% went to the "+u.unchanged.cases+" orders whose decisions stayed the same.";
 $("sameBar").style.flex=unch;$("changeBar").style.flex=changed;
 $("same").textContent=fmt(unch)+" tokens · same action";$("change").textContent=fmt(changed)+" tokens · changed action";
-$("measured").textContent="Separate follow-up · "+fmt(m.input_tokens)+" input and "+fmt(m.output_tokens)+" output tokens. Median local inference took "+(m.median_ms/1000).toFixed(2)+" s. No hosted inference fee. Electricity was not measured.";
+$("measured").textContent="Verified run · "+fmt(m.input_tokens)+" input and "+fmt(m.output_tokens)+" output tokens. Median local inference took "+(m.median_ms/1000).toFixed(2)+" s. No hosted inference fee. Electricity was not measured.";
 </script></body></html>

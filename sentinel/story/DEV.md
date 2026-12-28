@@ -25,7 +25,7 @@ The agent read diagonally. The warehouse only ever existed one row at a time.
 
 I made 24 pairs of synthetic orders with identical prompts within each pair. Qwen sees no IDs or revisions. An order qualifies if it has positive stock and approval together at decision time.
 
-Sentry let me follow that mistake from a single stale field to **17 corrected decisions with no regressions**. Then I found a second way for a correct answer to go stale.
+Sentry let me follow that mistake from a single stale field to **17 corrected decisions with no regressions**. Then I found a second race at the write, and a bug in my tracing setup that hid the first two reads on slow calls.
 
 You get one more tool call on B. **Which fact would you check again?**
 
@@ -174,7 +174,7 @@ Plain code can enforce this rule. Running Qwen exposed how even the order of two
 
 In [the first pilot](Pilot.html), I ran 12 scripted schedules twice, once for stock and approval and once for seats and membership. In **S-009** the verifier agreed with Qwen at r1. Someone took the last unit before SQLite recorded the decision at r2. The guard caught that race, but it also declined two eligible orders. An offline replay suggested a fix.
 
-I ran **24 fresh local Qwen calls** on the same schedules, with new IDs. When a proof expired, I read both fields once more and tried the original recommendation under a new request ID. The second write had to pass the same checks. No second model call.
+I tested the fix in two batches of 24 fresh local Qwen calls on those same schedules. Both batches gave the same decisions. When a proof expired, I read both fields once more and tried the original recommendation under a new request ID. The second write had to pass the same checks. No second model call.
 
 | Follow-up run | Unsafe | Eligible kept | Correct |
 | --- | ---: | ---: | ---: |
@@ -183,17 +183,36 @@ I ran **24 fresh local Qwen calls** on the same schedules, with new IDs. When a 
 | First write | **0** | 4/8 | 20/24 |
 | With one retry | **0** | **6/8** | **22/24** |
 
-Filter Explore by `frankenstate.run_id:confirm-01 frankenstate.case_id:S-035`. In trace `b7d22eefd285469c83a3feaf75fe8499`, permission went yes → no → yes. Transaction `ab7f604ac0b9f37e` rejected the r1 proof at r3. Transaction `a10843114de2590c` accepted fresh proof at r3. In **S-033**, the unit was still gone. The retry correctly deferred.
+Filter Explore by `frankenstate.run_id:confirm-02 frankenstate.case_id:S-035`. In trace `5d16b9aa35cd4854a6c7fdd695c27d2f`, permission went yes → no → yes. Transaction `b722ec42fe849c80` rejected the r1 proof at r3. Transaction `a2f4fcfa35168ebf` accepted fresh proof at r3. In **S-033**, the unit was still gone. The retry correctly deferred.
 
 Six retries rescued S-035 and S-047. The two misses, S-036 and S-048, started with model deferrals. My guard never turns a no into a yes. These are deliberately paired scenarios. They don’t estimate a production failure rate.
 
-The confirmation used 2,616 input and 48 output tokens. Median local model time was 2.50 seconds. There was no hosted inference fee. I didn’t measure electricity.
+Each batch used 2,616 input and 48 output tokens. The final run’s median chat span was 2.81 seconds. There was no hosted inference fee. I didn’t measure electricity.
 
-### Can I trust the trace itself?
+### Why did 14 reads disappear?
 
-I matched Sentry span IDs and parent links against the SDK manifest, then joined each log to its trace and root span. In the new run **all 24 model spans, 30 transactions and 24 decision logs matched**. Twelve warnings marked a changed decision. A warning alone can’t tell you if a change helped.
+My SDK counted 218 spans in `confirm-01`. Every HTTP response was 200. Explore showed **204**. The seven incomplete traces all had model calls longer than five seconds. Each lacked exactly the two initial reads.
 
-The original archive has 720/720 spans. The first pilot has 198/206. The confirmation has **204/218**. Seven traces each lack two initial reads in the export. I don’t know why. The inspector labels those reads as local only. In the Sentinel kit, `python3 sentinel/confirm/evaluate.py --strict` lists the affected traces and eligible misses and exits with code 2. It never substitutes a local read for Sentry evidence.
+I checked the project’s ingestion outcomes. Sentry reported **14 invalid spans** with reason `missing_dsc`, meaning missing dynamic sampling context. The counts are aggregate. The trace IDs came from comparing Explore with the local SDK manifest.
+
+I reproduced the split in memory. The Python SDK’s timer sent the reads while the agent was still running. The background worker couldn’t see my scoped client, so the first batch had an empty trace header. I initialized the context inside the active agent span, before the first tool call.
+
+```python
+with sentry_sdk.start_span(name="invoke_agent Sentinel", attributes=attrs):
+    sentry_sdk.get_baggage()  # Build the sampling context now. Discard the header.
+    # Read stock and approval here.
+```
+
+For `confirm-02`, I deliberately held those seven roots open until their reads left the SDK. The pauses came before inference. All 14 new reads arrived. The old IDs remain absent. [Compare the read pairs](Recovery.html#delivery).
+
+| Sentry evidence | First run | After the fix |
+| --- | ---: | ---: |
+| Indexed tool spans | 78/92 | **92/92** |
+| All indexed spans | 204/218 | **218/218** |
+| Matching decision logs | 24/24 | 24/24 |
+| New `missing_dsc` rejections | 14 | **0** |
+
+In the Sentinel kit, `python3 sentinel/confirm/delivery.py` checks both runs. All 194 child spans in the new run point to the expected parent. The [dashboard snapshot](Recovery.html#dashboard) shows all 17 saved Sentry widgets offline. Two eligible cases are still flagged. A complete trace can document a bad decision.
 
 Now I ask a second question whenever I see zero unsafe recommendations. **How many good orders did we keep?**
 

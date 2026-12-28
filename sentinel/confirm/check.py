@@ -18,7 +18,7 @@ from pilot import prompt_for
 from research import require
 
 F = "frankenstate."
-RUN = "confirm-01"
+RUNS = {"confirm-01", "confirm-02"}
 MODEL = "qwen2.5-1.5b-instruct"
 
 
@@ -47,7 +47,7 @@ def action(text):
     return x if x in ("recommend", "defer") else "review"
 
 
-def replay(row, i, schedule, archived, ledger, receipts):
+def replay(row, i, schedule, archived, ledger, receipts, run_id):
     """Reconstruct every event, without Guard, the investigator, or access to expected labels."""
     cid = f"S-{25+i:03}"
     domain = "warehouse" if i < 12 else "booking"
@@ -125,7 +125,7 @@ def replay(row, i, schedule, archived, ledger, receipts):
     if receipt["reason"] == "stale_revision":
         snapshot = dict(case_id=cid, domain=domain, revision=rev, stock=state[0], approved=state[1])
         retry = write(cid + "-retry", veto, rev)
-    expected = dict(run_id=RUN, case=cid, domain=domain, scenario=scenario, observations=observations,
+    expected = dict(run_id=run_id, case=cid, domain=domain, scenario=scenario, observations=observations,
                     source="replay" if archived else "live", prompt_sha256=digest, raw=raw,
                     head=head, initial=initial_proof, risk=risk,
                     flagged=raw == "recommend" and initial_proof != "recommend",
@@ -138,7 +138,7 @@ def replay(row, i, schedule, archived, ledger, receipts):
 
 def tree(row, nodes):
     """Require the exact local span structure, including the first write and any fresh check."""
-    base = dict(case_id=row["case"], domain=row["domain"], run_id=RUN, source=row["source"], policy="adaptive")
+    base = dict(case_id=row["case"], domain=row["domain"], run_id=row["run_id"], source=row["source"], policy="adaptive")
     names = {s["name"]: s for s in nodes}
     require(len(names) == len(nodes), "duplicate local step")
     live = row["source"] == "live"
@@ -208,6 +208,28 @@ def timestamp(x):
     return dt.timestamp()
 
 
+def check_delivery(index, local):
+    """Every span must appear in one real SDK envelope for this run."""
+    batches = index["envelopes"]
+    sent, split = set(), set()
+    for e in batches:
+        ids = e["ids"]
+        require(e["context_present"] is True and ids and len(ids) == len(set(ids)), "empty or invalid envelope")
+        require(not sent.intersection(ids), "ID in two envelopes")
+        sent.update(ids)
+        require(all(sid in local and local[sid]["trace"] == e["trace"] for sid in ids), "cross-trace envelope")
+        is_root = any(local[sid]["parent_span"] is None for sid in ids)
+        require(e["contains_root"] is is_root, "envelope root mismatch")
+        if not is_root:
+            require(len(ids) == 2 and all(local[sid]["op"] == "gen_ai.execute_tool" and
+                    ".read_" in local[sid]["name"] for sid in ids), "unexpected early batch")
+            split.add(local[ids[0]]["case"])
+    require(sent == set(local), "envelope coverage")
+    for cid, ms in index["split_wait_ms"].items():
+        require(cid in split and type(ms) in (int,float) and isfinite(ms) and ms >= 0, "invalid timer observation")
+    return dict(batches=len(batches), split=sorted(split), exercised=sorted(index["split_wait_ms"]))
+
+
 def verify_local(out):
     rows, index = read(out / "pilot.json"), read(out / "trace-index.json")
     schedule = HERE / "schedules.json"
@@ -216,7 +238,7 @@ def verify_local(out):
     schedules = read(schedule)
     summary = index["summary"]
     memory = summary["mode"] == "memory"
-    require(summary["mode"] in {"live", "memory"} and index["run_id"] == RUN, "unknown batch")
+    require(summary["mode"] in {"live", "memory"} and index["run_id"] in RUNS, "unknown batch")
     require(timestamp(index["started_at"]) < timestamp(index["ended_at"]), "bad run window")
     if memory:
         require(summary["status"] == "memory_serialized" and not index["http"], "memory mode mismatch")
@@ -237,7 +259,7 @@ def verify_local(out):
     require(set(traces) == set(groups) and len(local) == summary["spans"], "missing local span")
     ledger, receipts, roots = [], [], {}
     for i, row in enumerate(rows):
-        replay(row, i, schedules[i % 12], archive[i] if memory else None, ledger, receipts)
+        replay(row, i, schedules[i % 12], archive[i] if memory else None, ledger, receipts, index["run_id"])
         roots[row["trace"]] = tree(row, groups[row["trace"]])
     journal, db = out / "journal.jsonl", out / "pilot.sqlite"
     if journal.exists():
@@ -254,9 +276,11 @@ def verify_local(out):
                  misses=[r["case"] for r in rows if r["expected"] != r["final"]])
     if not memory:
         stats.update({k: sum(r["model"][k] for r in rows) for k in ("input_tokens", "output_tokens")})
-    report = dict(run_id=RUN, mode=summary["mode"], stats=stats, sdk_status=summary["status"],
+    report = dict(run_id=index["run_id"], mode=summary["mode"], stats=stats, sdk_status=summary["status"],
                   journal_checked=journal.exists(), sqlite_checked=db.exists(), local_spans=len(local),
                   started_at=index["started_at"], ended_at=index["ended_at"], remote=None)
+    if index["run_id"] == "confirm-02":
+        report["delivery"] = check_delivery(index, local)
     return report, local, roots
 
 
@@ -287,6 +311,9 @@ def reconcile(report, local, roots, spans, logs, project=None):
         require(type(slug) is str and slug and (not project or slug == project), "wrong project")
         project_names.add(slug)
         attrs = ref["attributes"]
+        if report.get("run_id") == "confirm-02":
+            required = {k for k in attrs if k.startswith((F, "gen_ai.usage."))}
+            require(required <= s.keys(), "incomplete measured attributes " + sid)
         for key in (F+"case_id", F+"proposal", F+"final", F+"guard_reason",
                     "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens"):
             if key in attrs:

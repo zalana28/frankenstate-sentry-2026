@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from threading import Condition
 from contextlib import contextmanager, nullcontext
 
 _F = "frankenstate."
@@ -108,6 +109,8 @@ class Telemetry:
         self.spans, self.logs, self._ids = [], [], []
         self._active = {}
         self.index, self.http = [], []
+        self.envelopes = []
+        self._sent = Condition()
         self._counts = {"spans": 0, "logs": 0}
         self._receipt = None
         self._running = False
@@ -138,6 +141,10 @@ class Telemetry:
                     super()._capture_span(span,scope)
 
         class ReceiptTransport(HttpTransport):
+            def capture_envelope(transport, envelope):
+                self._observe(envelope)
+                super().capture_envelope(envelope)
+
             def _request(transport, *args, **kwargs):
                 try:
                     response = super()._request(*args, **kwargs)
@@ -149,6 +156,7 @@ class Telemetry:
 
         class MemoryTransport(sdk.Transport):
             def capture_envelope(_, envelope):
+                self._observe(envelope)
                 for item in envelope.items:
                     target = {"span": self.spans, "log": self.logs}[item.type]
                     target.extend(json.loads(item.get_bytes())["items"])
@@ -172,6 +180,29 @@ class Telemetry:
             )
         except Exception:
             raise RuntimeError("Sentry setup failed. Check the SDK and project settings") from None
+
+    def _observe(self, envelope):
+        """Record IDs and a context check only. Never persist the header or DSN."""
+        for item in envelope.items:
+            if item.type != "span":
+                continue
+            batch = json.loads(item.get_bytes())["items"]
+            dsc = envelope.headers.get("trace") or {}
+            valid = bool(dsc.get("public_key")) and all(
+                row["trace_id"] == dsc.get("trace_id") for row in batch)
+            with self._sent:
+                self.envelopes.append(dict(trace=batch[0]["trace_id"],
+                                           ids=[row["span_id"] for row in batch],
+                                           contains_root=any(row["is_segment"] for row in batch),
+                                           context_present=valid))
+                self._sent.notify_all()
+
+    def wait_for_early_reads(self, trace_id, timeout=12):
+        """Diagnostic only. Wait for the real SDK worker to serialize the read pair."""
+        with self._sent:
+            return self._sent.wait_for(lambda: any(
+                e["trace"] == trace_id and not e["contains_root"] and len(e["ids"]) == 2
+                for e in self.envelopes), timeout)
 
     def _clean_span(self, row, hint):
         # The SDK adds command arguments, thread details and ambient scope data.
@@ -241,6 +272,11 @@ class Telemetry:
         try:
             with self._scope() if self.mode != "off" else nullcontext():
                 with self._span(op, name, {**base, **extra}) as root:
+                    if self.mode != "off":
+                        # Materialize the segment's sampling context on the active
+                        # scoped client before the SDK's background timer can run.
+                        # Discard the returned header. Nothing is propagated by us.
+                        self._sdk.get_baggage()
                     run = _Run(self, root, base)
                     if run.trace_id:
                         self._ids.append(run.trace_id)

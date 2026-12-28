@@ -18,6 +18,7 @@ def analyze(folder):
     logs = read(folder/"logs.jsonl") if (folder/"logs.jsonl").exists() else []
     remote = reconcile(report,local,roots,spans,logs,"frankenstate")
     rows=read(folder/"pilot.json")
+    order={sid:i for i,sid in enumerate(local)}
     nodes=defaultdict(list)
     for span in spans:
         nodes[span["trace"]].append(span)
@@ -26,7 +27,7 @@ def analyze(folder):
     by_id={s["trace"]:s for s in logs}
     for row in rows:
         trace=row["trace"]
-        group=nodes[trace]
+        group=sorted(nodes[trace],key=lambda s:order[s["id"]])
         cid=row["case"]
         def one(op,name=None):
             hits=[s for s in group if s["span.op"]==op and (name is None or s["span.description"]==name)]
@@ -92,7 +93,7 @@ def alerts(result):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--folder",type=Path,default=HERE/"measured")
+    parser.add_argument("--folder",type=Path,default=HERE/"verified")
     parser.add_argument("--strict",action="store_true",help="also fail for incomplete exports or eligible misses")
     args=parser.parse_args()
     result=analyze(args.folder)

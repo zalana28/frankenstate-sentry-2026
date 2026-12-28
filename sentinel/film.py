@@ -78,7 +78,7 @@ def capture(tmp):
         pg.goto((tmp/"Recovery.html").as_uri()+"#S-035")
         assert "S-035" in pg.text_content("#decision")
         frame(10,"New run")
-        pg.goto((HERE/"adopt/Try.html").as_uri())
+        pg.goto((HERE/"adopt/Try.html").as_uri()+"#S-035")
         pg.wait_for_selector("#finding")
         frame(11,"Try it")
         b.close()

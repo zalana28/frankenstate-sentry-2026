@@ -18,15 +18,18 @@ Start with **Recovery** for the latest measurement. Compare S-035 and S-033, the
 | Historical field replay | 36 selective rereads instead of 47 stale fields or 96 full rereads | Rule-only simulation at fixed truth. This is not a measured time saving. |
 | First paired pilot | 24 genuine local Qwen calls. 198 of 206 local span IDs in Sentry plus 24 matching logs. | Unsafe proposals 12 → 4 → 0. The final guard kept 4 of 8 eligible cases. |
 | Hypothesis | Replayed the six stale receipts in a new SQLite file | 22/24 correct with six eligible retained in simulation. |
-| Measured confirmation | 24 further Qwen calls on the same schedules. 204/218 spans, 30/30 writes and 24/24 logs matched in Sentry. | 10 → 18 → 20 → 22 correct. Six retries recovered S-035 and S-047. S-036 and S-048 stayed deferred. |
+| Before the delivery fix | 24 further Qwen calls on the same schedules. 204/218 spans, 30/30 writes and 24/24 logs matched in Sentry. | 10 → 18 → 20 → 22 correct. Six retries recovered S-035 and S-047. S-036 and S-048 stayed deferred. |
+| Latest confirmation | 24 fresh Qwen calls, 218/218 Sentry spans, 194/194 child links and 24/24 logs. | All 14 targeted reads arrived with fresh IDs. Same decisions, same tokens and same two misses. |
 
 The [frozen plan](PLANS.md) and [schedules](schedules.json) are in commit `d193af3`. The fixes to restrict unrelated SDK spans, check initial state writes and check replays of existing receipts were completed after the pilot began. The original batch was manually instrumented and sequential. The additional checks were exercised locally. See the [independent review](AUDIT.md) and [replay guide](KIT.md).
 
 ### Evidence boundary
 
-Sentry Explore export 331635 had 198 distinct span IDs. The unfiltered project view for one hour showed the same count. Its additional download 331636 was limited to 100 rows and supplied no extra IDs. It is excluded from the analysis. Logs export 331637 contained 24 rows, 14 warnings and 10 informational records. `audit_export.project_logs` keeps decision fields and drops account and infrastructure fields. No DSN is bundled. S-014, S-020, S-021 and S-022 each lack two initial read spans in the 198-row export. No assumption is made about the cause. `--require-complete` exits 2 on this archive.
+Sentry Explore export 331635 had 198 distinct span IDs. The unfiltered project view for one hour showed the same count. Its additional download 331636 was limited to 100 rows and supplied no extra IDs. It is excluded from the analysis. Logs export 331637 contained 24 rows, 14 warnings and 10 informational records. `audit_export.project_logs` keeps decision fields and drops account and infrastructure fields. No DSN is bundled. S-014, S-020, S-021 and S-022 each lack two initial read spans in the 198-row export. The project reported eight `missing_dsc` rejections in that time window. The count does not identify the rejected IDs. `--require-complete` exits 2 on this archive.
 
-For the [measured follow-up](confirm/README.md), Explore spans export 331814 and log export 331839 match the separate confirmation manifest. Seven traces lack two initial tool reads each. Only the recovery page identifies these from the full manifest. The standalone inspector checks the known tool names for this specific run. An ordinary export cannot prove its own completeness. The dashboard JSON is a template for the Sentry organization dashboard API. The 24-root and 18/6 proposal counts were visible in the builder preview. This template has not been installed or tested against the dashboard creation endpoint.
+The [delivery check](confirm/README.md) compares the original confirmation (Explore exports 331814 and 331839) against a new run. The 14 initial reads missing from the original seven traces remain absent. On the new run, Sentry returned both reads from every affected case. The local manifest verifies coverage. An ordinary user export alone cannot establish whether any span was lost.
+
+The [private Sentry dashboard](https://zalana.sentry.io/dashboards/11264836/) covers the experiment window on 28 December 2026, 04:04–04:49 UTC. We checked all 17 saved widget results against Explore. **Recovery** includes an offline snapshot. `Sentry-dashboard.json` is a separate portable template for the dashboard API. Select your own project, environment and time interval before using it.
 
 The local monitor (`monitor.py`) can follow a running journal with `--follow path/to/journal.jsonl`. It prints interventions and failed checks. Sentry logs record a warning for a changed decision. No notification or external alert rule is created.
 
@@ -42,6 +45,7 @@ python3 -B sentinel/research.py --check
 python3 -B sentinel/verify_pilot.py
 python3 -B sentinel/audit_export.py
 python3 -B sentinel/confirm/evaluate.py
+python3 -B sentinel/confirm/delivery.py
 python3 -B sentinel/adopt/verify.py
 python3 -B sentinel/package.py /path/to/fresh-review
 python3 -B sentinel/final/qa.py /path/to/fresh-review/Frankenstate-Sentinel-Privat.zip /path/to/shots

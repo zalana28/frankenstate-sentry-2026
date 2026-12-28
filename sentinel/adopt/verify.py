@@ -14,6 +14,7 @@ CAPTURES = HERE / ".taste-skill" / "checked"
 def fixtures():
     yield ROOT / "submission/evidence/sentry-720.jsonl", 144, 720, "72 traces with stale evidence"
     yield HERE.parent / "data/sentry-pilot.jsonl", 24, 198, "6 traces with stale evidence · 14 traces with a block"
+    yield HERE.parent / "confirm/verified/spans.jsonl", 24, 218, "2 traces recovered"
     yield HERE.parent / "confirm/measured/spans.jsonl", 24, 204, "2 traces recovered · 7 traces with incomplete initial reads"
     yield HERE.parent / "integration/replay.jsonl", 2, 8, "2 traces with stale evidence · 2 traces with a block"
     for path in sorted((ROOT / "submission/Sentry-720-Privat/exports").glob("Explore_*.jsonl")):

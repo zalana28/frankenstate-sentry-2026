@@ -53,6 +53,12 @@ PY
 
 Call `close()` once after the batch. The returned counts describe local SDK processing. In memory mode, inspect `t.spans` and `t.logs` for the serialized items. In export mode, `sdk_flush_unconfirmed` means delivery remains unverified. Check the actual trace IDs and parent links in the destination project before claiming ingestion. A flush failure or an incomplete memory batch requires investigation. A successful SQLite audit and a successful telemetry export are independent.
 
+## When tool reads arrive before the agent finishes
+
+Our scoped Python SDK client could send an early batch with an empty trace header while the root was still open. Sentry counted these as `missing_dsc` in project statistics. In `Telemetry.run` we call `get_baggage()` while the root and scoped client are active, before the first tool read. This initializes the dynamic sampling context. The return value is discarded. The index records only envelope membership and whether the context matched its trace, without saving the header or key.
+
+The in-memory SDK test waits for a real timed batch. In the live confirmation, the same seven affected cases deliberately waited for the two initial reads to leave before model inference. Find the fresh and historical IDs with `python3 -B sentinel/confirm/delivery.py`. A recorded batch at the client cannot establish remote ingestion on its own.
+
 ## Suggested private investigation
 
 Start with one approved case and a narrow time window. Every manual span in the selected batch is sampled, plus one summary log per execution. Keep bulk runs in memory. No dashboard, alert or notification is provisioned by this example.

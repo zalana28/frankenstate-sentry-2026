@@ -1,0 +1,19 @@
+{
+  "source": "Sentry stats_v2 · project, category and ingestion outcome",
+  "start": "2026-12-28T04:00:00Z",
+  "end": "2026-12-28T05:00:00Z",
+  "before": {
+    "span.accepted.none": 204,
+    "log_item.accepted.none": 24,
+    "span.invalid.missing_dsc": 14,
+    "span_indexed.invalid.missing_dsc": 14,
+    "span_indexed.accepted.none": 204
+  },
+  "after": {
+    "span.invalid.missing_dsc": 14,
+    "span.accepted.none": 422,
+    "log_item.accepted.none": 48,
+    "span_indexed.invalid.missing_dsc": 14,
+    "span_indexed.accepted.none": 422
+  }
+}

@@ -7,7 +7,8 @@ import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
-from .check import F, HERE, parse, read, reconcile, timestamp, verify_local
+from .check import F, HERE, check_delivery, parse, read, reconcile, timestamp, verify_local
+from .delivery import compare as compare_runs
 from .history import compare, historical
 from .run import Confirmation, batch
 
@@ -30,7 +31,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(report["stats"]["misses"], ["S-036", "S-048"])
         self.assertEqual((len(self.t.logs), len(self.t.spans)), (24, 194))
         for item in self.t.spans + self.t.logs:
-            self.assertEqual(item["attributes"][F+"run_id"]["value"], "confirm-01")
+            self.assertEqual(item["attributes"][F+"run_id"]["value"], "confirm-02")
         self.assertNotIn("gen_ai.chat", json.dumps(self.t.spans))
         self.assertNotIn("prompt_sha256", json.dumps(self.t.logs))
 
@@ -89,6 +90,29 @@ class ReplayTests(unittest.TestCase):
         for bad in ['{"id":1,"id":2}', "NaN", '{"a":']:
             with self.assertRaises(ValueError):
                 parse(bad)
+
+
+class BatchDeliveryTests(unittest.TestCase):
+    def test_fresh_evidence_for_each_missing_read(self):
+        report = compare_runs()
+        self.assertEqual((report["earlier"], report["current"], report["logs"]), (204, 218, 24))
+        self.assertEqual(set(report["tested"]), {"S-028", "S-029", "S-030", "S-031", "S-032", "S-040", "S-048"})
+        old = {pair["old"] for pair in report["paired"]}
+        new = {pair["new"] for pair in report["paired"]}
+        self.assertEqual((len(old), len(new)), (14, 14))
+        self.assertTrue(old.isdisjoint(new))
+
+    def test_reject_missing_context_and_duplicate_delivery(self):
+        index = read(HERE / "confirm/verified/trace-index.json")
+        local = {s["id"]: s for s in index["spans"]}
+        batches = index["envelopes"]
+        early = next(e for e in batches if not e["contains_root"])
+        with self.assertRaisesRegex(ValueError, "invalid envelope"):
+            check_delivery({**index, "envelopes": [{**early, "context_present": False}]}, local)
+        with self.assertRaisesRegex(ValueError, "cross-trace envelope"):
+            check_delivery({**index, "envelopes": [{**early, "ids": ["bad-id"]}]}, local)
+        with self.assertRaisesRegex(ValueError, "ID in two envelopes"):
+            check_delivery({**index, "envelopes": batches + [early]}, local)
 
 
 class ArchivedExports(unittest.TestCase):

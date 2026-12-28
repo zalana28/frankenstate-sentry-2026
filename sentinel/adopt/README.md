@@ -6,7 +6,7 @@ Open **Try.html** in a browser. The inspector works offline, without a Sentry ac
 2. Select the second trace. An ordinary chat span reports 104 input and 7 output tokens. A decision check needs additional fields.
 3. The last trace has a parent outside the export and unknown token usage. Export a wider window before investigating a missing call.
 
-**Load 24 decisions** opens a projection of the measured Sentry export. Compare S-035 (recovered) and S-048 (eligible but deferred, with incomplete initial reads). The included run checks the two expected tool names directly beneath each Sentinel root. It can flag absent evidence without knowing the cause. Each finding points to span IDs. This export is built in and never reads a local file automatically.
+**Load 24 decisions** opens a projection of the measured Sentry export. Compare S-035 (recovered) and S-048 (eligible but deferred despite both initial reads being present). The included run checks the two expected tool names directly beneath each Sentinel root. It can flag absent evidence without knowing the cause. Each finding points to span IDs. This export is built in and never reads a local file automatically.
 
 Choose **Open JSONL** to replace the sample with a Sentry Explore span export or the toolkit's local `replay.jsonl`. The toolkit replay contains two traces and eight spans. Both recommendations were deferred after the revision changed. The two later local rechecks are outside these spans. **Clear** removes the report and the file selection.
 

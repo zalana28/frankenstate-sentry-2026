@@ -13,16 +13,31 @@ from local_qa import browser, sync_playwright, page, ready, visible
 
 def check(out, folder, shots, engine, b):
     errors=[]
-    cases=json.loads((folder/"sentinel/confirm/measured/pilot.json").read_text())
+    cases=json.loads((folder/"sentinel/confirm/verified/pilot.json").read_text())
     p=page(b,1366,850,errors)
     p.set_default_timeout(5500)
     p.goto((out/"Preview.html").as_uri())
     p.click('article a[href="Recovery.html"]')
     ready(p)
     assert p.input_value("#cases")=="S-035"
-    assert "204 of 218" in p.inner_text("#coverage") and "24 Sentry logs" in p.inner_text("#coverage")
+    assert "218 of 218" in p.inner_text("#coverage") and "24 Sentry logs" in p.inner_text("#coverage")
     assert "87.5%" in p.inner_text("#tokens")
+    assert p.inner_text("#spanChange")=="204 → 218"
+    assert p.inner_text("#toolChange")=="78 → 92"
+    assert p.inner_text("#rejectChange")=="14 → 0"
+    assert p.locator("#blocks > div").count()==12 and p.locator("#queries details").count()==5
+    assert p.locator("#checkPair option").count()==7
+    for cid in p.locator("#checkPair option").evaluate_all("items=>items.map(i=>i.value)"):
+        p.select_option("#checkPair",cid)
+        ids=p.locator("#pairedReads .readPair div:last-child code").all_text_contents()
+        assert len(ids)==2 and len(set(ids))==2
+        p.click("#openPair")
+        assert p.input_value("#cases")==cid
+        assert all(x in p.inner_text("#evidence") for x in ids)
     p.click("#proof > summary")
+    assert not p.locator("#proof").evaluate("el => el.open")
+    p.click("#proof > summary")
+    assert p.locator("#proof").evaluate("el => el.open")
     for row in cases:
         cid=row["case"]
         p.select_option("#cases",cid)
@@ -33,12 +48,23 @@ def check(out, folder, shots, engine, b):
         assert raw["sentry_log"]["frankenstate.final"]==row["final"]
         assert raw["local_retry"]==row["retry"] and raw["local_first"]==row["receipt"]
         assert p.locator("#evidence > div:not(.absent)").count()==len(raw["sentry_spans"])+1
-    for k,n in [("missing",7),("stale",6),("missed",2),("recovered",2),("all",24)]:
+    for k,n in [("split",7),("stale",6),("missed",2),("recovered",2),("all",24)]:
         p.select_option("#filter",k)
         assert p.locator("#links button").count()==n,k
         p.locator("#links button").first.click()
     for w,h in [(1366,850),(768,1024),(390,844),(320,640)]:
         p.set_viewport_size(dict(width=w,height=h))
+        for target in ("delivery", "dashboard"):
+            p.click(f'nav a[href="#{target}"]')
+            p.wait_for_function("id => Math.abs(document.getElementById(id).getBoundingClientRect().top) < 55", arg=target)
+            assert p.url.endswith("#"+target)
+        for det in p.locator("#queries details").all():
+            if not det.evaluate("node=>node.open"):
+                det.locator("summary").click()
+            visible(p,w)
+        if w in (1366,390):
+            p.evaluate('document.getElementById("delivery").scrollIntoView()')
+            p.screenshot(path=shots/f"{engine}-proof-{w}.png")
         for key in ("S-033","S-048","S-035"):
             p.click(f'.choice [data-id="{key}"]')
             visible(p,w)
@@ -48,7 +74,7 @@ def check(out, folder, shots, engine, b):
     p.click("#diagnose")
     ready(p)
     assert "2 traces recovered" in p.inner_text("#counts")
-    assert "7 traces with incomplete initial reads" in p.inner_text("#counts")
+    assert "218 spans" in p.inner_text("#counts") and "incomplete initial reads" not in p.inner_text("#counts")
     assert "Recovered on retry" in p.inner_text("#finding"),p.inner_text("#finding")
     for row in cases:
         p.select_option("#traces",row["trace"])
@@ -61,7 +87,7 @@ def check(out, folder, shots, engine, b):
     p.click("#measured")
     p.set_viewport_size(dict(width=1366,height=850))
     p.screenshot(path=shots/f"{engine}-inspect.png")
-    for name,n,total in [("sentinel/confirm/measured/spans.jsonl",24,204),("Toolkit/replay.jsonl",2,8),("Toolkit/fresh.jsonl",2,8)]:
+    for name,n,total in [("sentinel/confirm/measured/spans.jsonl",24,204),("sentinel/confirm/verified/spans.jsonl",24,218),("Toolkit/replay.jsonl",2,8),("Toolkit/fresh.jsonl",2,8)]:
         p.click("#clear")
         assert p.locator("#report").is_hidden()
         p.set_input_files("#file",folder/name)
@@ -71,21 +97,37 @@ def check(out, folder, shots, engine, b):
             assert "Recommendation blocked" in p.inner_text("#finding")
         else:
             assert "2 traces recovered" in p.inner_text("#counts")
+            assert ("7 traces with incomplete initial reads" in p.inner_text("#counts")) == (total == 204)
     assert not errors,errors[:3]
     print(engine,"24 trace joins, filters, logs, deep links, 4 widths, SDK and JSONL imports, no HTTP", flush=True)
+    p.goto((out/"Preview.html").as_uri())
+    p.click('article a[href="Recovery.html#dashboard"]')
+    p.locator("#queries details").nth(3).locator("summary").click()
+    link=p.locator("#queries a").first
+    cid=link.get_attribute("href").split("#")[1]
+    link.click()
+    assert "Eligible case missed" in p.inner_text("#finding") and cid in p.locator("#traces option:checked").inner_text()
+    assert not errors,errors[:3]
     p.close()
 
 def test_dashboard(out,folder):
-    """Validate filters on observed rows. Span duration values were not exported."""
+    """Validate the actual saved Sentry results using both exports and the template."""
     from datetime import datetime
+    from collections import Counter
     def dt(text):
         return datetime.fromisoformat(text.replace("Z","+00:00"))
-    spans=[json.loads(x) for x in (folder/"sentinel/confirm/measured/spans.jsonl").read_text().splitlines()]
+    base=folder/"sentinel/confirm"
+    def readlines(path):return [json.loads(x) for x in (base/path).read_text().splitlines()]
+    spans=readlines("measured/spans.jsonl")+readlines("verified/spans.jsonl")
+    logs=readlines("verified/logs.jsonl")
+    capture=json.loads((base/"verified/dashboard.json").read_text())["widgets"]
     template=json.loads((out/"Sentry-dashboard.json").read_text())
-    assert all(dt(template["start"]) <= dt(s["timestamp"]) < dt(template["end"]) for s in spans)
+    assert all(dt(template["start"]) <= dt(s["timestamp"]) < dt(template["end"]) for s in spans+logs)
     occupied=set()
     values=[]
-    for w in template["widgets"]:
+    assert len(capture)==len(template["widgets"])==17
+    for w,real in zip(template["widgets"],capture):
+        assert w["title"]==real["title"]
         area=w["layout"]
         assert 0<=area["x"]<area["x"]+area["w"]<=6 and area["y"]>=0 and area["h"]>0
         for x in range(area["x"],area["x"]+area["w"]):
@@ -94,18 +136,30 @@ def test_dashboard(out,folder):
                 occupied.add((x,y))
         query,=w["queries"]
         pairs=[x.split(":",1) for x in query["conditions"].split()]
-        selected=[s for s in spans if all(s[k]==v for k,v in pairs)]
-        if query["columns"]:
-            assert all(s[c] is not None for s in selected for c in query["columns"])
-            assert sum(s["frankenstate.proposal"]=="recommend" for s in selected)==18
+        source=logs if w["widgetType"]=="logs" else spans
+        selected=[s for s in source if all(s.get(k) in v.strip("[]").split(",") for k,v in pairs)]
         agg,=query["aggregates"]
+        if query["columns"]:
+            cols=query["columns"]
+            assert [c["name"] for c in real["data"]["columns"]]==query["fields"]
+            assert all(s[c] is not None for s in selected for c in cols)
+            counts=Counter(tuple(s[c] for c in cols) for s in selected)
+            actual={tuple(r[c] for c in cols):r[agg] for r in real["data"]["rows"]}
+            assert len(counts)==len(real["data"]["rows"]) and counts==actual,w["title"]
+            if "frankenstate.first_action" in cols:
+                assert sum(s["frankenstate.proposal"]=="recommend" for s in selected)==18
         if agg.startswith("sum(tags["):
             attr=agg.removeprefix("sum(tags[").removesuffix(",number])")
             values.append(sum(s[attr] for s in selected))
         else:
             values.append(len(selected))
-    assert values==[24,12,0,6,2,6,2616,48,24,204,30,2,24],values
-    print("13 dashboard filters checked locally, including 24 model rows for the duration query",flush=True)
+        if not query["columns"]:
+            if agg=="p50(span.duration)":
+                assert real["data"]["unit"]=="millisecond" and real["data"]["value"]==2806.5444
+            else:
+                assert real["data"]["value"]==values[-1]
+    assert values==[24,12,0,6,2,6,2616,48,24,218,30,2,24,422,170,2,24],values
+    print("17 saved widgets matched, p50 from Sentry and all 24 model rows counted",flush=True)
 
 
 def test_review(folder):
@@ -119,6 +173,10 @@ def test_review(folder):
         return json.loads(p.stdout)
     result=inspect(src,24,2)
     assert [result[k] for k in ("traces","spans","stale","recovered","flaggedUnsafe","missed","incomplete")]==[24,204,6,2,0,2,7]
+    src=folder/"sentinel/confirm/verified/spans.jsonl"
+    spans=[json.loads(line) for line in src.read_text().splitlines()]
+    result=inspect(src,24,2)
+    assert [result[k] for k in ("traces","spans","stale","recovered","flaggedUnsafe","missed","incomplete")]==[24,218,6,2,0,2,0]
     assert inspect("replay.jsonl",2,2)["incomplete"]==2
     assert inspect("fresh.jsonl",2,2)["decisions"]==2
     single=[r for r in spans if r["frankenstate.case_id"]=="S-035"]
@@ -131,7 +189,7 @@ def test_review(folder):
     export([r for r in single if r["span.description"]!="retry"])
     assert "MISSING_RETRY_RECEIPT" in inspect(path,1,2)["alerts"][0]["issues"]
     # Regression fixture. This original, pre-guard proposal was actually unsafe.
-    event=next(r for r in spans if r["frankenstate.expected"]=="defer" and r["frankenstate.proposal"]=="recommend")
+    event=next(r for r in spans if r["span.op"]=="gen_ai.invoke_agent" and r["frankenstate.expected"]=="defer" and r["frankenstate.proposal"]=="recommend")
     export([{**event,"frankenstate.final":event["frankenstate.proposal"]}])
     assert inspect(path,1,1)["flaggedUnsafe"]==1
     export([{**event,"frankenstate.receipt_ok":False}])

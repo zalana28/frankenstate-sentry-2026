@@ -42,7 +42,7 @@ function span(raw, line) {
   const reason = field("frankenstate.guard_reason", "string", v => reasons.includes(v));
   const first = decision("first_action"), expected = decision("expected");
   const retry = field("frankenstate.retry_reason", "string", v => reasons.includes(v));
-  const confirmed = row["frankenstate.run_id"] === "confirm-01" && op === "gen_ai.invoke_agent" &&
+  const confirmed = ["confirm-01","confirm-02"].includes(row["frankenstate.run_id"]) && op === "gen_ai.invoke_agent" &&
     row["span.description"] === "invoke_agent Sentinel" && /^S-0(2[5-9]|3\d|4[0-8])$/.test(row["frankenstate.case_id"]);
   const caseId = confirmed ? row["frankenstate.case_id"] : undefined;
   const read = op === "gen_ai.execute_tool" && typeof row["span.description"] === "string" &&
