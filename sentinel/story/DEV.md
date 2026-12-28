@@ -104,6 +104,8 @@ Of seven misses, four expired twice, two qualified after a verifier veto and one
 
 For `blind-01-a` and `blind-01-b`, Sentry Explore returned **981/981 spans** across 96 model calls, 452 tool calls and 145 transactions. I matched 885 parent links and all 96 decision logs.
 
+I also built a separate native Sentry dashboard for the sealed holdout, restricted to the actual UTC run window. Its 11 and 17 accepted eligible cases, 24 deferred ineligible cases per arm, and 480 + 501 indexed spans match the archive. The cost is visible too: 219 → 233 tool spans, 21 → 28 stale-only retries, and 48 model calls per arm. The cohort labels come from the sealed ledger, not the model or a runtime Sentry truth tag. The dashboard aggregates are evidence of the recorded actions; the independent file reconciliation, not a count alone, establishes span identity coverage.
+
 ### How I got fooled by two truthful tools
 
 My original [warehouse experiment](DecisionLab.html) had a mirror image of S-036. The agent said yes to an order that never qualified. Read the **bold** cells in order.

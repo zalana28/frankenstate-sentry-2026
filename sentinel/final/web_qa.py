@@ -130,6 +130,8 @@ def check(b,engine,url,shots):
         assert pic.locator("img").evaluate("i=>i.naturalWidth>800")
         pic.close()
     pg.click("#diagnose")
+    pg.wait_for_url("**/Try.html#S-036")
+    wait_for("""()=>document.querySelector("#finding")?.textContent.includes("Refreshed before inference")""")
     assert "Refreshed before inference" in pg.inner_text("#finding")
     assert not errors,errors
     assert not ctx.cookies()

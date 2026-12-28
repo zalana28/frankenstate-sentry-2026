@@ -10,7 +10,7 @@ Extract the ZIP and open **`Preview.html`**. Select **Inspect S-036** and expand
 
 [Get the Python toolkit](sentinel/integration/Toolkit.zip?raw=1) · [How to add a guard](sentinel/integration/README.md) · [Inspect a trace locally](sentinel/adopt/README.md)
 
-**48 new histories, drawn after the policy freeze.** In the **Holdout** section, compare S-086 with S-093. An earlier check kept 17 of 24 valid orders, up from 11. The final score rose from 35/48 to 41/48 with zero unsafe final recommendations. Seven eligible cases still failed. A rule given the same inputs matched all 48 updated Qwen proposals and final decisions. [Review the protocol](sentinel/holdout/PROTOCOL.md) and [the sealed draw](sentinel/holdout/lock.json).
+**48 new histories, drawn after the policy freeze.** In the **Holdout** section, compare S-086 with S-093. An earlier check kept 17 of 24 valid orders, up from 11. The final score rose from 35/48 to 41/48 with zero unsafe final recommendations. Seven eligible cases still failed. A rule given the same inputs matched all 48 updated Qwen proposals and final decisions. [Review the protocol](sentinel/holdout/PROTOCOL.md) and [the sealed draw](sentinel/holdout/lock.json). [Native Sentry holdout dashboard evidence (private)](sentinel/holdout/NATIVE-DASHBOARD.md).
 
 **Known cases only · 24/24 correct.** Moving two existing refreshes before inference let Qwen see three available units instead of a stale zero. The guard retained all eight eligible cases and stopped all 12 unsafe proposals. Sentry returned **218/218 spans and 24/24 logs**. Both runs used 24 calls and 14 field refreshes. This is a regression check on the same 12 synthetic schedules in two domains.
 
