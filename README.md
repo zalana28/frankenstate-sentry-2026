@@ -4,11 +4,13 @@
 
 An agent saw five units in stock and an approved order. By the time approval arrived, stock was zero. The agent combined two successful reads into a state the warehouse never had.
 
-[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [38-second intro](sentinel/story/Intro.mp4?raw=1) · [Inspect the pilot and its limits](sentinel/README.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
+[**Download the latest private demo**](sentinel/Frankenstate-Sentinel-Privat.zip?raw=1) · [38-second intro](sentinel/story/Intro.mp4?raw=1) · [Read the verification notes](sentinel/README.md) · [Check the original 720 spans](submission/Sentry-720-Privat/Hasil-verifikasi.md)
 
-Extract the ZIP and open `Preview.html` for the article, `Sentinel.html` for the 48-order interactive replay or `Pilot.html` for the separate transaction experiment. No credentials, setup or model download are required.
+Extract the ZIP and open **`Preview.html`**. Use **`Recovery.html`** to follow a retry from the model span to both SQLite transactions, then choose **Diagnose S-035**. In **`Try.html`**, load your own Sentry Explore JSONL or use the built-in sample. Each page works offline.
 
-**New in Sentinel.** A rule replay resolves 48 archived cases with 36 extra field reads. In a separate 24-call pilot, four recommendations that were supported at verification became unsafe before the write. SQLite blocked all four and also deferred two eligible cases. A one-retry simulation recovered the two. The pilot inspector distinguishes 198 exported spans from eight local-only reads. All 24 decisions have matching Sentry logs.
+[Get the Python toolkit](sentinel/integration/Toolkit.zip?raw=1) · [How to add a guard](sentinel/integration/README.md) · [Inspect a trace locally](sentinel/adopt/README.md)
+
+**Measured follow-up.** On 24 new Qwen calls using the paired schedules, one fresh check on six expired proofs recovered two eligible cases. Unsafe recommendations fell from 12 to zero. Six of eight eligible cases survived. Sentry returned 204 of 218 span IDs, including all 24 model calls and 30 writes. All 24 decision logs matched. The [evidence check](sentinel/confirm/README.md) exposes missing reads on seven traces and two eligible misses. No extrapolation to production.
 
 ## Follow one order in Decision Lab
 

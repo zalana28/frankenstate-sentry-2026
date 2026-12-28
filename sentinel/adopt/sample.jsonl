@@ -1,0 +1,9 @@
+{"trace":"a237ced3977f470580c32c5ba5de0bc9","id":"a237000000000001","parent_span":null,"span.op":"gen_ai.invoke_agent","frankenstate.case_id":"demo-1","frankenstate.proposal":"recommend","frankenstate.final":"defer","frankenstate.guard_reason":"stale_revision","frankenstate.receipt_ok":true}
+{"trace":"a237ced3977f470580c32c5ba5de0bc9","id":"a237000000000002","parent_span":"a237000000000001","span.op":"gen_ai.execute_tool","frankenstate.observed_revision":7,"frankenstate.commit_revision":8}
+{"trace":"a237ced3977f470580c32c5ba5de0bc9","id":"a237000000000003","parent_span":"a237000000000001","span.op":"gen_ai.chat","gen_ai.usage.input_tokens":108,"gen_ai.usage.output_tokens":2,"gen_ai.usage.total_tokens":110}
+{"trace":"a237ced3977f470580c32c5ba5de0bc9","id":"a237000000000004","parent_span":"a237000000000001","span.op":"db.transaction","frankenstate.verified_revision":7,"frankenstate.commit_revision":8,"frankenstate.proposal":"recommend","frankenstate.final":"defer","frankenstate.guard_reason":"stale_revision"}
+{"trace":"b197f9a4a0b84d218826b5334ac2c468","id":"b197000000000001","parent_span":null,"span.op":"gen_ai.invoke_agent"}
+{"trace":"b197f9a4a0b84d218826b5334ac2c468","id":"b197000000000002","parent_span":"b197000000000001","span.op":"gen_ai.execute_tool"}
+{"trace":"b197f9a4a0b84d218826b5334ac2c468","id":"b197000000000003","parent_span":"b197000000000001","span.op":"gen_ai.chat","gen_ai.usage.input_tokens":104,"gen_ai.usage.output_tokens":7}
+{"trace":"c467ea6b687346c4af85f7ef4a433582","id":"c467000000000001","parent_span":null,"span.op":"gen_ai.invoke_agent"}
+{"trace":"c467ea6b687346c4af85f7ef4a433582","id":"c467000000000002","parent_span":"c46700000000000f","span.op":"gen_ai.chat"}

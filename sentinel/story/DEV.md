@@ -33,7 +33,8 @@ You get one more tool call on B. **Which fact would you check again?**
 
 1. [Try Sentinel](Sentinel.html). Choose **Check approval**, then **Replay** and **Check stock**. See which read settles B.
 2. [Open Decision Lab](DecisionLab.html). Choose **Recommend both** and **View Sentry spans**. Close the image, select **Read at decision time**, then **Inspect full prompts**.
-3. [Inspect the paired pilot](Pilot.html). Follow a recommendation through verification and the SQLite transaction that records it.
+3. [Inspect the six retries](Recovery.html). Compare **Access restored** with **Last unit**. Open the receipts to see why the same revision check led to different decisions.
+4. [Try your own Sentry export](Try.html). Start with the sample or open an Explore JSONL file. The inspector runs in your browser, keeps the data in memory and makes no network requests.
 
 [Watch the 38-second walkthrough](Intro.mp4)
 
@@ -43,7 +44,13 @@ The demos work offline. The longer video combines recorded Mac calls with origin
 
 ## Code
 
-This excerpt shows how I kept revision numbers on the spans and out of the prompt.
+To put the check after your own agent, extract the [Python toolkit](Toolkit.zip), open its `Toolkit` folder and run `python3 demo.py`. It needs Python 3.10+ and no account. Choose **Open JSONL** in the inspector and select `replay.jsonl`. You should see two stale recommendations. The demo also shows the subsequent rechecks in your terminal.
+
+For a release check, run `node review.cjs export.jsonl 24` with your own file and expected trace count. An unsafe label fails the check. Missing labels trigger review. The browser and command line share the same parser.
+
+The guard needs one versioned record. Every writer must advance its revision. SQLite compares the revision and records the decision in one transaction. External side effects need their own atomic handoff.
+
+Here’s how I kept revisions on the spans and out of the original prompt.
 
 ```python
 with trace.tool(f"warehouse.read_{tool}") as span:
@@ -92,7 +99,9 @@ In the warning run, a deterministic policy can only assign one answer to each di
 | v1 · Add warning | 30 | 16 | 2 | 6,508 | 1,147 ms |
 | v2 · Pin both reads | **45** | **3** | **0** | 5,205 | 919 ms |
 
-The warning added 1,296 input tokens. Four answers improved and two got worse. Pinning both reads to the decision revision with the original instructions **fixed 17 v0 mistakes with zero regressions**. The simulator knew that revision in advance. Model time at the 95th percentile rose from 1,325 ms in v0 to 1,724 ms in v2.
+The warning cost 1,296 extra input tokens for two more correct decisions overall.
+
+Pinning both reads to the decision revision with the original instructions **fixed 17 v0 mistakes with zero regressions**. The simulator knew that revision in advance. Model time at the 95th percentile rose from 1,325 ms in v0 to 1,724 ms in v2.
 
 ### The case Qwen kept getting wrong
 
@@ -147,6 +156,10 @@ I joined the exports by trace ID and span ID. All 576 children pointed to their 
 
 ## Bonus
 
+### Where did the warning tokens go?
+
+I paired the model spans by case. **1,134 of the 1,296 extra input tokens (87.5%)** went to the 42 orders whose answers stayed the same. The remaining 162 went to six changed answers. Four improved and two got worse. [Inspect the token split](Recovery.html#cost). An unchanged action alone can’t prove those tokens were wasted.
+
 ### Three more catches in the same number of reviews
 
 I compared two warning rules on the archive. Each flagged 34 orders. Mismatched revisions caught 17 of 20 unsafe recommendations. Recommendations lacking two current positives caught all 20. Flagging every recommendation would also catch all 20, with 22 false alarms instead of 14. Automatically refusing every flagged order would have cost 14 good shipments.
@@ -159,26 +172,28 @@ Plain code can enforce this rule. Running Qwen exposed how even the order of two
 
 ### The proof expired between two spans
 
-In a separate pilot I froze 12 schedules, then ran each in a warehouse and an event booking system. One local Qwen call per case. Sentry recorded 2,616 input and 48 output tokens. The local median model call took 3.07 seconds. There was no hosted inference fee. I didn’t measure electricity cost. I logged the proposal, the verdict after a selective refresh and the action recorded by SQLite. A separate audit replayed the receipts.
+In [the first pilot](Pilot.html), I ran 12 scripted schedules twice, once for stock and approval and once for seats and membership. In **S-009** the verifier agreed with Qwen at r1. Someone took the last unit before SQLite recorded the decision at r2. The guard caught that race, but it also declined two eligible orders. An offline replay suggested a fix.
 
-In **S-009**, Qwen recommended the last unit. The verifier was right to agree at r1. Another write took it. The transaction saw r2 and deferred. The early warning missed this case because the recommendation really was supported when it was made.
+I ran **24 fresh local Qwen calls** on the same schedules, with new IDs. When a proof expired, I read both fields once more and tried the original recommendation under a new request ID. The second write had to pass the same checks. No second model call.
 
-| Same 24 proposals | Unsafe | Eligible kept | Correct |
+| Follow-up run | Unsafe | Eligible kept | Correct |
 | --- | ---: | ---: | ---: |
 | Qwen alone | 12 | 6/8 | 10/24 |
 | After verification | 4 | 6/8 | 18/24 |
-| At the write | **0** | 4/8 | 20/24 |
-| One retry · offline replay | **0** | **6/8** | **22/24** |
+| First write | **0** | 4/8 | 20/24 |
+| With one retry | **0** | **6/8** | **22/24** |
 
-The verifier refreshed 14 fields. It flagged 10 recommendations before those reads, catching 8 of 12 unsafe ones. The other four went stale later. Six proofs expired. Two were eligible again by the time the guard checked. In **S-011**, permission went from yes to no to yes.
+Filter Explore by `frankenstate.run_id:confirm-01 frankenstate.case_id:S-035`. In trace `b7d22eefd285469c83a3feaf75fe8499`, permission went yes → no → yes. Transaction `ab7f604ac0b9f37e` rejected the r1 proof at r3. Transaction `a10843114de2590c` accepted fresh proof at r3. In **S-033**, the unit was still gone. The retry correctly deferred.
 
-I replayed those six with one fresh read of both fields and a second revision check. That recovered the two valid recommendations. It could not rescue two initial deferrals. This last row is a follow-up simulation on the same schedules. No new inference.
+Six retries rescued S-035 and S-047. The two misses, S-036 and S-048, started with model deferrals. My guard never turns a no into a yes. These are deliberately paired scenarios. They don’t estimate a production failure rate.
+
+The confirmation used 2,616 input and 48 output tokens. Median local model time was 2.50 seconds. There was no hosted inference fee. I didn’t measure electricity.
 
 ### Can I trust the trace itself?
 
-In Sentry Explore I filtered `frankenstate.policy:adaptive`. I joined each `db.transaction` to its verifier through the agent root, then matched the Sentry log by trace and root span ID. **All 24 transactions and all 24 logs matched.** Fourteen warnings marked changes to the proposal. A change can be too cautious.
+I matched Sentry span IDs and parent links against the SDK manifest, then joined each log to its trace and root span. In the new run **all 24 model spans, 30 transactions and 24 decision logs matched**. Twelve warnings marked a changed decision. A warning alone can’t tell you if a change helped.
 
-I expected 206 spans. The export contained **198**. Four booking traces each lacked two initial read spans. I still had every model span, verdict and receipt. I could verify the intervention, but could only reconstruct the missing reads locally. Try **Missing spans** in the pilot. The inspector marks those eight rows as local only. I don’t know why they were absent. From the Sentinel kit, run `python3 sentinel/audit_export.py --require-complete`. It lists the four affected trace IDs and exits with code 2. A successful transaction and a complete trace are different checks.
+The original archive has 720/720 spans. The first pilot has 198/206. The confirmation has **204/218**. Seven traces each lack two initial reads in the export. I don’t know why. The inspector labels those reads as local only. In the Sentinel kit, `python3 sentinel/confirm/evaluate.py --strict` lists the affected traces and eligible misses and exits with code 2. It never substitutes a local read for Sentry evidence.
 
 Now I ask a second question whenever I see zero unsafe recommendations. **How many good orders did we keep?**
 

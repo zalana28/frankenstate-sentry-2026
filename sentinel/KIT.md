@@ -12,7 +12,11 @@ python3 -B -m unittest sentinel.test_guard sentinel.test_research sentinel.test_
 
 **One check is supposed to go red.** Run `python3 -B sentinel/audit_export.py --require-complete`. It must exit 2 and flag S-014, S-020, S-021 and S-022. Each lacks two initial tool spans. A gap is never filled from the SDK index in that command. The trace ID on each line identifies a specific regression case. The other checks verify the recorded counts, including those gaps.
 
-## Two separate experiments
+## Latest measurement
+
+Run `python3 -B sentinel/confirm/evaluate.py`. The 24 confirmation decisions include six measured retries, 30 transactions, 204 exported spans and 24 matching decision logs. With `--strict` this batch exits 2. The affected IDs are reported alongside the two misses, one of which also lacks reads. The checker requires all roots, model calls, verifications, transactions and audits. A missing read is never counted as an exported span. See `sentinel/confirm/README.md` for the full reconciliation command.
+
+## Archive and first pilot
 
 * `submission/evidence` holds the 720 original Sentry spans and labels. The historical replay classifies all 48 v0 orders, including deferrals, by revealing one current field at a time from another recorded policy. The 36 fields exclude revision and transaction checks. 47 refreshes would cover every stale field. 96 would read both on every order. See `sentinel/RESEARCH.md`.
 * `sentinel/schedules.json` fixes 12 schedules. Each row contains the name, first field, initial pair, optional change between reads, optional change before verification, then any changes before the write. Each pair contains available units and permission. S-001 to S-012 are warehouse cases. S-013 to S-024 use the same rule for seats and membership. These are paired scenarios, not independent samples from production.

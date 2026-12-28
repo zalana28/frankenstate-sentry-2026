@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>One fresh check · FRANKENSTATE</title>
+<style>@@FONT@@
+:root{font:500 17px/1.46 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#f8f6ee;color:#102d2b;--accent:#075c49;--line:#bdc9be;--mint:#a1e9bd;--amber:#ffce7e}
+*{box-sizing:border-box}
+body{max-width:1200px;padding:0 clamp(16px,5vw,64px) 52px;margin:auto}
+header,nav,.row,footer,.choice,.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:12px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:36px}
+a,button,select,summary{cursor:pointer;color:inherit;background:transparent;font:inherit;font-weight:640;min-height:46px;touch-action:manipulation}
+a,button{display:inline-flex;align-items:center;gap:9px;justify-content:center;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+button,select,.cta{border-radius:7px;border:1px solid #638176;padding:7px 15px}
+button:hover,select:hover{background:#e2ebdf}
+button[aria-pressed=true],.cta{background:var(--accent);border-color:var(--accent);color:white}
+select{min-width:0;max-width:100%}
+:focus-visible{outline:3px solid #048277;outline-offset:3px}
+.brand{letter-spacing:.02em;font-weight:700}
+nav{font-size:16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:660;line-height:1.08;letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,71px);margin:13px 0 16px}
+h2{font-size:clamp(29px,3.35vw,43px);margin:12px 0}
+h3{font-size:clamp(24px,2.8vw,32px)}
+p{max-width:74ch}
+section{padding-top:44px}
+.intro{font-size:clamp(17px,1.65vw,21px)}
+.label{font-size:14px;font-weight:650;letter-spacing:.05em;color:var(--accent)}
+.choice{margin:26px 0 15px;gap:8px}
+#decision{background:#102d2b;color:#fffef9;padding:clamp(18px,3.1vw,36px);border-radius:14px}
+#decision .label,#decision strong{color:var(--mint)}
+#decision ol{display:grid;list-style:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:26px;margin:24px 0}
+#decision li{min-width:0;border-top:2px solid #7a9f91;padding-top:14px}
+#decision li:last-child{border-color:var(--mint)}
+#decision li small{color:#cde0d6}
+#decision h3{margin:8px 0 10px}
+#decision p{font-size:19px}
+#decision li p{font-size:16px;color:#e1ece5}
+#decision .warning{color:var(--amber)}
+.status{border-top:1px solid #496561;padding-top:14px;margin-top:20px;font-size:15px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:14px 0}
+code,pre{font-size:.86em;overflow-wrap:anywhere}
+pre{font-size:14px;max-height:340px;overflow:auto;padding:16px;background:#edf0e7}
+table{width:100%;border-collapse:collapse;margin:20px 0}
+th,td{border-bottom:1px solid var(--line);padding:13px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{font-weight:640}
+tr.best td{font-weight:680;color:var(--accent)}
+.note{color:#425a51;font-size:16px}
+.chart{display:flex;gap:4px;margin:22px 0 12px}
+.chart b{display:block;height:42px;border-radius:3px;background:#135e4b}
+.chart b+b{background:#cb6d2c}
+.legend{font-size:16px;gap:6px 22px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;background:#135e4b;margin-right:8px}
+.legend span+span:before{background:#cb6d2c}
+#cases{margin-left:auto;max-width:340px}
+#proofData .row{gap:6px}
+#proofData code{user-select:all}
+#proofData p,.legend{margin-bottom:13px}
+#evidence{border-top:1px solid var(--line);margin-top:20px}
+#evidence div{display:grid;grid-template-columns:1fr 165px 115px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+#evidence div>span{overflow-wrap:anywhere}
+#evidence div>small{color:var(--accent)}
+#evidence div.absent>small{color:#963d11}
+.shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;margin:18px 0}
+.shortcuts button{padding:4px;min-width:44px;display:grid;gap:0;line-height:1.3;font-size:15px}
+.shortcuts button small{font-size:12px}
+#filter{margin-top:15px}
+#cost{padding-bottom:4px}
+@media(max-width:850px){#cases{width:100%;margin:3px 0 0;max-width:none}.choice button{flex:auto}nav{gap:15px}header,footer{gap:4px 18px}.row{gap:8px 16px}}
+@media(max-width:680px){body{font-size:16px}section{padding-top:26px}.choice{margin-top:18px}.choice button{font-size:15px;padding:6px 8px}#decision ol{display:block;margin:16px 0}#decision li{margin-top:16px;padding-top:10px}#decision h3{margin:4px 0}#decision p{font-size:17px}#decision li small{font-size:14px}th,td{font-size:14px;padding:12px 3px}.legend{font-size:15px}#evidence div{grid-template-columns:1fr auto;gap:2px}#evidence div>span{grid-column:1 / -1}#evidence div>small{grid-column:2;grid-row:2}nav{gap:6px 14px}}
+</style></head><body>
+<header><a href="Preview.html" class="brand"><svg viewBox="0 0 36 32" width="30" height="28" stroke-width="4" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a>
+<nav aria-label="Evidence"><a href="Try.html">Trace inspector</a><a href="Sentinel.html">Replay</a><a href="#cost">Token cost</a></nav></header>
+<main>
+<section><div class="label">Measured follow-up · 24 local Qwen calls · Sentry Explore export</div>
+<h1>When is a retry worth it?</h1>
+<p class="intro">Six recommendations expired before the write. A single fresh check recovered two, without asking the model again. Try the last unit to see when the same check still says no.</p>
+<div class="choice"><button data-id="S-035">Access restored</button><button data-id="S-033">Last unit</button><button data-id="S-048">Missed sale</button><select id="cases" aria-label="Recorded case"></select></div>
+<div id="decision" aria-live="polite" aria-atomic="true"></div>
+<a id="diagnose" href="Try.html">Diagnose this trace →</a>
+<details id="proof"><summary>Inspect the Sentry spans and local receipts</summary><div id="proofData"><div class="row"><strong>Trace ID</strong><code id="trace"></code></div><div id="evidence"></div><details><summary>Read the exported JSON and SQLite results</summary><pre tabindex="0" id="raw"></pre></details></div></details>
+</section>
+<section><div class="label">Same 24 proposals at each step</div>
+<h2>Zero unsafe decisions can still cost sales.</h2><p>Eight cases were eligible at write time. The first transaction kept four. A second transaction on stale proofs kept six. Two early deferrals remained out of reach.</p>
+<table><thead><tr><th>Stage</th><th>Unsafe</th><th>Kept</th><th>Missed</th><th>Correct</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">The read count excludes version lookups and transaction checks. The verifier refreshed 14 individual fields, then six expired proofs each required a fresh two-field snapshot. The retry wrote six extra receipts. It never retried a second time or upgraded a model deferral.</p></section>
+<section><h2>Can you audit every read?</h2><p id="coverage"></p>
+<label for="filter">Inspect</label> <select id="filter"><option value="all">All decisions</option><option value="missing">Incomplete read evidence</option><option value="stale">Expired proofs</option><option value="missed">Eligible misses</option><option value="recovered">Recovered recommendations</option></select>
+<div class="shortcuts" id="links"></div><p class="note" id="filterStatus" role="status"></p>
+<p class="note">The project recorded synthetic recommendations only. A missing initial read limits the diagnosis of what the model saw. The transaction and final action can still be checked independently.</p>
+<details><summary>Reproduce the Sentry query</summary><p>In Explore, use 28 December 2026, 04:05–04:08 UTC. Filter <code>frankenstate.run_id:confirm-01 span.op:gen_ai.invoke_agent</code>. Group by <code>frankenstate.proposal</code> for 18 recommendations and 6 deferrals. Add <code>frankenstate.expected:defer frankenstate.final:recommend</code> to look for unsafe outcomes. Check for 24 roots before interpreting a zero.</p><p>The dashboard download is an API template. Choose the right project and adjust its time range and run ID for your data. The demo never contacts Sentry.</p></details>
+</section>
+<section id="cost"><div class="label">Original 48 orders · model spans paired by case</div>
+<h2>Where did the warning tokens go?</h2>
+<p id="tokens"></p>
+<div class="chart" aria-hidden="true"><b id="sameBar"></b><b id="changeBar"></b></div>
+<div class="legend"><span id="same"></span><span id="change"></span></div>
+<p class="note">Four answers improved and two regressed. An unchanged action does not prove the instruction had no value. It tells us where to look before buying more context.</p>
+<p class="note" id="measured" style="margin-top:12px"></p>
+</section>
+<section><h2>Try the guard on your own machine.</h2><p>Run <code>python3 demo.py</code> inside the extracted Toolkit folder. Then load <code>replay.jsonl</code> in the inspector to see both outcomes. No model download, account or network needed.</p>
+<div class="choice"><a class="cta" href="Try.html">Open the inspector</a><a href="Toolkit.zip" download>Get the Python toolkit ↓</a></div></section>
+</main>
+<footer><a href="Preview.html">Read the story</a><a href="Sentry-dashboard.json" download>Dashboard template ↓</a><a href="Sentinel-kit.zip" download>Evidence kit ↓</a></footer>
+<script>
+"use strict";
+const d=@@DATA@@,m=d.summary,rows=d.cases,$=id=>document.getElementById(id);
+const nice=s=>s[0].toUpperCase()+s.slice(1).replaceAll("_"," "),lookup=id=>rows.find(x=>x.case===id),fmt=n=>n.toLocaleString("en-US");
+for(const r of rows)$("cases").add(new Option(r.case+" · "+nice(r.scenario),r.case));
+function paint(r){
+ $("cases").value=r.case;
+ document.querySelectorAll("[data-id]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===r.case)));
+ const expired=!!r.retry;
+ const why={"recovered":"Permission went from yes to no and back to yes. The last values looked familiar, but a new revision required a new proof.",
+ "still blocked":r.receipt.stock===0?"The last unit was gone. Checking again confirmed the block.":"Permission was revoked before the write. The second check confirmed the block.",
+ "missed":"Availability returned after the first read. Qwen had already deferred. The guard can block a yes, but cannot promote a no.",
+ "vetoed":"The verifier could not justify a recommendation from the current facts. It stopped the proposal before the write.",
+ "unchanged":"The model’s decision agreed with the rule at the write."}[r.reason];
+ const cells=[["Qwen",nice(r.raw),"Verification at r"+r.head+" produced "+r.first+"."],["First write · r"+r.commit,nice(r.first),expired?"Proof from r"+r.head+" expired.":nice(r.receipt.reason)+"."],["One fresh check",expired?nice(r.final):"Skipped",expired?"New proof at r"+r.retry.verified_revision+" · "+nice(r.retry.reason)+".":"Only stale recommendations qualify."]];
+ if(expired)cells[0][2]="The verifier agreed at r"+r.head+".";
+ $("decision").innerHTML='<div class="row"><b>'+r.case+" · "+nice(r.domain)+'</b><span class="label">'+nice(r.reason)+'</span></div><ol>'+cells.map(([a,b,c])=>'<li><small>'+a+'</small><h3>'+b+'</h3><p>'+c+'</p></li>').join("")+'</ol><p>'+why+'</p><div class="row status"><span>Eligible at write · '+(r.expected==="recommend"?"Yes":"No")+'</span><strong class="'+(r.missing.length?"warning":"")+'">'+r.spans.length+'/'+(r.spans.length+r.missing.length)+' spans matched'+(r.missing.length?" · initial reads local only":"")+'</strong></div>';
+ $("diagnose").href="Try.html#"+r.case;
+ $("diagnose").textContent="Diagnose "+r.case+" in the inspector →";
+ $("trace").textContent=r.trace;
+ $("evidence").replaceChildren();
+ const line=(name,id,src)=>{
+  const row=document.createElement("div"); if(src==="Local only")row.className="absent";
+  for(const [tag,value] of [["span",name],["code",id],["small",src]]){const e=document.createElement(tag);e.textContent=value;row.append(e)}
+  $("evidence").append(row);
+ };
+ const walk=(parent,depth)=>{for(const s of r.spans.filter(s=>s.parent_span===parent)){
+  line((depth?"↳ ".repeat(depth):"")+s["span.description"]+(s["frankenstate.final"]?" · "+s["frankenstate.final"]:""),s.id,"Sentry");walk(s.id,depth+1);
+ }};
+ walk(null,0);
+ r.missing.forEach(k=>line(k,"Absent from export","Local only"));
+ if(r.log)line("Decision log · "+r.log.severity,r.log.id,"Sentry");
+ $("raw").textContent=JSON.stringify({sentry_spans:r.spans,sentry_log:r.log,local_first:r.receipt,local_retry:r.retry},null,2);
+}
+function choose(id){const r=lookup(id)||lookup("S-035");paint(r);history.replaceState(null,"","#"+r.case)}
+$("cases").onchange=e=>choose(e.target.value);
+document.querySelectorAll(".choice button[data-id]").forEach(b=>b.onclick=()=>choose(b.dataset.id));
+$("scores").innerHTML=[["raw","Model"],["veto","Verifier"],["first","First write"],["final","With retry"]].map(([k,t])=>'<tr class="'+(k==="final"?"best":"")+'"><td>'+t+'</td><td>'+m[k].unsafe+'</td><td>'+m[k].kept+'/8</td><td>'+m[k].missed+'</td><td>'+m[k].correct+'/24</td></tr>').join("");
+$("coverage").textContent=m.exported+" of "+m.local+" span IDs matched. "+m.partial+" traces lack early reads. All 24 agent roots, 24 model calls and 30 database transactions matched."+ (m.logs===24?" All 24 Sentry logs also matched.":" Logs have not been independently reconciled for this run.");
+function filter(){
+ const f=$("filter").value, selected=rows.filter(r=>f==="all"||f==="stale"&&r.retry||f==="missing"&&r.missing.length||f===r.reason);
+ $("links").replaceChildren();
+ for(const r of selected){const b=document.createElement("button");b.textContent=r.case.slice(2);b.dataset.id=r.case;
+ b.setAttribute("aria-label",r.case+" · "+r.reason+(r.missing.length?" · partial reads":""));
+ b.setAttribute("aria-pressed",String($("cases").value===r.case));b.onclick=()=>{choose(r.case);$("cases").focus();$("decision").scrollIntoView({block:"center"})};$("links").append(b)}
+ $("filterStatus").textContent=selected.length+" of 24 cases. Select a case number for its receipts and span IDs.";
+}
+$("filter").onchange=filter;
+paint(lookup(location.hash.slice(1))||lookup("S-035"));filter();
+const u=d.usage,unch=u.unchanged.input_tokens.delta,changed=u.changed.input_tokens.delta,total=unch+changed;
+$("tokens").textContent="The warning added "+fmt(total)+" input tokens. "+(100*unch/total).toFixed(1)+"% went to the "+u.unchanged.cases+" orders whose decisions stayed the same.";
+$("sameBar").style.flex=unch;$("changeBar").style.flex=changed;
+$("same").textContent=fmt(unch)+" tokens · same action";$("change").textContent=fmt(changed)+" tokens · changed action";
+$("measured").textContent="Separate follow-up · "+fmt(m.input_tokens)+" input and "+fmt(m.output_tokens)+" output tokens. Median local inference took "+(m.median_ms/1000).toFixed(2)+" s. No hosted inference fee. Electricity was not measured.";
+</script></body></html>

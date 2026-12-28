@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bring your own trace · FRANKENSTATE</title>
+<style>@@FONT@@
+/* @@OFL@@ */
+@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to inspector</a>
+<header>
+  <a class="brand" href="Preview.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE <span>/ Inspector</span></a>
+  <nav aria-label="Experiment"><a href="Preview.html">Story</a><a href="Sentinel.html">Sentinel</a><a href="Pilot.html">Pilot</a><a href="Toolkit.zip" download>Toolkit</a></nav>
+</header>
+<main id="main">
+  <h1>Bring your own trace</h1>
+  <p class="intro">Check Sentry spans for stale reads and blocked recommendations. Your file stays in this tab.</p>
+  <noscript>Enable JavaScript to inspect traces locally.</noscript>
+  <div class="toolbar">
+    <button id="choose" class="ts-button" aria-describedby="limits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5h6l2 2h9v3M2 11h20l-3 8H4z"/></svg>Open JSONL</button>
+    <input type="file" id="file" accept=".jsonl,.ndjson,.json,application/x-ndjson,application/json" hidden>
+    <button id="sample">Show sample</button>
+    <button id="measured">Load 24 decisions</button>
+    <button id="clear" class="text" hidden>Clear</button>
+    <span id="limits">Up to 4 MiB · 5,000 spans</span>
+  </div>
+  <details id="format">
+    <summary>How to export spans from Sentry</summary>
+    <p>In Explore, select individual spans from one project and a short time window. Include the required columns below. Export as UTF-8 JSONL, one span per line. Keep parent spans in the export.</p>
+    <p><b>Required</b> · <code>trace</code> (32 hex digits), <code>id</code> (16 hex digits) and <code>span.op</code>. Include at least one <code>gen_ai.*</code> operation or a supported FRANKENSTATE field.</p>
+    <p><b>Call structure and usage</b> · Add <code>parent_span</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code> and <code>gen_ai.usage.total_tokens</code>.</p>
+    <p><b>Decision checks</b> · Add <code>frankenstate.proposal</code>, <code>frankenstate.final</code> and <code>frankenstate.guard_reason</code> to a single span. Include <code>frankenstate.observed_revision</code> or <code>frankenstate.verified_revision</code> with <code>frankenstate.commit_revision</code> on the same span. Use increasing integer revisions for the same object. Optional booleans include <code>frankenstate.receipt_ok</code> and <code>frankenstate.unsafe</code>.</p>
+    <p>Flat fields and typed columns such as <code>tags[frankenstate.commit_revision,number]</code> work. Use JSON numbers for counts and revisions, booleans for flags, and null for missing values. Leave out prompts, names, credentials and responses. Only inspect files you’re allowed to use.</p>
+    <p><b>Retry and outcome checks</b> · Add <code>frankenstate.first_action</code>, <code>frankenstate.retry_reason</code> and the post-decision label <code>frankenstate.expected</code>. The included 24 decisions also use known Sentinel tool names to check for missing reads.</p>
+    <p><b>No export yet?</b> The <a href="Toolkit.zip" download>toolkit</a> includes a local replay. Load <code>replay.jsonl</code> here or <button id="download" class="text">save the sample JSONL</button>.</p>
+  </details>
+  <p id="message" role="status" aria-atomic="true"></p>
+  <div id="report" hidden>
+    <div class="scope">
+      <div><h2 id="source"></h2><p id="counts"></p></div>
+      <div class="switch"><label for="traces">Trace</label><select id="traces"></select></div>
+    </div>
+    <div class="stage">
+      <div class="monitor">
+        <div class="prompt">Selected trace</div>
+        <div id="finding"></div>
+        <details id="more"><summary></summary><div></div></details>
+      </div>
+      <section class="sheet" aria-labelledby="evidence">
+        <div class="head"><h3 id="evidence">Span evidence</h3><span id="size"></span></div>
+        <code id="traceId"></code>
+        <div id="rows"></div>
+        <button id="expand" hidden></button>
+      </section>
+    </div>
+    <details id="coverage" open>
+      <summary>What this trace can tell you</summary>
+      <ul id="coverageList"></ul>
+    </details>
+  </div>
+  <details id="rules">
+    <summary>How the checks work</summary>
+    <p>Counts refer to traces with at least one matching span. Each trace counts once per category, even if the same decision appears on an agent and a transaction. Categories can overlap.</p>
+    <p><b>Stale</b> means a read or verification revision is lower than the commit revision on the same span, or the guard reported <code>stale_revision</code>. A stale read alone cannot establish an unsafe outcome.</p>
+    <p><b>Blocked</b> means <code>proposal</code> was <code>recommend</code> and <code>final</code> was <code>defer</code> or <code>review</code> on that span. These are the three supported actions. Supported guard reasons are <code>stale_revision</code>, <code>missing_proof</code>, <code>ineligible</code>, <code>verified</code>, <code>proposal_defer</code> and <code>proposal_review</code>.</p>
+    <p><b>Tokens</b> come from the reported total or the sum of input and output on a single span. A largest-call comparison uses model operations only. Missing usage stays unknown. Audit and safety labels come from the export. This page cannot verify the underlying database or authorize an action.</p>
+  </details>
+</main>
+<footer>FRANKENSTATE / Inspector <span>Offline · No uploads</span></footer>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

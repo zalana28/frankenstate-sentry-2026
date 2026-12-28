@@ -27,6 +27,8 @@ for i,(name,txt)in enumerate([('Intro','Intro'),('Frankenstate','Walkthrough')])
  article,n=re.subn(r'<p><a href="'+name+r'\.mp4">([^<]+)</a></p>',video,article)
  assert n==1
 article=article.replace('<a href="Sentinel.html"','<a class="lab-open" href="Sentinel.html"').replace('<a href="Pilot.html"','<a class="lab-open" href="Pilot.html"')
+for url in ("Try.html","Recovery.html"):
+ article=article.replace(f'<a href="{url}"',f'<a class="lab-open" href="{url}"')
 article=article.replace(' <a href="https://',' <a rel="noreferrer" href="https://')
 css=(fontdir/'font.css').read_text()+'\n'+(root/'preview.css').read_text()
 lic=(fontdir/'OFL.txt').read_text()
@@ -41,11 +43,11 @@ src=f'''<!doctype html>
 <header class="top"><a href="#article"><svg class="logo" viewBox="0 0 36 32" aria-hidden="true" stroke-width="4"><path d="M3 4H29M3 28H29" stroke="currentColor"/><path d="M10 16H34" stroke="#dc742d"/></svg>FRANKENSTATE</a><a class="cta" href="Sentinel.html">Try the demo →</a></header>
 <main id="article"><div class="intro"><div class="sub"><span>Sentry Agent Tracing Challenge</span><span>Field notes</span></div><h1>{title}</h1></div>
 <article>{article}</article></main>
-<footer><a href="#article">Back to the top ↑</a><a href="Sentinel-kit.zip" download>Sentinel kit ↓</a><a class="cta" href="Pilot.html">Check the pilot →</a></footer>
+<footer><a href="#article">Back to the top ↑</a><a href="Sentinel-kit.zip" download>Sentinel kit ↓</a><a class="cta" href="Try.html">Try your trace →</a></footer>
 </body></html>'''
 dest=out
 dest.mkdir(exist_ok=True)
 (dest/'Preview.html').write_text(src)
 refs=[s for s in re.findall(r'\]\((.*?)\)',raw)if not s.startswith('https://')]
-if len(set(refs))!=21 or not all((out/link.split("#")[0]).is_file() for link in refs):
+if len(set(refs))!=25 or not all((out/link.split("#")[0]).is_file() for link in refs):
     raise ValueError("Broken article link inventory")

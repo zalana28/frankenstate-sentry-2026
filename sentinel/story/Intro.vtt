@@ -41,9 +41,8 @@ One byte changed. Qwen now defers B.
 
 10
 00:00:31.500 --> 00:00:34.500
-What if the facts change again?
+Six proofs expired. One retry recovered two.
 
 11
 00:00:34.500 --> 00:00:38.000
-SQLite checks again
-before recording the decision.
+Try your own Sentry export. It stays local.

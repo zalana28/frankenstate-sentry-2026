@@ -1,0 +1,56 @@
+// The toolkit builder places the browser's exact inspect.js parser above this code.
+const fs = require("node:fs");
+function review({count, traces}, expectedCount) {
+  const alerts=[];
+  let unsafe=0, missed=0, decisions=0, stale=0, recovered=0, incomplete=0;
+  for (const t of traces) {
+    const issues=new Set();
+    if (t.stale) stale++;
+    if (t.recovered) recovered++;
+    const roots=t.rows.filter(r=>["Agent","Replay"].includes(r.kind) && !r.parent && r.hasParentColumn);
+    if (roots.length!==1) issues.add("NEED_ONE_ROOT");
+    if (t.readGap) issues.add("INCOMPLETE_READS");
+    for (const s of t.rows) {
+      if (s.orphan || !s.hasParentColumn) issues.add("INCOMPLETE_PARENT_LINK");
+      if (s.inconsistent) issues.add("TOKEN_MISMATCH");
+      if (s.model && !present(s.tokens)) issues.add("USAGE_UNKNOWN");
+      if (s.receipt===false) issues.add("RECEIPT_FAILED");
+      if (s.unsafe===true || (s.expected==="defer" && s.final==="recommend")) issues.add("UNSAFE");
+      if (s.expected==="recommend" && s.final==="defer") issues.add("ELIGIBLE_MISSED");
+    }
+    for (const s of roots) {
+      if (!s.final || !s.proposal) issues.add("NEED_PROPOSAL_AND_FINAL");
+      else decisions++;
+      if (!s.expected && !present(s.unsafe)) issues.add("OUTCOME_UNLABELLED");
+      if (s.recovered && !t.rows.some(r=>r.kind==="Transaction" && r.parent===s.id &&
+            r.final==="recommend" && r.reason==="verified")) issues.add("MISSING_RETRY_RECEIPT");
+    }
+    if (issues.has("UNSAFE")) unsafe++;
+    if (issues.has("ELIGIBLE_MISSED")) missed++;
+    if (issues.size) {
+      incomplete+=Number([...issues].some(i=>!["UNSAFE","RECEIPT_FAILED","ELIGIBLE_MISSED"].includes(i)));
+      alerts.push({trace:t.id,issues:[...issues]});
+    }
+  }
+  const wrongCount=expectedCount!==undefined && expectedCount!==traces.length;
+  const failed=unsafe>0 || alerts.some(a=>a.issues.includes("RECEIPT_FAILED"));
+  const exit=failed ? 1 : (wrongCount || alerts.length ? 2 : 0);
+  return {exit,spans:count,traces:traces.length,expectedCount,wrongCount,decisions,stale,recovered,
+    flaggedUnsafe:unsafe,missed,incomplete,alerts};
+}
+if (require.main===module) {
+  try {
+    const [, ,file,expected,...rest]=process.argv;
+    if (!file || rest.length || (expected!==undefined && !/^[1-9]\d{0,3}$/.test(expected)))
+      throw new ImportError("Usage: node review.cjs export.jsonl [expected_trace_count]");
+    const st=fs.statSync(file);
+    if (!st.isFile() || st.size>MAX_BYTES) throw new ImportError("Use a local file up to 4 MiB.");
+    const text=new TextDecoder("utf-8",{fatal:true}).decode(fs.readFileSync(file));
+    const result=review(parse(text),expected===undefined?undefined:Number(expected));
+    console.log(JSON.stringify(result,null,2));
+    process.exitCode=result.exit;
+  } catch (err) {
+    console.error(err instanceof ImportError ? err.message : "Unable to read this UTF-8 export.");
+    process.exitCode=1;
+  }
+}

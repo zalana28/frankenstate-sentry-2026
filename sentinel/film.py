@@ -30,7 +30,7 @@ def capture(tmp):
                 pg.locator(align).first.evaluate("(e)=>window.scrollTo(0, e.getBoundingClientRect().top+scrollY-34)")
             pg.mouse.move(1,1)
             regions={4:("#evidence","#evidence"),5:("#cost","#budget"),6:("#tour",".tourMessage"),
-                     8:("#byteView","#bytePanel"),10:(".intro","#tracebox"),11:("#tracebox","#proofTitle")}
+                     8:("#byteView","#bytePanel"),10:(".intro","#decision")}
             if i in regions:
                 a,z=regions[i]
                 box=pg.evaluate("""([a,z])=>{
@@ -74,11 +74,13 @@ def capture(tmp):
         pg.click("#fix")
         assert pg.inner_text("#unsafe")=="3"
         frame(9,"48 orders","#all")
-        pg.goto((HERE/"ui/Pilot.html").as_uri()+"#S-009")
-        assert "Proof expired" in pg.text_content("#decision")
-        frame(10,"New pilot")
-        pg.click("#proofTitle")
-        frame(11,"New pilot","#tracebox")
+        subprocess.run([sys.executable,"-B",str(HERE/"final/results.py"),str(tmp)],check=True)
+        pg.goto((tmp/"Recovery.html").as_uri()+"#S-035")
+        assert "S-035" in pg.text_content("#decision")
+        frame(10,"New run")
+        pg.goto((HERE/"adopt/Try.html").as_uri())
+        pg.wait_for_selector("#finding")
+        frame(11,"Try it")
         b.close()
         if errs:
             raise RuntimeError(str(errs[:2]))

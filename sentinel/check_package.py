@@ -1,5 +1,6 @@
 """Run against an extracted copy of the deliverable. No writes to the review ZIP."""
 import hashlib
+from html.parser import HTMLParser
 import io
 import json
 from pathlib import Path
@@ -13,6 +14,20 @@ ROUTES={"difference":"compareChecks","test":"challengeInput"}
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"submission/src/tests"))
 from local_qa import sync_playwright, browser, page, ready, visible
+
+
+class Assets(HTMLParser):
+    def __init__(self,html):
+        super().__init__()
+        self.urls=[]
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        for key,value in attrs:
+            if key in {"href","src"}:
+                assert value and value.strip()==value,tag
+                self.urls.append(value)
 
 
 def scan(blob):
@@ -47,14 +62,17 @@ def check_archive(path,folder):
     run("sentinel/audit_export.py","--require-complete",expected=2)
     run("sentinel/research.py","--check")
     run("sentinel/monitor.py")
+    run("sentinel/confirm/evaluate.py")
+    run("sentinel/confirm/evaluate.py","--strict",expected=2)
+    run("sentinel/confirm/history.py")
     run("-m","unittest","sentinel.test_guard","sentinel.test_pilot","sentinel.test_research")
     run("prepare-dev.py","https://example.invalid/offline/",cwd=out)
     draft=(out/"DEV-linked-draft.md").read_text()
-    assert draft.count("https://example.invalid/offline/")==21 and draft.count("published: false")==1
+    assert draft.count("https://example.invalid/offline/")==25 and draft.count("published: false")==1
     assert "<!--PILOT-->" not in draft
-    for file in ("DEV.md","Preview.html","Sentinel.html","Pilot.html"):
+    for file in ("DEV.md","Preview.html","Sentinel.html","Pilot.html","Recovery.html","Try.html"):
         src=(out/file).read_text()
-        links=re.findall(r"\]\(([^)]+)\)",src) if file=="DEV.md" else re.findall(r'(?:href|src)="([^"]+)"',src)
+        links=re.findall(r"\]\(([^)]+)\)",src) if file=="DEV.md" else Assets(src).urls
         for link in links:
             if link.startswith(("https://","data:","#")):
                 continue
